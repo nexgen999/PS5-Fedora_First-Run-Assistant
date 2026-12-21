@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.2` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.3` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -63,7 +63,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.2)
+  version.txt                version (0.2.3)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
@@ -214,6 +214,10 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
   alors en ~0,7 s, code 0, sans message ni journal. Reproduit dans une session
   D-Bus (dbus-daemon de `/tmp/sysroot`). Corrigé avec
   `Gio.ApplicationFlags.NON_UNIQUE` + arrêt des instances dans `install.sh`.
+- Correctif v0.2.3 : la désinstallation depuis l'application affichait une
+  fenêtre d'erreur du lanceur (« code 143 ») car `stop_instances` tuait
+  l'application elle-même (même risque pour la mise à jour). Les ancêtres du
+  processus d'installation sont maintenant exclus du `kill`.
 - Captures d'écran (Playwright, maquette `mockup/index.html`) dans
   `docs/screenshots/` : accueil, langue, dépôts, navigateurs, installation,
   liens utiles, fin. Accueil vérifié après correction du logo Fedora.

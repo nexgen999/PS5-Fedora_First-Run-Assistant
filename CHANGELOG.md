@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.3 — 2026-12-21
+
+- Correctif : le bouton « Désinstaller l'application » affichait une fenêtre
+  d'erreur du lanceur (« L'assistant s'est arrêté avec le code … ») car
+  `stop_instances` arrêtait l'application elle-même pendant sa propre
+  désinstallation (et pendant sa propre mise à jour). Les processus parents
+  de l'installation sont maintenant épargnés : l'application se ferme
+  proprement après la désinstallation.
+- Nouvelle version dans `version.txt`, la maquette et les captures.
+
 ## v0.2.2 — 2026-12-21
 
 Cause du « l'application ne se lance pas » trouvée et corrigée.

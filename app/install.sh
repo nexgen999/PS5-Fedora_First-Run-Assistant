@@ -60,12 +60,24 @@ fi
 
 stop_instances() {
     # Arrête les instances en cours (dont les anciennes restées bloquées sans
-    # fenêtre, qui gardaient l'identifiant de l'application).
-    command -v pkill >/dev/null 2>&1 || return 0
-    pkill -f '[p]ython3 -m frun' 2>/dev/null || true
-    pkill -f '[p]ython3 [^ ]*ps5-first-run' 2>/dev/null || true
-    pkill -f 'bin/ps5-first-run' 2>/dev/null || true
-    pkill -f 'app/ps5-first-run' 2>/dev/null || true
+    # fenêtre, qui gardaient l'identifiant de l'application). Les processus
+    # parents (l'application qui lance sa propre mise à jour ou sa
+    # désinstallation) sont épargnés : elle se ferme elle-même proprement.
+    command -v pgrep >/dev/null 2>&1 || return 0
+    local ancestors=" " pid="$PPID" guard=0 pattern
+    while [ -n "$pid" ] && [ "$pid" -gt 1 ] && [ "$guard" -lt 25 ]; do
+        ancestors="${ancestors}${pid} "
+        pid="$(sed 's/.*) //' "/proc/$pid/stat" 2>/dev/null | awk '{print $2}' || true)"
+        guard=$((guard + 1))
+    done
+    for pattern in '[p]ython3 -m frun' '[p]ython3 [^ ]*ps5-first-run' 'bin/ps5-first-run' 'app/ps5-first-run'; do
+        for pid in $(pgrep -f "$pattern" 2>/dev/null || true); do
+            case "$ancestors" in
+                *" $pid "*) continue ;;
+            esac
+            kill "$pid" 2>/dev/null || true
+        done
+    done
     return 0
 }
 
