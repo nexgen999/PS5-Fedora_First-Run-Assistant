@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS5 Fedora - First Run Assistant — Maquette de l'interface</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Cantarell", "Adwaita Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1e1e1e;
+  background: #eef1f5;
+  -webkit-font-smoothing: antialiased;
+}
+.gallery-header { max-width: 1280px; margin: 0 auto; padding: 26px 28px 6px 28px; }
+.gallery-header h1 { font-size: 22px; margin: 0 0 4px 0; letter-spacing: -0.02em; }
+.gallery-header p { margin: 0 0 14px 0; color: #66707c; font-size: 14px; }
+.gallery-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.gallery-nav button {
+  border: 1px solid rgba(0,0,0,.10); background: #ffffff; color: #1e1e1e;
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.gallery { max-width: 1280px; margin: 0 auto; padding: 18px 28px 60px 28px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+body.single { background: radial-gradient(1200px 700px at 50% 0%, #f7f9fc 0%, #e4e9f0 55%, #d7dee8 100%); }
+body.single .gallery-header, body.single .screen-caption { display: none; }
+body.single .gallery { padding: 28px; min-height: 100vh; justify-content: center; }
+.screen { width: 940px; max-width: 100%; }
+.screen-caption { margin-top: 10px; font-size: 13px; font-weight: 700; color: #5d6875; text-align: center; }
+
+.window {
+  width: 940px; height: 740px; max-width: 100%;
+  background: #fafafa; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(32, 52, 86, .18), 0 2px 6px rgba(32, 52, 86, .10), 0 0 0 1px rgba(0,0,0,.06);
+  display: flex; flex-direction: column;
+}
+.titlebar { height: 54px; flex: 0 0 54px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #f2f2f2; border-bottom: 1px solid rgba(0,0,0,.07); }
+.tb-side { width: 96px; display: flex; }
+.tb-side.end { justify-content: flex-end; }
+.tb-titles { flex: 1; text-align: center; min-width: 0; }
+.tb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.tb-sub { font-size: 11.5px; color: #737373; height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.version-pill { border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; background: rgba(81,162,218,.20); color: #1c71d8; white-space: nowrap; }
+.content { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+
+.welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 60px 34px 60px; gap: 10px; }
+.hero-logo { width: 132px; height: 132px; margin-bottom: 8px; }
+.hero-logo svg { width: 100%; height: 100%; display: block; }
+.hero-title { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; }
+.hero-sub { font-size: 16px; color: #66707c; }
+.hero-body { font-size: 14px; color: #5c6672; max-width: 560px; line-height: 1.5; margin-top: 4px; }
+.chip { margin-top: 10px; font-size: 12px; padding: 5px 14px; white-space: normal; }
+.tiny { font-size: 12px; color: #808a96; font-weight: 600; margin-top: 8px; }
+.tiny.center { text-align: center; }
+
+.page { flex: 1; overflow: hidden; padding: 24px 34px 20px 34px; display: flex; flex-direction: column; gap: 14px; }
+.page-title { font-size: 25px; font-weight: 800; letter-spacing: -0.025em; }
+.page-sub { font-size: 14px; color: #66707c; line-height: 1.4; margin-top: -8px; }
+.group { background: #ffffff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 4px 0; overflow: hidden; }
+.group-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px 5px 16px; font-size: 13px; font-weight: 700; color: #3d4652; }
+.row { display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid rgba(0,0,0,.055); min-height: 56px; }
+.group-head + .row { border-top: none; }
+.row.plain { border-top: none; }
+.row-text { flex: 1; min-width: 0; }
+.row-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-desc { font-size: 12px; color: #6b7480; line-height: 1.3; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-end { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+
+.icon-wrap { width: 38px; height: 38px; border-radius: 10px; flex: 0 0 38px; display: flex; align-items: center; justify-content: center; background: #eef3fa; }
+.icon-wrap.app { background: transparent; width: 42px; height: 42px; flex-basis: 42px; }
+.icon-wrap.app img { width: 42px; height: 42px; border-radius: 9px; display: block; }
+.icon-wrap.app .fallback { display: none; width: 42px; height: 42px; border-radius: 9px; background: #3584e4; color: #fff; font-weight: 800; font-size: 16px; align-items: center; justify-content: center; }
+.icon-wrap.app.noimg .fallback { display: flex; }
+.icon-wrap.sym svg { width: 22px; height: 22px; }
+.icon-wrap.sym.fed { background: transparent; width: 30px; height: 30px; flex-basis: 30px; }
+.icon-wrap.sym.fed svg { width: 28px; height: 28px; }
+
+.badge { border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; background: rgba(81,162,218,.18); color: #1c71d8; white-space: nowrap; }
+.badge.ok { background: rgba(46,194,126,.16); color: #1f8f5c; }
+.check { width: 20px; height: 20px; border-radius: 6px; border: 1.6px solid #b8bcc4; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.check.checked { background: #3584e4; border-color: #3584e4; }
+.check.checked::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(40deg) translate(-1px, -1px); }
+.switch { width: 44px; height: 26px; border-radius: 999px; background: #c9ccd3; position: relative; display: inline-block; }
+.switch.on { background: #3584e4; }
+.switch .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.switch.on .knob { left: 21px; }
+.combo { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(0,0,0,.12); background: #f6f6f6; border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+.caret { color: #7c8590; font-size: 11px; }
+
+.terminal { flex: 1; min-height: 0; border-radius: 14px; background: #16181d; border: 1px solid rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.term-head { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.66); font-family: "JetBrains Mono", "Cantarell Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 700; }
+.term-body { padding: 12px 16px; font-family: "JetBrains Mono", "Cantarell Mono", ui-monospace, monospace; font-size: 11.5px; line-height: 1.55; color: #e8e8e8; overflow: hidden; }
+.t-section { color: #ffd43b; font-weight: 700; }
+.t-cmd { color: #8ab4f8; font-weight: 600; word-break: break-all; }
+.t-out { color: #d5d8dd; }
+.t-ok { color: #8ce99a; font-weight: 700; }
+.t-blank { height: 6px; }
+.progress-label { font-size: 12.5px; font-weight: 600; color: #66707c; margin-top: -2px; }
+.progress { height: 8px; border-radius: 999px; background: rgba(0,0,0,.09); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #51a2da, #3584e4); }
+
+.page.finish { align-items: stretch; }
+.finish-hero { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; padding-top: 4px; }
+.finish-icon { width: 92px; height: 92px; margin-bottom: 4px; }
+.finish-icon svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 18px rgba(41,65,114,.20)); }
+.finish .hero-title { font-size: 27px; }
+.finish .group .row { min-height: 46px; padding: 7px 16px; }
+.finish-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 2px; }
+
+.footer { flex: 0 0 auto; }
+.footer-sep { height: 1px; background: rgba(0,0,0,.08); }
+.footer-bar { display: flex; align-items: center; gap: 12px; padding: 13px 22px 16px 22px; }
+.footer-bar .step { flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #7a8490; }
+.btn { font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; border: 1px solid transparent; padding: 9px 18px; background: transparent; color: #1e1e1e; cursor: default; min-width: 92px; }
+.btn.flat { background: transparent; }
+.btn.primary { background: #3584e4; color: #fff; box-shadow: 0 3px 10px rgba(53,132,228,.32); }
+.btn.pill { border-radius: 999px; padding: 9px 18px; background: #efefef; border-color: rgba(0,0,0,.08); }
+.btn.pill.primary { background: #3584e4; border-color: transparent; }
+.btn.pill.danger { background: rgba(224, 27, 36, .08); color: #c01c28; border-color: rgba(224, 27, 36, .18); }
+.btn.disabled { opacity: .45; box-shadow: none; }
+</style>
+</head>
+<body>
+<header class="gallery-header">
+  <h1>PS5 Fedora - First Run Assistant — maquette de l'interface</h1>
+  <p>Premier aperçu visuel (style GTK4 / Libadwaita). L'application réelle reprend ces écrans avec les mêmes textes et les mêmes icônes.</p>
+  <nav class="gallery-nav"><button data-target="welcome">Accueil</button><button data-target="language">Langue</button><button data-target="repos">Dépôts</button><button data-target="browsers">Navigateurs</button><button data-target="install">Installation</button><button data-target="links">Liens utiles</button><button data-target="finish">Fin du setup</button></nav>
+</header>
+<main class="gallery" id="gallery">
+<section class="screen" data-screen="welcome"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub"></div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="welcome">
+  <div class="hero-logo"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   version="1.0"
+   width="267"
+   height="267"
+   id="svg2">
+  <defs
+     id="defs5" />
+  <path
+     d="M 266.62575,133.50613 C 266.62575,59.98128 207.02222,0.37583 133.49792,0.37583 C 60.00668,0.37583 0.42639,59.93123 0.37425,133.41225 L 0.37425,236.4333 C 0.4138,253.11763 13.94545,266.62417 30.64027,266.62417 L 133.55192,266.62417 C 207.05167,266.59532 266.62575,207.01142 266.62575,133.50613"
+     id="voice"
+     style="fill:#294172" />
+  <path
+     d="M 77.126289,142.09756 C 77.126289,142.09756 124.97104,142.09756 124.97104,142.09756 C 124.97104,142.09756 124.97104,189.94234 124.97104,189.94234 C 124.97104,216.35263 103.53659,237.78707 77.126289,237.78707 C 50.715979,237.78707 29.28153,216.35263 29.28153,189.94234 C 29.28153,163.53203 50.715979,142.09756 77.126289,142.09756 z"
+     id="in"
+     style="fill:none;stroke:#3c6eb4;stroke-width:29.21" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71151,284.2882)"
+     id="finity"
+     xlink:href="#in" />
+  <path
+     d="M 139.6074,127.52923 L 139.6074,189.87541 C 139.6074,224.37943 111.63203,252.35541 77.12679,252.35541 C 71.89185,252.35541 68.1703,251.7644 63.32444,250.49771 C 56.25849,248.64859 50.48398,242.85518 50.48158,236.1166 C 50.48158,227.97147 56.39394,222.0467 65.23187,222.0467 C 69.43824,222.0467 70.96454,222.85435 77.12679,222.85435 C 95.3184,222.85435 110.07443,208.11916 110.10634,189.92756 L 110.10634,161.27099 C 110.10634,158.70324 108.01971,156.62274 105.44767,156.62274 L 83.78246,156.61846 C 75.71034,156.61846 69.18845,150.18003 69.18845,142.0858 C 69.18414,133.94124 75.77725,127.52923 83.93653,127.52923"
+     id="free"
+     style="fill:#ffffff" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71152,284.28821)"
+     id="dom"
+     xlink:href="#free" />
+  <path
+     d="M 243.65456,243.58425 C 243.65456,243.58425 243.6546,238.05286 243.6546,238.05286 L 241.12607,243.85062 C 241.12607,243.85062 238.66466,238.05286 238.66466,238.05286 L 238.66513,243.58425 L 237.24683,243.58425 L 237.24683,234.84933 L 238.73387,234.84933 C 238.73387,234.84933 241.16784,240.42984 241.16784,240.42984 L 243.56495,234.84933 L 245.07039,234.84933 L 245.07039,243.58425 L 243.65456,243.58425 z M 233.32154,236.31241 L 233.32154,243.58425 L 231.83941,243.58425 L 231.83941,236.31241 L 229.35453,236.31241 L 229.35453,234.84933 L 235.80399,234.84933 L 235.80399,236.31241"
+     id="TM"
+     style="fill:#3c6eb4" />
+</svg></div>
+  <div class="hero-title">Bienvenue dans PS5 Fedora</div>
+  <div class="hero-sub">Quelques étapes pour un système prêt à l'emploi.</div>
+  <div class="hero-body">Cet assistant ajoute les dépôts, les applications et les outils essentiels à votre Fedora.
+  Choisissez ce que vous voulez installer à chaque page, puis suivez l'installation dans le terminal intégré.
+  Vous pourrez relancer l'assistant à tout moment.</div>
+  <div class="badge chip">Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Développement&nbsp; • &nbsp;Liens utiles</div>
+  <div class="tiny">First Run Assistant v0.1.0</div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><span></span><div class="step"></div><button class="btn primary">Commencer</button></div></div></div><div class="screen-caption">Accueil</div></section><section class="screen" data-screen="language"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Langue de l'interface</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page">
+  <div class="page-title">Langue de l'interface</div>
+  <div class="page-sub">Choisissez la langue utilisée par l'assistant.</div>
+  <div class="group">
+    <div class="row">
+      <span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.6 3 14.4 0 17M12 3.5c-3 2.6-3 14.4 0 17"/></svg></span>
+      <div class="row-text"><div class="row-title">Langue</div><div class="row-desc">La langue s'applique immédiatement à toutes les pages.</div></div>
+      <div class="row-end"><span class="combo">Français <span class="caret">▾</span></span></div>
+    </div>
+  </div>
+  <div class="group">
+    <div class="row plain">
+      <span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#5e5c64" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="#5e5c64"/></svg></span>
+      <div class="row-text"><div class="row-title">Modifiable plus tard</div><div class="row-desc">Vous pourrez changer la langue à tout moment en relançant l'assistant.</div></div>
+    </div>
+  </div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><button class="btn flat">Retour</button><div class="step">Étape 2 sur 12</div><button class="btn primary">Suivant</button></div></div></div><div class="screen-caption">Langue</div></section><section class="screen" data-screen="repos"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Dépôts RPM et Flatpak</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page">
+  <div class="page-title">Dépôts RPM et Flatpak</div>
+  <div class="page-sub">Ajoutez les dépôts recommandés pour Fedora 45, les codecs et les applications Flatpak. Les dépôts sont ensuite actualisés.</div>
+  <div class="group">
+    <div class="group-head"><span>Dépôts</span><span class="badge">5 sélectionné(s)</span></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><circle cx="8" cy="7" r=".8" fill="#1c71d8"/><circle cx="8" cy="17" r=".8" fill="#1c71d8"/></svg></span><div class="row-text"><div class="row-title">RPM Fusion Free</div><div class="row-desc">Dépôt RPM Fusion Free : paquets libres, pilotes et multimédia.</div></div><div class="row-end"><span class="badge ok">Recommandé</span><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><circle cx="8" cy="7" r=".8" fill="#1c71d8"/><circle cx="8" cy="17" r=".8" fill="#1c71d8"/></svg></span><div class="row-text"><div class="row-title">RPM Fusion Nonfree</div><div class="row-desc">Dépôt RPM Fusion Nonfree : pilotes propriétaires et logiciels non libres.</div></div><div class="row-end"><span class="badge ok">Recommandé</span><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="#1c71d8"/></svg></span><div class="row-text"><div class="row-title">Fedora Cisco OpenH264</div><div class="row-desc">Dépôt Fedora Cisco OpenH264 pour la lecture vidéo H.264.</div></div><div class="row-end"><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span><div class="row-text"><div class="row-title">Flatpak</div><div class="row-desc">Installe Flatpak, la technologie d'applications isolées.</div></div><div class="row-end"><span class="badge ok">Recommandé</span><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span><div class="row-text"><div class="row-title">Flathub</div><div class="row-desc">Ajoute le magasin Flathub, source de la plupart des applications.</div></div><div class="row-end"><span class="badge ok">Recommandé</span><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><circle cx="8" cy="7" r=".8" fill="#1c71d8"/><circle cx="8" cy="17" r=".8" fill="#1c71d8"/></svg></span><div class="row-text"><div class="row-title">Terra</div><div class="row-desc">Dépôt tiers Terra : paquets récents et outils supplémentaires.</div></div><div class="row-end"><span class="badge ">Optionnel</span><span class="check"></span></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="#1c71d8"/></svg></span><div class="row-text"><div class="row-title">negativo17 Multimedia</div><div class="row-desc">Dépôt tiers negativo17 Multimedia : codecs et pilotes multimédias.</div></div><div class="row-end"><span class="badge ">Codecs</span><span class="check"></span></div></div>
+  </div>
+  <div class="group">
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span><div class="row-text"><div class="row-title">Actualiser les dépôts après l'ajout</div><div class="row-desc">Met à jour la liste des paquets DNF et les informations Flatpak.</div></div><div class="row-end"><span class="switch on"><span class="knob"></span></span></div></div>
+  </div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><button class="btn flat">Retour</button><div class="step">Étape 3 sur 12</div><button class="btn primary">Installer</button></div></div></div><div class="screen-caption">Dépôts</div></section><section class="screen" data-screen="browsers"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Navigateurs web</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page">
+  <div class="page-title">Navigateurs web</div>
+  <div class="page-sub">Choisissez un ou plusieurs navigateurs. Les versions Flatpak incluent les codecs audio et vidéo.</div>
+  <div class="group">
+    <div class="group-head"><span>Navigateurs</span><span class="badge">2 sélectionné(s)</span></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.opera.Opera.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">O</span></span><div class="row-text"><div class="row-title">Opera</div><div class="row-desc">Navigateur Opera avec blocage des publicités et VPN intégré.</div></div><div class="row-end"><span class="check"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.opera.opera-gx.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">GX</span></span><div class="row-text"><div class="row-title">Opera GX</div><div class="row-desc">Le navigateur Opera GX pensé pour les joueurs, avec limiteurs de réseau et de mémoire.</div></div><div class="row-end"><span class="check"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.mozilla.firefox.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">F</span></span><div class="row-text"><div class="row-title">Firefox</div><div class="row-desc">Le navigateur libre de Mozilla, avec protection renforcée contre le pistage.</div></div><div class="row-end"><span class="badge ok">Recommandé</span><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.brave.Browser.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">B</span></span><div class="row-text"><div class="row-title">Brave</div><div class="row-desc">Navigateur rapide axé sur la vie privée et le blocage des publicités.</div></div><div class="row-end"><span class="check checked"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.google.Chrome.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">C</span></span><div class="row-text"><div class="row-title">Google Chrome</div><div class="row-desc">Navigateur Google Chrome avec la synchronisation des comptes Google.</div></div><div class="row-end"><span class="check"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.chromium.Chromium.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">Cr</span></span><div class="row-text"><div class="row-title">Chromium</div><div class="row-desc">Navigateur Chromium libre et open source, sans services Google.</div></div><div class="row-end"><span class="check"></span></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.vivaldi.Vivaldi.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">V</span></span><div class="row-text"><div class="row-title">Vivaldi</div><div class="row-desc">Navigateur Vivaldi très personnalisable, avec onglets empilés et panneaux latéraux.</div></div><div class="row-end"><span class="check"></span></div></div>
+  </div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><button class="btn flat">Retour</button><div class="step">Étape 5 sur 12</div><button class="btn primary">Installer</button></div></div></div><div class="screen-caption">Navigateurs</div></section><section class="screen" data-screen="install"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Installation</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page">
+  <div class="page-title">Installation</div>
+  <div class="page-sub">Suivez l'avancement dans le journal ci-dessous. La barre de progression indique les étapes terminées.</div>
+  <div class="terminal">
+    <div class="term-head"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5"/><path d="M12 17h7"/></svg><span>ps5-first-run — terminal</span></div>
+    <div class="term-body">
+      <div class="t-section">━━━ RPM Fusion Free ━━━</div>
+      <div class="t-cmd">$ sudo bash -c "dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"</div>
+      <div class="t-out">Importing GPG key 0xE06F8ECD:</div>
+      <div class="t-out">Complete!</div>
+      <div class="t-ok">✓ OK</div>
+      <div class="t-blank"></div>
+      <div class="t-section">━━━ RPM Fusion Nonfree ━━━</div>
+      <div class="t-cmd">$ sudo bash -c "dnf install -y https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"</div>
+      <div class="t-ok">✓ OK</div>
+      <div class="t-blank"></div>
+      <div class="t-section">━━━ Flathub ━━━</div>
+      <div class="t-cmd">$ sudo flatpak remote-add --if-not-exists --system flathub https://flathub.org/repo/flathub.flatpakrepo</div>
+      <div class="t-ok">✓ OK</div>
+      <div class="t-blank"></div>
+      <div class="t-section">━━━ Firefox ━━━</div>
+      <div class="t-cmd">$ sudo flatpak install -y --system --noninteractive --or-update flathub org.mozilla.firefox</div>
+      <div class="t-out">Installing… 100%</div>
+    </div>
+  </div>
+  <div class="progress-label">6 sur 9 étapes</div>
+  <div class="progress"><div class="progress-fill" style="width:66.6%"></div></div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><button class="btn flat disabled">Retour</button><div class="step">6 sur 9 étapes</div><button class="btn primary disabled">Continuer</button></div></div></div><div class="screen-caption">Installation</div></section><section class="screen" data-screen="links"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Liens utiles</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page">
+  <div class="page-title">Liens utiles</div>
+  <div class="page-sub">Retrouvez les dépôts GitHub PS5 Fedora, le wiki, la documentation et les dépôts recommandés. Chaque ligne ouvre le lien dans votre navigateur.</div>
+  <div class="group">
+    <div class="group-head"><span>Dépôts GitHub PS5 Fedora (nexgen999)</span></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora</div><div class="row-desc">Projet principal PS5 Fedora : présentation, images et actualités.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora Desktop Edition</div><div class="row-desc">Édition bureau : scripts de construction de l'image Fedora pour PS5.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora Gaming Center</div><div class="row-desc">Gaming Center : émulateurs, catalogues et plugins de jeu.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora System Manager</div><div class="row-desc">System Manager : DNF, Flatpak, dépôts et maintenance du système.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora Guides</div><div class="row-desc">Guides d'installation, d'optimisation et de maintenance.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">PS5-Fedora Wiki</div><div class="row-desc">Wiki du projet PS5 Fedora.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+  </div>
+  <div class="group">
+    <div class="group-head"><span>Fedora et PS5 Linux</span></div>
+    <div class="row"><span class="icon-wrap sym fed"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   version="1.0"
+   width="267"
+   height="267"
+   id="svg2">
+  <defs
+     id="defs5" />
+  <path
+     d="M 266.62575,133.50613 C 266.62575,59.98128 207.02222,0.37583 133.49792,0.37583 C 60.00668,0.37583 0.42639,59.93123 0.37425,133.41225 L 0.37425,236.4333 C 0.4138,253.11763 13.94545,266.62417 30.64027,266.62417 L 133.55192,266.62417 C 207.05167,266.59532 266.62575,207.01142 266.62575,133.50613"
+     id="voice"
+     style="fill:#294172" />
+  <path
+     d="M 77.126289,142.09756 C 77.126289,142.09756 124.97104,142.09756 124.97104,142.09756 C 124.97104,142.09756 124.97104,189.94234 124.97104,189.94234 C 124.97104,216.35263 103.53659,237.78707 77.126289,237.78707 C 50.715979,237.78707 29.28153,216.35263 29.28153,189.94234 C 29.28153,163.53203 50.715979,142.09756 77.126289,142.09756 z"
+     id="in"
+     style="fill:none;stroke:#3c6eb4;stroke-width:29.21" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71151,284.2882)"
+     id="finity"
+     xlink:href="#in" />
+  <path
+     d="M 139.6074,127.52923 L 139.6074,189.87541 C 139.6074,224.37943 111.63203,252.35541 77.12679,252.35541 C 71.89185,252.35541 68.1703,251.7644 63.32444,250.49771 C 56.25849,248.64859 50.48398,242.85518 50.48158,236.1166 C 50.48158,227.97147 56.39394,222.0467 65.23187,222.0467 C 69.43824,222.0467 70.96454,222.85435 77.12679,222.85435 C 95.3184,222.85435 110.07443,208.11916 110.10634,189.92756 L 110.10634,161.27099 C 110.10634,158.70324 108.01971,156.62274 105.44767,156.62274 L 83.78246,156.61846 C 75.71034,156.61846 69.18845,150.18003 69.18845,142.0858 C 69.18414,133.94124 75.77725,127.52923 83.93653,127.52923"
+     id="free"
+     style="fill:#ffffff" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71152,284.28821)"
+     id="dom"
+     xlink:href="#free" />
+  <path
+     d="M 243.65456,243.58425 C 243.65456,243.58425 243.6546,238.05286 243.6546,238.05286 L 241.12607,243.85062 C 241.12607,243.85062 238.66466,238.05286 238.66466,238.05286 L 238.66513,243.58425 L 237.24683,243.58425 L 237.24683,234.84933 L 238.73387,234.84933 C 238.73387,234.84933 241.16784,240.42984 241.16784,240.42984 L 243.56495,234.84933 L 245.07039,234.84933 L 245.07039,243.58425 L 243.65456,243.58425 z M 233.32154,236.31241 L 233.32154,243.58425 L 231.83941,243.58425 L 231.83941,236.31241 L 229.35453,236.31241 L 229.35453,234.84933 L 235.80399,234.84933 L 235.80399,236.31241"
+     id="TM"
+     style="fill:#3c6eb4" />
+</svg></span><div class="row-text"><div class="row-title">Fedora Project</div><div class="row-desc">Site officiel de Fedora.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym fed"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   version="1.0"
+   width="267"
+   height="267"
+   id="svg2">
+  <defs
+     id="defs5" />
+  <path
+     d="M 266.62575,133.50613 C 266.62575,59.98128 207.02222,0.37583 133.49792,0.37583 C 60.00668,0.37583 0.42639,59.93123 0.37425,133.41225 L 0.37425,236.4333 C 0.4138,253.11763 13.94545,266.62417 30.64027,266.62417 L 133.55192,266.62417 C 207.05167,266.59532 266.62575,207.01142 266.62575,133.50613"
+     id="voice"
+     style="fill:#294172" />
+  <path
+     d="M 77.126289,142.09756 C 77.126289,142.09756 124.97104,142.09756 124.97104,142.09756 C 124.97104,142.09756 124.97104,189.94234 124.97104,189.94234 C 124.97104,216.35263 103.53659,237.78707 77.126289,237.78707 C 50.715979,237.78707 29.28153,216.35263 29.28153,189.94234 C 29.28153,163.53203 50.715979,142.09756 77.126289,142.09756 z"
+     id="in"
+     style="fill:none;stroke:#3c6eb4;stroke-width:29.21" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71151,284.2882)"
+     id="finity"
+     xlink:href="#in" />
+  <path
+     d="M 139.6074,127.52923 L 139.6074,189.87541 C 139.6074,224.37943 111.63203,252.35541 77.12679,252.35541 C 71.89185,252.35541 68.1703,251.7644 63.32444,250.49771 C 56.25849,248.64859 50.48398,242.85518 50.48158,236.1166 C 50.48158,227.97147 56.39394,222.0467 65.23187,222.0467 C 69.43824,222.0467 70.96454,222.85435 77.12679,222.85435 C 95.3184,222.85435 110.07443,208.11916 110.10634,189.92756 L 110.10634,161.27099 C 110.10634,158.70324 108.01971,156.62274 105.44767,156.62274 L 83.78246,156.61846 C 75.71034,156.61846 69.18845,150.18003 69.18845,142.0858 C 69.18414,133.94124 75.77725,127.52923 83.93653,127.52923"
+     id="free"
+     style="fill:#ffffff" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71152,284.28821)"
+     id="dom"
+     xlink:href="#free" />
+  <path
+     d="M 243.65456,243.58425 C 243.65456,243.58425 243.6546,238.05286 243.6546,238.05286 L 241.12607,243.85062 C 241.12607,243.85062 238.66466,238.05286 238.66466,238.05286 L 238.66513,243.58425 L 237.24683,243.58425 L 237.24683,234.84933 L 238.73387,234.84933 C 238.73387,234.84933 241.16784,240.42984 241.16784,240.42984 L 243.56495,234.84933 L 245.07039,234.84933 L 245.07039,243.58425 L 243.65456,243.58425 z M 233.32154,236.31241 L 233.32154,243.58425 L 231.83941,243.58425 L 231.83941,236.31241 L 229.35453,236.31241 L 229.35453,234.84933 L 235.80399,234.84933 L 235.80399,236.31241"
+     id="TM"
+     style="fill:#3c6eb4" />
+</svg></span><div class="row-text"><div class="row-title">Fedora Wiki</div><div class="row-desc">Wiki officiel du projet Fedora.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym fed"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   version="1.0"
+   width="267"
+   height="267"
+   id="svg2">
+  <defs
+     id="defs5" />
+  <path
+     d="M 266.62575,133.50613 C 266.62575,59.98128 207.02222,0.37583 133.49792,0.37583 C 60.00668,0.37583 0.42639,59.93123 0.37425,133.41225 L 0.37425,236.4333 C 0.4138,253.11763 13.94545,266.62417 30.64027,266.62417 L 133.55192,266.62417 C 207.05167,266.59532 266.62575,207.01142 266.62575,133.50613"
+     id="voice"
+     style="fill:#294172" />
+  <path
+     d="M 77.126289,142.09756 C 77.126289,142.09756 124.97104,142.09756 124.97104,142.09756 C 124.97104,142.09756 124.97104,189.94234 124.97104,189.94234 C 124.97104,216.35263 103.53659,237.78707 77.126289,237.78707 C 50.715979,237.78707 29.28153,216.35263 29.28153,189.94234 C 29.28153,163.53203 50.715979,142.09756 77.126289,142.09756 z"
+     id="in"
+     style="fill:none;stroke:#3c6eb4;stroke-width:29.21" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71151,284.2882)"
+     id="finity"
+     xlink:href="#in" />
+  <path
+     d="M 139.6074,127.52923 L 139.6074,189.87541 C 139.6074,224.37943 111.63203,252.35541 77.12679,252.35541 C 71.89185,252.35541 68.1703,251.7644 63.32444,250.49771 C 56.25849,248.64859 50.48398,242.85518 50.48158,236.1166 C 50.48158,227.97147 56.39394,222.0467 65.23187,222.0467 C 69.43824,222.0467 70.96454,222.85435 77.12679,222.85435 C 95.3184,222.85435 110.07443,208.11916 110.10634,189.92756 L 110.10634,161.27099 C 110.10634,158.70324 108.01971,156.62274 105.44767,156.62274 L 83.78246,156.61846 C 75.71034,156.61846 69.18845,150.18003 69.18845,142.0858 C 69.18414,133.94124 75.77725,127.52923 83.93653,127.52923"
+     id="free"
+     style="fill:#ffffff" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71152,284.28821)"
+     id="dom"
+     xlink:href="#free" />
+  <path
+     d="M 243.65456,243.58425 C 243.65456,243.58425 243.6546,238.05286 243.6546,238.05286 L 241.12607,243.85062 C 241.12607,243.85062 238.66466,238.05286 238.66466,238.05286 L 238.66513,243.58425 L 237.24683,243.58425 L 237.24683,234.84933 L 238.73387,234.84933 C 238.73387,234.84933 241.16784,240.42984 241.16784,240.42984 L 243.56495,234.84933 L 245.07039,234.84933 L 245.07039,243.58425 L 243.65456,243.58425 z M 233.32154,236.31241 L 233.32154,243.58425 L 231.83941,243.58425 L 231.83941,236.31241 L 229.35453,236.31241 L 229.35453,234.84933 L 235.80399,234.84933 L 235.80399,236.31241"
+     id="TM"
+     style="fill:#3c6eb4" />
+</svg></span><div class="row-text"><div class="row-title">Documentation Fedora</div><div class="row-desc">Documentation officielle de Fedora.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></span><div class="row-text"><div class="row-title">GNOME Extensions</div><div class="row-desc">Extensions pour le bureau GNOME.</div></div><div class="row-end"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8a8a8a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></div></div>
+  </div>
+</div>
+</div><div class="footer"><div class="footer-sep"></div><div class="footer-bar"><button class="btn flat">Retour</button><div class="step">Étape 11 sur 12</div><button class="btn primary">Suivant</button></div></div></div><div class="screen-caption">Liens utiles</div></section><section class="screen" data-screen="finish"><div class="window"><div class="titlebar"><div class="tb-side"></div><div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">Setup terminé</div></div><div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div><div class="content">
+<div class="page finish">
+  <div class="finish-hero">
+    <div class="finish-icon"><?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 267 267">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfeaf6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="259" height="259" rx="58" ry="58" fill="url(#bg)"/>
+  <rect x="4" y="4" width="259" height="259" rx="58" ry="58" fill="none" stroke="#b8cde6" stroke-width="3"/>
+  <g transform="translate(28,28) scale(0.79)">
+
+  <defs
+     id="defs5" />
+  <path
+     d="M 266.62575,133.50613 C 266.62575,59.98128 207.02222,0.37583 133.49792,0.37583 C 60.00668,0.37583 0.42639,59.93123 0.37425,133.41225 L 0.37425,236.4333 C 0.4138,253.11763 13.94545,266.62417 30.64027,266.62417 L 133.55192,266.62417 C 207.05167,266.59532 266.62575,207.01142 266.62575,133.50613"
+     id="voice"
+     style="fill:#294172" />
+  <path
+     d="M 77.126289,142.09756 C 77.126289,142.09756 124.97104,142.09756 124.97104,142.09756 C 124.97104,142.09756 124.97104,189.94234 124.97104,189.94234 C 124.97104,216.35263 103.53659,237.78707 77.126289,237.78707 C 50.715979,237.78707 29.28153,216.35263 29.28153,189.94234 C 29.28153,163.53203 50.715979,142.09756 77.126289,142.09756 z"
+     id="in"
+     style="fill:none;stroke:#3c6eb4;stroke-width:29.21" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71151,284.2882)"
+     id="finity"
+     xlink:href="#in" />
+  <path
+     d="M 139.6074,127.52923 L 139.6074,189.87541 C 139.6074,224.37943 111.63203,252.35541 77.12679,252.35541 C 71.89185,252.35541 68.1703,251.7644 63.32444,250.49771 C 56.25849,248.64859 50.48398,242.85518 50.48158,236.1166 C 50.48158,227.97147 56.39394,222.0467 65.23187,222.0467 C 69.43824,222.0467 70.96454,222.85435 77.12679,222.85435 C 95.3184,222.85435 110.07443,208.11916 110.10634,189.92756 L 110.10634,161.27099 C 110.10634,158.70324 108.01971,156.62274 105.44767,156.62274 L 83.78246,156.61846 C 75.71034,156.61846 69.18845,150.18003 69.18845,142.0858 C 69.18414,133.94124 75.77725,127.52923 83.93653,127.52923"
+     id="free"
+     style="fill:#ffffff" />
+  <use
+     transform="matrix(-1,0,0,-1,249.71152,284.28821)"
+     id="dom"
+     xlink:href="#free" />
+  <path
+     d="M 243.65456,243.58425 C 243.65456,243.58425 243.6546,238.05286 243.6546,238.05286 L 241.12607,243.85062 C 241.12607,243.85062 238.66466,238.05286 238.66466,238.05286 L 238.66513,243.58425 L 237.24683,243.58425 L 237.24683,234.84933 L 238.73387,234.84933 C 238.73387,234.84933 241.16784,240.42984 241.16784,240.42984 L 243.56495,234.84933 L 245.07039,234.84933 L 245.07039,243.58425 L 243.65456,243.58425 z M 233.32154,236.31241 L 233.32154,243.58425 L 231.83941,243.58425 L 231.83941,236.31241 L 229.35453,236.31241 L 229.35453,234.84933 L 235.80399,234.84933 L 235.80399,236.31241"
+     id="TM"
+     style="fill:#3c6eb4" />
+
+  </g>
+</svg>
+</div>
+    <div class="hero-title">Votre Fedora est prêt !</div>
+    <div class="hero-sub">8 éléments installés avec l'assistant.</div>
+  </div>
+  <div class="group">
+    <div class="group-head"><span>Éléments installés</span></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.mozilla.firefox.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">F</span></span><div class="row-text"><div class="row-title">Firefox</div></div><div class="row-end"></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.kolunmi.Bazaar.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">B</span></span><div class="row-text"><div class="row-title">Bazaar</div></div><div class="row-end"></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.videolan.VLC.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">V</span></span><div class="row-text"><div class="row-title">VLC</div></div><div class="row-end"></div></div>
+    <div class="row"><span class="icon-wrap app"><img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.valvesoftware.Steam.png" alt="" onerror="this.style.display='none';this.parentElement.classList.add('noimg')"><span class="fallback">S</span></span><div class="row-text"><div class="row-title">Steam</div></div><div class="row-end"></div></div>
+  </div>
+  <div class="group">
+    <div class="row"><span class="icon-wrap sym"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2ec27e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#2ec27e" fill="rgba(46,194,126,.12)"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span><div class="row-text"><div class="row-title">Ne plus afficher au démarrage</div><div class="row-desc">L'assistant ne s'ouvrira plus automatiquement à l'ouverture de session. Vous pourrez toujours le lancer depuis le menu des applications.</div></div><div class="row-end"><span class="switch on"><span class="knob"></span></span></div></div>
+  </div>
+  <div class="finish-buttons">
+    <button class="btn pill">Relancer le setup</button>
+    <button class="btn pill danger">Désinstaller l'application</button>
+    <button class="btn pill primary">Terminer</button>
+  </div>
+  <div class="tiny center">First Run Assistant v0.1.0</div>
+</div>
+</div></div><div class="screen-caption">Fin du setup</div></section>
+</main>
+<script>
+(function () {
+  var wanted = new URLSearchParams(location.search).get('screen');
+  if (wanted) {
+    document.body.classList.add('single');
+    document.querySelectorAll('.screen').forEach(function (el) {
+      if (el.dataset.screen !== wanted) el.style.display = 'none';
+    });
+  }
+})();
+</script>
+</body>
+</html>

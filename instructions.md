@@ -1,0 +1,191 @@
+# Instructions — PS5 Fedora - First Run Assistant
+
+Ce fichier garde la mémoire du projet : ce qui est demandé, ce qui est fait, et
+comment modifier l'application sans rien oublier.
+
+## 1. Objectif
+
+Application graphique GTK4 / Libadwaita (Python 3) qui s'ouvre au premier
+démarrage de Fedora sur PS5, une fois le bureau affiché, pour compléter
+l'installation. L'utilisateur choisit ce qu'il veut installer, page par page,
+puis suit l'installation dans un terminal intégré avec une barre de progression.
+
+## 2. Exigences et état
+
+| # | Demande | État | Où |
+| --- | --- | --- | --- |
+| 1 | Fenêtre GTK4 / Libadwaita rectangulaire, bel aspect | Fait | `app/frun/window.py`, `theme.py` |
+| 2 | Page d'accueil avec message de bienvenue (style GNOME Setup) et icône centrée en haut | Fait | `pages/welcome.py` |
+| 3 | Choix multiples par cases à cocher, boutons Retour / Suivant | Fait | `pages/base.py`, `window.py` |
+| 4 | Terminal / journal au centre, barre de progression en dessous | Fait | `frun/terminal.py`, `window.py` |
+| 5 | Page langue (interface FR / EN) | Fait | `pages/language.py`, `langs/*.json` |
+| 6 | Dépôts RPM et Flatpak + actualisation des dépôts | Fait | `pages/repos.py`, `catalog.py` |
+| 7 | Dépôts : RPM Fusion Free et Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia | Fait | `catalog.py` |
+| 8 | Ajout de Bazaar | Fait | `pages/bazaar.py` |
+| 9 | Navigateurs : Opera, Opera GX, Firefox, Brave, Chrome, Chromium, Vivaldi | Fait | `pages/browsers.py` |
+| 10 | Bureautique : LibreOffice, OpenOffice (+ ONLYOFFICE) | Fait | `pages/office.py` |
+| 11 | Multimédia : MPC-QT, VLC, Kodi (+ Spotify, codecs) | Fait | `pages/multimedia.py` |
+| 12 | Jeux (Steam, Lutris, Heroic, Bottles, RetroArch, ProtonUp-Qt) | Fait | `pages/games.py` |
+| 13 | Développement : VSCodium, Visual Studio Code, GitHub Desktop (+ Git) | Fait | `pages/coding.py` |
+| 14 | Outils du bureau (Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center) | Fait | `pages/utilities.py` |
+| 15 | Dernière page : récapitulatif, relancer le setup, ne plus afficher, désinstaller | Fait | `pages/finish.py` |
+| 16 | Page liens utiles : dépôts GitHub PS5 Fedora (compte nexgen999), wiki, docs, dépôts | Fait | `pages/links.py` |
+| 17 | Icônes des applications pour un beau visuel | Fait | `frun/icons.py` (icônes Flathub en cache) |
+| 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
+| 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
+| 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.1.0` dans la barre de titre |
+| 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
+| 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
+| 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
+| 25 | Maquette visuelle de l'interface | Fait | `mockup/index.html`, `tools/gen_mockup.py` |
+| 26 | README | Fait | `README.md` |
+| 27 | Commit et push sur GitHub | Fait | branche `main`, tag `v0.1.0` |
+| 28 | Pages et ordre à compléter au fur et à mesure | À poursuivre | voir § 7 |
+
+## 3. Conventions
+
+- Langue du code et des commentaires : français. Interface : FR et EN via `T("clé")`.
+- Aucune dépendance hors Fedora : Python 3, PyGObject, GTK4, Libadwaita, `dnf`,
+  `flatpak`, `pkexec`, `curl`. Pas de pip.
+- Chaque commande d'installation est visible dans le terminal (`$ …`).
+- Les étapes root passent par `pkexec` (`frun/runner.py`).
+- Les applications Flatpak sont installées en `--system` depuis `flathub`.
+- Ne jamais installer la documentation du dépôt : `install.sh` ne copie que
+  `app/` et l'archive de release ne contient que `app/`.
+
+## 4. Architecture
+
+```text
+app/
+  ps5-first-run              lanceur (ajoute app/ au sys.path, appelle frun.app.main)
+  ps5-first-run.desktop      entrée du menu
+  install.sh                 installe / désinstalle, crée l'autostart
+  version.txt                version (0.1.0)
+  icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
+  langs/fr.json, en.json     traductions (clé → texte)
+  frun/
+    app.py                   Adw.Application, options --version/--autostart/--page/--no-update
+    window.py                WizardWindow : pile de pages, pied de page, vue installation,
+                             mise à jour auto, désinstallation
+    catalog.py               ITEMS : Step(cmd|shell, root), Item(titre, icône, étapes)
+    runner.py                Runner : exécute les étapes, journal, progression, élévation
+    updater.py               check(), apply(), relaunch(), uninstall_self()
+    terminal.py              TerminalView : TextView coloré + Gtk.ProgressBar
+    icons.py                 icônes Flathub téléchargées dans ~/.cache/ps5-first-run/icons
+    net.py, i18n.py, paths.py, theme.py
+    pages/
+      registry.py            MODULES, HIDDEN_PAGES, ordered_pages(config)
+      base.py                label(), page_scroller(), page_box(), page_header(),
+                             selection_group(), selection_page(), collect_selection()
+      welcome.py (10), language.py (20), repos.py (30), bazaar.py (40),
+      browsers.py (50), office.py (60), multimedia.py (70), games.py (80),
+      coding.py (90), utilities.py (100), links.py (110), finish.py (130)
+mockup/index.html            maquette (7 écrans)
+tools/bootstrap.sh           installation à distance
+tools/gen_mockup.py          régénère la maquette
+```
+
+### Protocole d'une page
+
+Un module de page expose :
+
+- `ID`, `ORDER`, `TITLE_KEY`, `HIDE_NAV` ;
+- `build(wizard) -> Gtk.Widget` (obligatoire) ;
+- `collect(wizard) -> list[catalog.Item]` pour les pages qui installent ;
+- `on_next(wizard)` facultatif : retourne `True` (traité) ou un id de page ;
+- `show_back(wizard)`, `next_label(wizard)`, `on_show(wizard)` facultatifs.
+
+Le bouton « Suivant » affiche « Installer » dès que `collect()` renvoie au moins
+un élément ; sinon il passe simplement à la page suivante.
+
+## 5. Modifier l'application
+
+### Changer l'ordre des pages
+
+Modifier `ORDER` dans le module de la page. L'ordre actuel :
+accueil 10, langue 20, dépôts 30, bazaar 40, navigateurs 50, bureautique 60,
+multimédia 70, jeux 80, développement 90, outils 100, liens 110, fin 130.
+
+Sans modifier le code : `~/.config/ps5-first-run/config.json`
+
+```json
+{ "pages": { "order": { "browsers": 45 }, "hidden": ["utilities"] } }
+```
+
+### Masquer une page par défaut
+
+Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
+
+### Ajouter une page
+
+1. Créer `app/frun/pages/<id>.py` (copier `browsers.py` pour une page de choix).
+2. Définir `ID`, `ORDER`, `TITLE_KEY`, `ITEM_IDS`, `DEFAULTS`, `build`, `collect`.
+3. Importer le module et l'ajouter à `MODULES` dans `registry.py`.
+4. Ajouter les clés `page.<id>.title`, `page.<id>.subtitle` dans `fr.json` et `en.json`.
+
+### Ajouter une application
+
+1. Dans `catalog.py` : `_register(_flatpak_item("mon-id", "Nom", "org.example.App"))`
+   ou `_item(..., (Step(shell="...", root=True),))` pour une commande RPM.
+2. Ajouter l'identifiant dans `ITEM_IDS` de la page voulue.
+3. Ajouter `item.<id>.desc` dans `fr.json` et `en.json`.
+
+### Ajouter une langue
+
+Créer `app/langs/<code>.json` (copier `fr.json`) et inscrire le code et son nom
+dans `LANG_NAMES` (`app/frun/i18n.py`). La page Langue le détecte seul.
+
+### Régénérer la maquette
+
+```bash
+python3 tools/gen_mockup.py
+```
+
+## 6. Release, mise à jour et installation à distance
+
+- `app/version.txt` contient la version. La mettre à jour avec le tag.
+- Pousser un tag `vX.Y.Z` déclenche `.github/workflows/release.yml` : archive
+  `ps5-first-run-X.Y.Z.tar.gz` (dossier `app/` uniquement), `SHA256SUMS`, release.
+- L'application lance `updater.check()` au démarrage, compare avec la dernière
+  release et `app/version.txt` sur `main`, puis `updater.apply()` télécharge,
+  installe et relance (`updater.relaunch()`).
+- `tools/bootstrap.sh` télécharge l'archive de la dernière release (ou `main`)
+  et exécute `app/install.sh`. Ligne d'installation :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash
+```
+
+### Réglages GitHub nécessaires
+
+- **Settings → Actions → General → Workflow permissions** : « Read and write
+  permissions » pour que le workflow crée la release.
+- **Actions** : le workflow « Release » doit être activé.
+- Optionnel, pour voir la maquette en ligne : **Settings → Pages → Deploy from a
+  branch**, branche `main`, dossier `/`. Adresse : `/mockup/`.
+
+## 7. À ajouter au fur et à mesure
+
+Pages ou éléments à compléter plus tard (demande de l'utilisateur : « on
+ajoutera les autres pages et leur ordre au fur et à mesure ») :
+
+- [ ] Nouvelles pages thématiques (ex. internet/messagerie, création, cloud, sécurité).
+- [ ] Nouvelles applications par page (compléter `catalog.py` + `ITEM_IDS`).
+- [ ] Options par application (versions, dépôt RPM ou Flatpak).
+- [ ] Choix du mode d'installation (système ou utilisateur).
+- [ ] Sauvegarde des choix pour proposer la même sélection au prochain lancement.
+- [ ] Traductions supplémentaires.
+
+## 8. Vérifications faites
+
+- `python3 -m compileall app/frun` : OK.
+- Test d'import de tous les modules avec un faux module `gi` : OK.
+- Clés i18n : toutes les clés utilisées existent en FR et EN.
+- Ordre des pages, surcharges de configuration, catalogue, liens : testés.
+- `bash -n app/install.sh tools/bootstrap.sh` : OK.
+- `install.sh` dans un préfixe temporaire (installation, contenu, autostart,
+  désinstallation) : OK.
+- Archive de release simulée : contient uniquement `app/` (40 entrées).
+- Interface GTK réelle : non lancée dans l'environnement de développement (pas de
+  session graphique) ; à valider sur Fedora.

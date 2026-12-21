@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PS5 Fedora - First Run Assistant
+Name[fr]=PS5 Fedora - First Run Assistant
+Comment=Complete the Fedora installation: repositories, browsers, office, multimedia, games and more
+Comment[fr]=Complète l'installation de Fedora : dépôts, navigateurs, bureautique, multimédia, jeux et plus
+Exec=ps5-first-run
+Icon=ps5-first-run
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=fedora;setup;first-run;wizard;assistant;post-install;flatpak;dnf;rpmfusion;ps5;
+StartupNotify=true
+StartupWMClass=io.github.nexgen999.FirstRunAssistant

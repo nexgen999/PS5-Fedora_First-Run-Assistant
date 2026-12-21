@@ -1,0 +1,453 @@
+"""Catalogue des éléments installables : source unique de vérité.
+
+Chaque page du setup choisit parmi les éléments déclarés ici. Ajouter une
+application revient à ajouter un ``Item`` dans ``ITEMS`` puis à l'inscrire dans
+la page voulue (voir ``frun/pages``). Changer l'ordre des pages se fait dans
+``frun/pages/registry.py`` ou dans la configuration utilisateur.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .i18n import T
+
+FLATHUB_URL = "https://flathub.org/repo/flathub.flatpakrepo"
+
+
+@dataclass(frozen=True)
+class Step:
+    """Une commande du terminal. ``cmd`` (argv) ou ``shell`` (script bash)."""
+
+    cmd: tuple[str, ...] | None = None
+    shell: str | None = None
+    root: bool = True
+    label: str = ""
+
+
+@dataclass(frozen=True)
+class Item:
+    id: str
+    title: str
+    icon: str
+    steps: tuple[Step, ...]
+    title_key: str = ""
+    desc_key: str = ""
+    badge_key: str = ""
+    flathub: str = ""
+
+    def display_title(self) -> str:
+        return T(self.title_key) if self.title_key else self.title
+
+    def display_desc(self) -> str:
+        return T(self.desc_key) if self.desc_key else ""
+
+
+def _flatpak(app_id: str) -> Step:
+    return Step(
+        cmd=(
+            "flatpak",
+            "install",
+            "-y",
+            "--system",
+            "--noninteractive",
+            "--or-update",
+            "flathub",
+            app_id,
+        ),
+        root=True,
+    )
+
+
+def _dnf(*packages: str) -> Step:
+    return Step(cmd=("dnf", "install", "-y", "--skip-unavailable", *packages), root=True)
+
+
+def _item(
+    item_id: str,
+    title: str,
+    icon: str,
+    steps: tuple[Step, ...],
+    *,
+    title_key: str = "",
+    desc_key: str = "",
+    badge_key: str = "",
+    flathub: str = "",
+) -> Item:
+    return Item(
+        id=item_id,
+        title=title,
+        icon=icon,
+        steps=steps,
+        title_key=title_key,
+        desc_key=desc_key or f"item.{item_id}.desc",
+        badge_key=badge_key,
+        flathub=flathub,
+    )
+
+
+def _flatpak_item(
+    item_id: str,
+    title: str,
+    app_id: str,
+    *,
+    desc_key: str = "",
+    badge_key: str = "",
+) -> Item:
+    return _item(
+        item_id,
+        title,
+        f"flathub:{app_id}",
+        (_flatpak(app_id),),
+        desc_key=desc_key,
+        badge_key=badge_key,
+        flathub=app_id,
+    )
+
+
+# Script d'installation d'Apache OpenOffice : dernière version publiée sur
+# downloads.apache.org, paquets RPM officiels, lanceurs ajoutés au menu.
+OPENOFFICE_SCRIPT = r"""
+set -e
+BASE="https://downloads.apache.org/openoffice"
+VER="$(curl -fsSL "$BASE/" | grep -oE 'href="[0-9]+(\.[0-9]+)+/"' | grep -oE '[0-9]+(\.[0-9]+)+' | sort -V | tail -n 1)"
+[ -n "$VER" ] || { echo "Version OpenOffice introuvable"; exit 1; }
+echo "Apache OpenOffice $VER"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL "$BASE/$VER/binaries/en-US/Apache_OpenOffice_${VER}_Linux_x86-64_install-rpm_en-US.tar.gz" -o "$TMP/oo.tar.gz"
+tar -xzf "$TMP/oo.tar.gz" -C "$TMP"
+dnf install -y "$TMP"/en-US/RPMS/*.rpm
+for f in /opt/openoffice4/share/applications/*.desktop; do
+    [ -f "$f" ] && install -m 0644 "$f" /usr/share/applications/
+done
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+"""
+
+CODECS_SCRIPT = (
+    "dnf install -y --allowerasing --skip-unavailable "
+    "ffmpeg libavcodec-freeworld gstreamer1-plugins-bad-freeworld "
+    "gstreamer1-plugins-ugly gstreamer1-plugins-bad-free-extras gstreamer1-plugin-openh264"
+)
+
+ITEMS: dict[str, Item] = {}
+
+
+def _register(item: Item) -> Item:
+    ITEMS[item.id] = item
+    return item
+
+
+# ------------------------------------------------------------------ dépôts
+
+_register(
+    _item(
+        "repo-rpmfusion-free",
+        "RPM Fusion Free",
+        "network-server-symbolic",
+        (
+            Step(
+                shell=(
+                    "dnf install -y https://mirrors.rpmfusion.org/free/fedora/"
+                    "rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+                ),
+                root=True,
+            ),
+        ),
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "repo-rpmfusion-nonfree",
+        "RPM Fusion Nonfree",
+        "network-server-symbolic",
+        (
+            Step(
+                shell=(
+                    "dnf install -y https://mirrors.rpmfusion.org/nonfree/fedora/"
+                    "rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+                ),
+                root=True,
+            ),
+        ),
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "repo-openh264",
+        "Fedora Cisco OpenH264",
+        "video-x-generic-symbolic",
+        (
+            Step(
+                shell=(
+                    "dnf config-manager setopt fedora-cisco-openh264.enabled=1 || true; "
+                    "dnf makecache -y --repo fedora-cisco-openh264 || true"
+                ),
+                root=True,
+            ),
+        ),
+    )
+)
+_register(
+    _item(
+        "repo-flatpak",
+        "Flatpak",
+        "system-software-install-symbolic",
+        (_dnf("flatpak"),),
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "repo-flathub",
+        "Flathub",
+        "folder-download-symbolic",
+        (
+            Step(
+                cmd=(
+                    "flatpak",
+                    "remote-add",
+                    "--if-not-exists",
+                    "--system",
+                    "flathub",
+                    FLATHUB_URL,
+                ),
+                root=True,
+            ),
+        ),
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "repo-terra",
+        "Terra",
+        "network-server-symbolic",
+        (
+            Step(
+                shell=(
+                    "dnf install -y --nogpgcheck "
+                    "--repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' "
+                    "terra-release terra-gpg-keys"
+                ),
+                root=True,
+            ),
+        ),
+        badge_key="badge.optional",
+    )
+)
+_register(
+    _item(
+        "repo-negativo17",
+        "negativo17 Multimedia",
+        "video-x-generic-symbolic",
+        (
+            Step(
+                shell=(
+                    "dnf install -y dnf-plugins-core && "
+                    "dnf config-manager addrepo --from-repofile="
+                    "https://negativo17.org/repos/fedora-multimedia.repo"
+                ),
+                root=True,
+            ),
+        ),
+        badge_key="badge.codecs",
+    )
+)
+_register(
+    _item(
+        "repo-refresh",
+        "Actualiser les dépôts",
+        "view-refresh-symbolic",
+        (
+            Step(shell="dnf makecache --refresh -y", root=True, label="dnf makecache"),
+            Step(
+                shell="flatpak update --appstream -y --system || true",
+                root=True,
+                label="flatpak appstream",
+            ),
+        ),
+        title_key="item.repo-refresh.title",
+    )
+)
+
+# ------------------------------------------------------------------ Bazaar
+
+_register(
+    _flatpak_item(
+        "bazaar",
+        "Bazaar",
+        "io.github.kolunmi.Bazaar",
+        badge_key="badge.recommended",
+    )
+)
+
+# ------------------------------------------------------------------ navigateurs
+
+_register(_flatpak_item("browser-opera", "Opera", "com.opera.Opera"))
+_register(_flatpak_item("browser-operagx", "Opera GX", "com.opera.opera-gx"))
+_register(
+    _flatpak_item("browser-firefox", "Firefox", "org.mozilla.firefox", badge_key="badge.recommended")
+)
+_register(_flatpak_item("browser-brave", "Brave", "com.brave.Browser"))
+_register(_flatpak_item("browser-chrome", "Google Chrome", "com.google.Chrome"))
+_register(_flatpak_item("browser-chromium", "Chromium", "org.chromium.Chromium"))
+_register(_flatpak_item("browser-vivaldi", "Vivaldi", "com.vivaldi.Vivaldi"))
+
+# ------------------------------------------------------------------ bureautique
+
+_register(
+    _flatpak_item(
+        "office-libreoffice",
+        "LibreOffice",
+        "org.libreoffice.LibreOffice",
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "office-onlyoffice",
+        "ONLYOFFICE",
+        "flathub:org.onlyoffice.desktopeditors",
+        (_flatpak("org.onlyoffice.desktopeditors"),),
+        flathub="org.onlyoffice.desktopeditors",
+    )
+)
+_register(
+    _item(
+        "office-openoffice",
+        "Apache OpenOffice",
+        "x-office-document-symbolic",
+        (Step(shell=OPENOFFICE_SCRIPT, root=True),),
+    )
+)
+
+# ------------------------------------------------------------------ multimédia
+
+_register(
+    _flatpak_item(
+        "media-mpcqt",
+        "MPC-QT",
+        "io.github.mpc_qt.mpc-qt",
+        desc_key="item.media-mpcqt.desc",
+    )
+)
+_register(
+    _flatpak_item("media-vlc", "VLC", "org.videolan.VLC", badge_key="badge.recommended")
+)
+_register(_flatpak_item("media-kodi", "Kodi", "tv.kodi.Kodi"))
+_register(_flatpak_item("media-spotify", "Spotify", "com.spotify.Client"))
+_register(
+    _item(
+        "media-codecs",
+        "Codecs multimédias",
+        "audio-x-generic-symbolic",
+        (Step(shell=CODECS_SCRIPT, root=True),),
+        title_key="item.media-codecs.title",
+        badge_key="badge.needs_rpmfusion",
+    )
+)
+
+# ------------------------------------------------------------------ jeux
+
+_register(
+    _flatpak_item(
+        "game-steam",
+        "Steam",
+        "com.valvesoftware.Steam",
+        desc_key="item.game-steam.desc",
+        badge_key="badge.recommended",
+    )
+)
+_register(_flatpak_item("game-lutris", "Lutris", "net.lutris.Lutris"))
+_register(_flatpak_item("game-heroic", "Heroic Games Launcher", "com.heroicgameslauncher.hgl"))
+_register(_flatpak_item("game-bottles", "Bottles", "com.usebottles.bottles"))
+_register(_flatpak_item("game-retroarch", "RetroArch", "org.libretro.RetroArch"))
+_register(_flatpak_item("game-protonup", "ProtonUp-Qt", "net.davidotek.pupgui2"))
+
+# ------------------------------------------------------------------ développement
+
+_register(
+    _flatpak_item(
+        "dev-vscodium",
+        "VSCodium",
+        "com.vscodium.codium",
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _flatpak_item(
+        "dev-vscode",
+        "Visual Studio Code",
+        "com.visualstudio.code",
+    )
+)
+_register(
+    _flatpak_item(
+        "dev-github-desktop",
+        "GitHub Desktop",
+        "io.github.shiftey.Desktop",
+    )
+)
+_register(
+    _item(
+        "dev-git",
+        "Git",
+        "applications-engineering-symbolic",
+        (_dnf("git"),),
+    )
+)
+
+# ------------------------------------------------------------------ outils du bureau
+
+_register(
+    _flatpak_item(
+        "util-flatseal",
+        "Flatseal",
+        "com.github.tchx84.Flatseal",
+        desc_key="item.util-flatseal.desc",
+        badge_key="badge.recommended",
+    )
+)
+_register(
+    _flatpak_item(
+        "util-extension-manager",
+        "Extension Manager",
+        "com.mattjakeman.ExtensionManager",
+        desc_key="item.util-extension-manager.desc",
+    )
+)
+_register(
+    _flatpak_item(
+        "util-warehouse",
+        "Warehouse",
+        "io.github.flattool.Warehouse",
+        desc_key="item.util-warehouse.desc",
+    )
+)
+_register(
+    _flatpak_item(
+        "util-gearlever",
+        "Gear Lever",
+        "it.mijorus.gearlever",
+        desc_key="item.util-gearlever.desc",
+    )
+)
+_register(
+    _flatpak_item(
+        "util-missioncenter",
+        "Mission Center",
+        "io.missioncenter.MissionCenter",
+        desc_key="item.util-missioncenter.desc",
+    )
+)
+
+
+def get(item_id: str) -> Item | None:
+    return ITEMS.get(item_id)
+
+
+def items_for(item_ids: list[str] | tuple[str, ...]) -> list[Item]:
+    return [ITEMS[item_id] for item_id in item_ids if item_id in ITEMS]

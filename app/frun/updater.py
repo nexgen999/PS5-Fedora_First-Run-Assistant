@@ -1,0 +1,157 @@
+"""Mise à jour automatique de l'application depuis les releases GitHub."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+from . import net, paths, runner
+from .i18n import _L
+
+VERSION_URL = f"{paths.RAW_BASE}/app/version.txt"
+LogFn = Callable[[str, str], None]
+
+
+@dataclass
+class AppUpdate:
+    available: bool = False
+    version: str = ""
+    notes_url: str = ""
+    error: str = ""
+
+
+def parse_version(text: str) -> tuple[int, ...]:
+    cleaned = text.strip().lstrip("vV")
+    parts: list[int] = []
+    for chunk in cleaned.replace("-", ".").split("."):
+        digits = "".join(char for char in chunk if char.isdigit())
+        parts.append(int(digits) if digits else 0)
+    return tuple(parts) if parts else (0,)
+
+
+def _latest_release() -> dict | None:
+    data = net.fetch_json(paths.LATEST_RELEASE_API)
+    return data if isinstance(data, dict) and not data.get("draft") else None
+
+
+def _release_version(release: dict | None) -> str:
+    if not release:
+        return ""
+    tag = str(release.get("tag_name") or "")
+    return tag.lstrip("vV") if tag[:1] in ("v", "V") else ""
+
+
+def check() -> AppUpdate:
+    """Compare la version installée à la dernière version publiée."""
+    release: dict | None = None
+    error = ""
+    try:
+        release = _latest_release()
+    except net.NetError as exc:
+        error = str(exc)
+
+    version = _release_version(release)
+    notes_url = str((release or {}).get("html_url") or "")
+
+    # La branche main peut être en avance sur la dernière release.
+    try:
+        branch = net.fetch_text(VERSION_URL).strip()
+    except net.NetError:
+        branch = ""
+    if parse_version(branch) > parse_version(version):
+        version = branch
+        notes_url = f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md"
+
+    if not version:
+        return AppUpdate(error=error or _L("Aucune version publiée.", "No published version."))
+    return AppUpdate(
+        available=parse_version(version) > parse_version(paths.APP_VERSION),
+        version=version,
+        notes_url=notes_url,
+    )
+
+
+def _release_asset(release: dict | None) -> str:
+    for asset in (release or {}).get("assets") or []:
+        if isinstance(asset, dict) and str(asset.get("name") or "").endswith(".tar.gz"):
+            return str(asset.get("browser_download_url") or "")
+    return ""
+
+
+def apply(on_log: LogFn, progress=None) -> tuple[bool, str]:
+    """Télécharge la dernière version et l'installe dans /opt (une seule élévation)."""
+    on_log(_L("Recherche de la dernière version…", "Looking for the latest version…"), "info")
+    try:
+        release = _latest_release()
+    except net.NetError:
+        release = None
+    url = _release_asset(release) or paths.BRANCH_ARCHIVE
+
+    with tempfile.TemporaryDirectory(prefix="ps5-first-run-update-") as temporary:
+        archive = Path(temporary) / "update.tar.gz"
+        try:
+            net.download(url, archive, progress=progress)
+        except net.NetError as exc:
+            return False, str(exc)
+        on_log(_L("Extraction de l'archive…", "Extracting archive…"), "info")
+        try:
+            with tarfile.open(archive) as bundle:
+                try:
+                    bundle.extractall(temporary, filter="data")
+                except TypeError:
+                    bundle.extractall(temporary)
+        except (OSError, tarfile.TarError) as exc:
+            return False, str(exc)
+
+        candidates = [path for path in Path(temporary).rglob("app/install.sh")]
+        if not candidates:
+            return False, _L("Archive d'installation invalide.", "Invalid installation archive.")
+        script = candidates[0]
+        source = script.parent
+        on_log(
+            _L(
+                "Installation de la nouvelle version dans /opt/ps5-first-run…",
+                "Installing the new version into /opt/ps5-first-run…",
+            ),
+            "info",
+        )
+        argv = [*runner.elevation_prefix(), "bash", str(script), "--source", str(source)]
+        code = runner.stream(argv, lambda line: on_log(line, "out"))
+        if code != 0:
+            return False, _L(
+                "La mise à jour a échoué. Consulte le terminal pour le détail.",
+                "Update failed. See the terminal for details.",
+            )
+    return True, _L("Mise à jour terminée.", "Update complete.")
+
+
+def relaunch(extra_args: list[str] | None = None) -> bool:
+    """Relance l'application installée dans un nouveau processus."""
+    launcher = shutil.which(paths.APP_SLUG) or str(paths.APP_DIR / paths.APP_SLUG)
+    if not Path(launcher).is_file():
+        return False
+    args = [launcher, *(extra_args or [])]
+    if launcher.endswith(".py") or not shutil.which(paths.APP_SLUG):
+        args = [sys.executable, launcher, *(extra_args or [])]
+    try:
+        subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL)
+    except OSError:
+        return False
+    return True
+
+
+def uninstall_self(on_log: LogFn) -> tuple[bool, str]:
+    script = paths.APP_DIR / "install.sh"
+    if not script.is_file():
+        return False, _L("install.sh introuvable.", "install.sh not found.")
+    argv = [*runner.elevation_prefix(), "bash", str(script), "--uninstall"]
+    code = runner.stream(argv, lambda line: on_log(line, "out"))
+    if code != 0:
+        return False, _L("La désinstallation a échoué.", "Uninstallation failed.")
+    return True, _L("First Run Assistant a été désinstallé.", "First Run Assistant was uninstalled.")

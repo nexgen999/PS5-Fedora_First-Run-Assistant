@@ -1,2 +1,167 @@
-# PS5-Fedora_First-Run-Assistant
-PS5-Fedora_First-Run-Assistant
+<p align="center">
+  <img src="app/icons/fedora-logo.svg" width="120" alt="Logo Fedora">
+</p>
+
+<h1 align="center">PS5 Fedora - First Run Assistant</h1>
+
+<p align="center">
+  <b>L'assistant graphique de premier démarrage pour PS5 Fedora : dépôts, navigateurs, bureautique, multimédia, jeux, développement et liens utiles.</b><br>
+  Une interface GTK4 / Libadwaita, un terminal intégré et une barre de progression pour suivre chaque installation.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
+  <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-3C6EB4" alt="Licence GPL-3.0-or-later">
+</p>
+
+---
+
+## Présentation
+
+**PS5 Fedora - First Run Assistant** s'ouvre au premier démarrage de Fedora, une fois arrivé sur le bureau, pour compléter l'installation sans ligne de commande. Chaque page propose une étape : choisir la langue, ajouter les dépôts RPM et Flatpak, installer Bazaar, un navigateur, une suite bureautique, des lecteurs multimédias, des jeux, des outils de développement, puis découvrir les liens utiles du projet PS5 Fedora.
+
+- Fenêtre rectangulaire GTK4 / Libadwaita, dans l'esprit de GNOME Setup.
+- Page d'accueil avec le **logo officiel Fedora** en haut et au centre.
+- Listes à cases à cocher (choix multiples), icônes d'applications, boutons **Retour** et **Suivant**.
+- Après validation : **journal de terminal** au centre et **barre de progression** en dessous.
+- **Mise à jour automatique** au lancement : la nouvelle version est installée seule, puis l'assistant redémarre.
+- **Version affichée** dans le coin de la barre de titre et sur les pages d'accueil et de fin.
+- Dernière page : récapitulatif, case **« Ne plus afficher au démarrage »**, bouton **« Relancer le setup »** et bouton **« Désinstaller l'application »**.
+- **Pages modulaires** : chaque page est un fichier avec son numéro d'ordre (`ORDER`), facile à réordonner, masquer ou compléter.
+
+## Aperçu (maquette)
+
+La maquette visuelle se trouve dans [`mockup/index.html`](mockup/index.html) : ouvrez-la dans un navigateur (ou activez GitHub Pages sur la branche `main`, dossier `/`, puis ouvrez `/mockup/`). Elle présente sept écrans : accueil, langue, dépôts, navigateurs, installation, liens utiles et fin du setup.
+
+## Installation rapide (sans cloner le dépôt)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash
+```
+
+Le script télécharge uniquement l'archive de l'application (dernière release, sinon `main`), puis lance son installateur. Seuls les fichiers utiles à l'application sont copiés : le code, les traductions, les icônes et le numéro de version. La documentation du dépôt n'est pas installée.
+
+Mot de passe administrateur demandé (via `pkexec`) :
+
+| Élément | Emplacement |
+| --- | --- |
+| Application | `/opt/ps5-first-run/app` |
+| Lanceur | `/usr/local/bin/ps5-first-run` |
+| Entrée du menu | `/usr/share/applications/ps5-first-run.desktop` |
+| Démarrage automatique | `/etc/xdg/autostart/ps5-first-run.desktop` |
+| Icône | `/usr/share/icons/hicolor/scalable/apps/ps5-first-run.svg` |
+| Réglages | `~/.config/ps5-first-run/config.json` |
+
+## Installation depuis le dépôt (développement)
+
+```bash
+git clone https://github.com/nexgen999/PS5-Fedora_First-Run-Assistant.git
+cd PS5-Fedora_First-Run-Assistant
+bash app/install.sh
+```
+
+Dépendances installées automatiquement si `import gi` échoue : `python3-gobject`, `gtk4`, `libadwaita`, `polkit`, `desktop-file-utils`, `curl`.
+
+## Utilisation
+
+- Lancer depuis le menu des applications, ou avec `ps5-first-run`.
+- Options : `--version`, `--autostart` (démarrage automatique), `--page <id>` (ouvrir une page précise), `--no-update` (ne pas chercher de mise à jour).
+- Si le setup est terminé et que **« Ne plus afficher au démarrage »** est coché, l'assistant ne s'ouvre plus au démarrage automatique ; il reste lançable à la main.
+- Journal des installations : `~/.local/state/ps5-first-run/install.log`.
+
+## Pages et contenus
+
+| Ordre | Page | Éléments proposés |
+| --- | --- | --- |
+| 10 | Accueil | Logo Fedora, message de bienvenue, version |
+| 20 | Langue | Français, English (appliquée immédiatement) |
+| 30 | Dépôts RPM et Flatpak | RPM Fusion Free, RPM Fusion Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia, actualisation des dépôts |
+| 40 | Bazaar | Bazaar (`io.github.kolunmi.Bazaar`) |
+| 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
+| 60 | Bureautique | LibreOffice, ONLYOFFICE, Apache OpenOffice |
+| 70 | Multimédia | MPC-QT, VLC, Kodi, Spotify, codecs multimédias (RPM Fusion) |
+| 80 | Jeux | Steam, Lutris, Heroic, Bottles, RetroArch, ProtonUp-Qt |
+| 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
+| 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
+| 110 | Liens utiles | Dépôts GitHub PS5 Fedora (nexgen999), Fedora, wiki, documentation, dépôts recommandés |
+| 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
+
+Les applications passent par Flathub, ce qui garantit les codecs audio et vidéo et des mises à jour suivies. Les dépôts RPM sont installés avec `dnf`.
+
+## Modifier l'ordre, masquer ou ajouter une page
+
+Chaque page vit dans `app/frun/pages/<id>.py` et déclare :
+
+```python
+ID = "browsers"
+ORDER = 50        # plus petit = plus tôt dans le setup
+TITLE_KEY = "page.browsers.title"
+ITEM_IDS = [...]
+DEFAULTS = [...]
+```
+
+- **Réordonner** : changer `ORDER` dans le fichier de la page (ex. `50` → `45`).
+- **Masquer** : ajouter l'identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
+- **Sans toucher au code** : dans `~/.config/ps5-first-run/config.json` :
+  `"pages": {"order": {"browsers": 45}, "hidden": ["utilities"]}`
+- **Ajouter une application** : ajouter un `Item` dans `app/frun/catalog.py` (titre, icône, étapes `Step`), puis l'inscrire dans `ITEM_IDS` de la page. Ajouter sa description dans `app/langs/fr.json` et `app/langs/en.json`.
+
+## Mise à jour automatique
+
+Au lancement, l'application compare sa version à la dernière release GitHub (et à `main`). Si une version plus récente existe, elle est téléchargée, installée dans `/opt/ps5-first-run` avec `install.sh` (une seule demande de mot de passe), puis l'assistant redémarre automatiquement.
+
+## Désinstallation
+
+Depuis la dernière page du setup, bouton **« Désinstaller l'application »**, ou en terminal :
+
+```bash
+sudo /opt/ps5-first-run/app/install.sh --uninstall
+```
+
+Les applications installées et les réglages personnels sont conservés.
+
+## Structure du dépôt
+
+```text
+app/
+  ps5-first-run              lanceur
+  ps5-first-run.desktop
+  install.sh                 installation / désinstallation (pkexec)
+  version.txt                version affichée, comparée par l'updater
+  icons/                     logo officiel Fedora + icône de l'application
+  langs/fr.json, en.json     traductions
+  frun/
+    app.py                   Adw.Application, options en ligne de commande
+    window.py                wizard : pages, navigation, vue d'installation, MAJ auto
+    catalog.py               catalogue des éléments installables (source unique)
+    runner.py                exécution des commandes, journal, progression
+    updater.py               mise à jour automatique et relance
+    terminal.py              terminal intégré + barre de progression
+    theme.py, i18n.py, paths.py, net.py, icons.py
+    pages/
+      registry.py            ordre des pages et pages masquées
+      base.py                composants partagés
+      welcome.py, language.py, repos.py, bazaar.py, browsers.py, office.py,
+      multimedia.py, games.py, coding.py, utilities.py, links.py, finish.py
+mockup/index.html            maquette visuelle de l'interface
+tools/bootstrap.sh           installation à distance (une ligne)
+tools/gen_mockup.py          régénère la maquette
+instructions.md              cahier des charges et suivi du projet
+```
+
+## Liens utiles
+
+- Dépôt : [nexgen999/PS5-Fedora_First-Run-Assistant](https://github.com/nexgen999/PS5-Fedora_First-Run-Assistant)
+- Projet PS5 Fedora : [nexgen999/PS5-Fedora](https://github.com/nexgen999/PS5-Fedora)
+- Desktop Edition : [nexgen999/PS5-Fedora_Desktop-Edition](https://github.com/nexgen999/PS5-Fedora_Desktop-Edition)
+- Gaming Center : [nexgen999/PS5-Fedora_Gaming-Center](https://github.com/nexgen999/PS5-Fedora_Gaming-Center)
+- System Manager : [nexgen999/PS5-Fedora_System-Manager](https://github.com/nexgen999/PS5-Fedora_System-Manager)
+- Guides : [nexgen999/PS5-Fedora-Guides](https://github.com/nexgen999/PS5-Fedora-Guides)
+- Fedora : [fedoraproject.org](https://fedoraproject.org/) · [Wiki Fedora](https://fedoraproject.org/wiki/Fedora_Project_Wiki) · [Flathub](https://flathub.org/) · [RPM Fusion](https://rpmfusion.org/)
+
+## Licence
+
+GPL-3.0-or-later.
