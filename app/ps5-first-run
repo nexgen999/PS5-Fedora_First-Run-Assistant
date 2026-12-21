@@ -14,11 +14,8 @@ export PS5FR_APP_DIR="$APP_DIR"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ps5-first-run"
 LOG="$STATE_DIR/launch-error.log"
 
-fail() {
-    local code="$1" message="$2"
-    mkdir -p "$STATE_DIR" 2>/dev/null || true
-    printf '%s\n' "$message" >> "$LOG" 2>/dev/null || true
-    printf '%s\n' "$message" >&2
+show_error() {
+    local message="$1"
     if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ -z "${PS5FR_NO_DIALOG:-}" ]; then
         if command -v zenity >/dev/null 2>&1; then
             zenity --error --no-wrap --title="PS5 Fedora - First Run Assistant" \
@@ -27,6 +24,14 @@ fail() {
             notify-send "PS5 Fedora - First Run Assistant" "$message" >/dev/null 2>&1 || true
         fi
     fi
+}
+
+fail() {
+    local code="$1" message="$2"
+    mkdir -p "$STATE_DIR" 2>/dev/null || true
+    printf '%s\n' "$message" >> "$LOG" 2>/dev/null || true
+    printf '%s\n' "$message" >&2
+    show_error "$message"
     exit "$code"
 }
 
@@ -54,14 +59,30 @@ Installe-les avec :
 Puis relance : ps5-first-run"
 fi
 
+# La sortie standard reste visible (--version) ; la sortie d'erreur est
+# enregistrée dans le journal et affichée si l'application s'arrête mal.
+ERR_FILE="$(mktemp 2>/dev/null || echo "/tmp/ps5-first-run-$$.err")"
 export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
 mkdir -p "$STATE_DIR" 2>/dev/null || true
-"$PYTHON" -m frun "$@"
+"$PYTHON" -m frun "$@" 2>"$ERR_FILE"
 status=$?
 if [ "$status" -ne 0 ]; then
+    output="$(cat "$ERR_FILE" 2>/dev/null || true)"
+    if [ -n "$output" ]; then
+        {
+            printf '\n[%s] python3 -m frun (code %s)\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$status"
+            printf '%s\n' "$output"
+        } >> "$LOG" 2>/dev/null || true
+    fi
+    details="$(printf '%s\n' "$output" | tail -n 8)"
+    message="L'assistant s'est arrêté avec le code $status.
+$details
+Journal complet : $LOG"
+    show_error "$message"
     if [ -s "$LOG" ]; then
         printf '\n--- Dernières lignes du journal (%s) ---\n' "$LOG" >&2
         tail -n 25 "$LOG" >&2
     fi
 fi
+rm -f "$ERR_FILE"
 exit "$status"

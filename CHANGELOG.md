@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.1 — 2026-12-21
+
+Diagnostic de lancement complet et installation depuis un clone.
+
+- Lanceur : la sortie d'erreur de Python est toujours capturée, ajoutée à
+  `~/.local/state/ps5-first-run/launch-error.log` et affichée (Zenity ou
+  notification) avec le code de sortie, même pour une erreur avant le
+  démarrage de l'interface.
+- `frun/__main__.py` : une erreur d'import écrit elle-même le journal.
+- Nouveau `install.sh` à la racine du dépôt : `sudo bash install.sh` depuis un
+  clone installe `app/` dans `/opt/ps5-first-run`.
+- README : section « Installation depuis un dossier dans ton répertoire
+  (clone) » et lancement direct `./app/ps5-first-run`.
+
 ## v0.2.0 — 2026-12-21
 
 Fiabilisation du lancement et aperçu dans le README.

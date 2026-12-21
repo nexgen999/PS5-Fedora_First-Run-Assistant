@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.2.1-3C6EB4" alt="Version 0.2.1">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -67,12 +67,20 @@ Mot de passe administrateur demandé (via `pkexec`) :
 | Icône | `/usr/share/icons/hicolor/scalable/apps/ps5-first-run.svg` |
 | Réglages | `~/.config/ps5-first-run/config.json` |
 
-## Installation depuis le dépôt (développement)
+## Installation depuis un dossier dans ton répertoire (clone)
+
+Comme les autres projets PS5 Fedora, l'application peut s'installer depuis un dossier cloné dans ton dossier personnel :
 
 ```bash
 git clone https://github.com/nexgen999/PS5-Fedora_First-Run-Assistant.git
 cd PS5-Fedora_First-Run-Assistant
-bash app/install.sh
+sudo bash install.sh
+```
+
+Le dossier `app/` est copié dans `/opt/ps5-first-run` et la commande `ps5-first-run` est créée. Le clone dans ton répertoire n'est pas nécessaire au fonctionnement, mais il permet de relancer l'installation ou de tester sans installer :
+
+```bash
+./app/ps5-first-run --no-update
 ```
 
 Dépendances installées automatiquement si l'import complet `gi` + GTK 4.0 + Adw 1 échoue : `python3-gobject`, `gtk4`, `libadwaita`, `polkit`, `desktop-file-utils`, `curl`.
@@ -87,6 +95,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 - Journal des installations : `~/.local/state/ps5-first-run/install.log`.
 - Journal de lancement (erreurs) : `~/.local/state/ps5-first-run/launch-error.log`.
 - En cas de souci au lancement, lancer `ps5-first-run` dans un terminal : le message d'erreur s'affiche et une fenêtre Zenity/notification apparaît.
+- Le journal `launch-error.log` contient aussi la sortie d'erreur de Python (même une erreur d'import au tout début).
 
 ## Pages et contenus
 
@@ -165,6 +174,7 @@ app/
       multimedia.py, games.py, coding.py, utilities.py, links.py, finish.py
 mockup/index.html            maquette visuelle de l'interface
 docs/screenshots/            captures d'écran de la maquette (README)
+install.sh                   raccourci racine : installe app/ depuis un clone
 tools/bootstrap.sh           installation à distance (une ligne)
 tools/gen_mockup.py          régénère la maquette
 instructions.md              cahier des charges et suivi du projet

@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.0` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.1` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -63,7 +63,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.0)
+  version.txt                version (0.2.1)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
@@ -85,6 +85,7 @@ app/
       welcome.py (10), language.py (20), repos.py (30), bazaar.py (40),
       browsers.py (50), office.py (60), multimedia.py (70), games.py (80),
       coding.py (90), utilities.py (100), links.py (110), finish.py (130)
+install.sh                   raccourci racine (clone → app/install.sh)
 mockup/index.html            maquette (7 écrans)
 docs/screenshots/            captures d'écran de la maquette (README)
 tools/bootstrap.sh           installation à distance
