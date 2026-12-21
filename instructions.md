@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.3` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.4` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -44,6 +44,11 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 28 | Pages et ordre à compléter au fur et à mesure | À poursuivre | voir § 7 |
 | 29 | Captures d'écran de la maquette dans le README | Fait | `docs/screenshots/`, section « Aperçu » |
 | 30 | L'application doit se lancer même si un prérequis manque (message clair) | Fait | lanceur bash, journal `launch-error.log`, vérif dans `install.sh` |
+| 31 | Multimédia : mpv à la place de MPC-QT, ajout de Cine | Fait | `catalog.py`, `pages/multimedia.py` |
+| 32 | Bureautique : ajout de Notepadqq, Notepad Next, Obsidian | Fait | `catalog.py`, `pages/office.py` |
+| 33 | Bouton Retour réparé | Fait | transition `SLIDE_RIGHT` (voir § 8, v0.2.4) |
+| 34 | Mise à jour automatique au lancement, icône « vérifier l'application », icône « changelog » | Fait | `window.py` (`start_update_check`, `check_updates`, `show_changelog`) |
+| 35 | Changelog sur le dépôt en FR et EN | Fait | `CHANGELOG.md`, `CHANGELOG.en.md`, `app/changelogs/` |
 
 ## 3. Conventions
 
@@ -63,7 +68,8 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.3)
+  version.txt                version (0.2.4)
+  changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
@@ -71,7 +77,7 @@ app/
     app.py                   Adw.Application, options --version/--autostart/--page/--no-update,
                              journal des erreurs dans ~/.local/state/ps5-first-run/launch-error.log
     window.py                WizardWindow : pile de pages, pied de page, vue installation,
-                             mise à jour auto, désinstallation
+                             mise à jour auto + vérification manuelle, changelog, désinstallation
     catalog.py               ITEMS : Step(cmd|shell, root), Item(titre, icône, étapes)
     runner.py                Runner : exécute les étapes, journal, progression, élévation
     updater.py               check(), apply(), relaunch(), uninstall_self()
@@ -141,6 +147,13 @@ Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
 
 Créer `app/langs/<code>.json` (copier `fr.json`) et inscrire le code et son nom
 dans `LANG_NAMES` (`app/frun/i18n.py`). La page Langue le détecte seul.
+
+### Changelog
+
+- Tenir à jour `CHANGELOG.md` (français), `CHANGELOG.en.md` (anglais) et les
+  copies affichées par l'application `app/changelogs/fr.md` et `en.md`.
+- `install.sh` copie `app/changelogs/` dans `/opt/ps5-first-run/app` ;
+  l'archive de release contient aussi `app/changelogs/`.
 
 ### Régénérer la maquette
 
@@ -218,6 +231,13 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
   fenêtre d'erreur du lanceur (« code 143 ») car `stop_instances` tuait
   l'application elle-même (même risque pour la mise à jour). Les ancêtres du
   processus d'installation sont maintenant exclus du `kill`.
+- Correctif v0.2.4 (bouton Retour) : `Gtk.StackTransitionType.SLIDE_RIGHT_LEFT`
+  n'existe pas en GTK 4 → `AttributeError` dans `go_to()`. `current_id`
+  changeait mais la pile et le pied de page n'étaient pas mis à jour : l'écran
+  ne bougeait pas, et un clic sur Suivant affichait la page précédente.
+  Remplacé par `SLIDE_RIGHT`, et la transition est calculée avant de modifier
+  l'état. Vérifié par un test de clics réels sur les boutons (aller-retour
+  accueil ↔ langue ↔ dépôts, installation, bazaar).
 - Captures d'écran (Playwright, maquette `mockup/index.html`) dans
   `docs/screenshots/` : accueil, langue, dépôts, navigateurs, installation,
   liens utiles, fin. Accueil vérifié après correction du logo Fedora.

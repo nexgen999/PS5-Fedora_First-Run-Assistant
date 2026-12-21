@@ -323,19 +323,46 @@ _register(
         (Step(shell=OPENOFFICE_SCRIPT, root=True),),
     )
 )
+_register(
+    _flatpak_item(
+        "office-notepadqq",
+        "Notepadqq",
+        "com.notepadqq.Notepadqq",
+    )
+)
+_register(
+    _flatpak_item(
+        "office-notepadnext",
+        "Notepad Next",
+        "com.github.dail8859.NotepadNext",
+    )
+)
+_register(
+    _flatpak_item(
+        "office-obsidian",
+        "Obsidian",
+        "md.obsidian.Obsidian",
+    )
+)
 
 # ------------------------------------------------------------------ multimédia
 
 _register(
     _flatpak_item(
-        "media-mpcqt",
-        "MPC-QT",
-        "io.github.mpc_qt.mpc-qt",
-        desc_key="item.media-mpcqt.desc",
+        "media-mpv",
+        "mpv",
+        "io.mpv.Mpv",
     )
 )
 _register(
     _flatpak_item("media-vlc", "VLC", "org.videolan.VLC", badge_key="badge.recommended")
+)
+_register(
+    _flatpak_item(
+        "media-cine",
+        "Cine",
+        "io.github.diegopvlk.Cine",
+    )
 )
 _register(_flatpak_item("media-kodi", "Kodi", "tv.kodi.Kodi"))
 _register(_flatpak_item("media-spotify", "Spotify", "com.spotify.Client"))

@@ -31,6 +31,8 @@ FH = "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/{}.png"
 ICON_SERVER = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><circle cx="8" cy="7" r=".8" fill="#1c71d8"/><circle cx="8" cy="17" r=".8" fill="#1c71d8"/></svg>'
 ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>'
 ICON_VIDEO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="#1c71d8"/></svg>'
+ICON_UPDATE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#1c71d8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>'
+ICON_INFO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#1c71d8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#1c71d8"/></svg>'
 ICON_PACKAGE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>'
 ICON_REFRESH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>'
 ICON_GLOBE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1c71d8" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.6 3 14.4 0 17M12 3.5c-3 2.6-3 14.4 0 17"/></svg>'
@@ -125,7 +127,7 @@ def window(
         '<div class="window">'
         '<div class="titlebar"><div class="tb-side"></div>'
         f'<div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">{subtitle}</div></div>'
-        f'<div class="tb-side end"><span class="version-pill">v{VERSION}</span></div></div>'
+        f'<div class="tb-side end"><span class="tb-icon">{ICON_UPDATE}</span><span class="tb-icon">{ICON_INFO}</span><span class="version-pill">v{VERSION}</span></div></div>'
         f'<div class="content">{content}</div>{footer_html}</div>'
     )
 
@@ -330,6 +332,7 @@ body.single .gallery { padding: 28px; min-height: 100vh; justify-content: center
 .tb-titles { flex: 1; text-align: center; min-width: 0; }
 .tb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
 .tb-sub { font-size: 11.5px; color: #737373; height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-icon { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(28,113,216,.10); margin-left: 6px; }
 .version-pill { border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; background: rgba(81,162,218,.20); color: #1c71d8; white-space: nowrap; }
 .content { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 

@@ -11,13 +11,26 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import catalog, paths, runner as runner_module, updater  # noqa: E402
+from . import catalog, i18n, paths, runner as runner_module, updater  # noqa: E402
 from .i18n import T  # noqa: E402
 from .pages import base as page_base  # noqa: E402
 from .pages import registry  # noqa: E402
 from .terminal import TerminalView  # noqa: E402
 
 INSTALL_PAGE = "__install__"
+
+
+def _plain_markdown(text: str) -> str:
+    """Texte lisible pour le changelog (sans les marques Markdown)."""
+    lines: list[str] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            title = stripped.lstrip("#").strip()
+            lines.append(title.upper() if line.startswith("## ") else title)
+        else:
+            lines.append(line.replace("**", ""))
+    return "\n".join(lines)
 
 
 class WizardWindow(Adw.ApplicationWindow):
@@ -74,6 +87,29 @@ class WizardWindow(Adw.ApplicationWindow):
         self.title_widget = Adw.WindowTitle(title=paths.APP_NAME, subtitle="")
         self.header = Adw.HeaderBar()
         self.header.set_title_widget(self.title_widget)
+        # Petites icônes : vérifier les mises à jour et lire le changelog.
+        self.update_button = Gtk.Button(icon_name="software-update-available-symbolic")
+        self.update_button.add_css_class("flat")
+        self.update_button.set_valign(Gtk.Align.CENTER)
+        self.update_button.set_tooltip_text(T("common.check_updates"))
+        try:
+            self.update_button.update_property([Gtk.AccessibleProperty.LABEL], [T("common.check_updates")])
+        except Exception:  # noqa: BLE001 - accessibilité facultative
+            pass
+        self.update_button.connect("clicked", lambda *_: self.check_updates())
+        self.header.pack_end(self.update_button)
+
+        self.changelog_button = Gtk.Button(icon_name="help-about-symbolic")
+        self.changelog_button.add_css_class("flat")
+        self.changelog_button.set_valign(Gtk.Align.CENTER)
+        self.changelog_button.set_tooltip_text(T("common.changelog_tooltip"))
+        try:
+            self.changelog_button.update_property([Gtk.AccessibleProperty.LABEL], [T("common.changelog_tooltip")])
+        except Exception:  # noqa: BLE001 - accessibilité facultative
+            pass
+        self.changelog_button.connect("clicked", lambda *_: self.show_changelog())
+        self.header.pack_end(self.changelog_button)
+
         version = page_base.label(f"v{paths.APP_VERSION}", "frun-version-pill", wrap=False)
         version.set_valign(Gtk.Align.CENTER)
         version.set_tooltip_text(T("common.version_tooltip", version=paths.APP_VERSION))
@@ -210,13 +246,15 @@ class WizardWindow(Adw.ApplicationWindow):
                 return
             page_id = ids[0]
         module = self.pages[ids.index(page_id)]
-        self.current_id = page_id
+        # Transition choisie avant de modifier l'état : une erreur ici ne doit
+        # pas laisser current_id et la page affichée désynchronisés.
         if initial:
             transition = Gtk.StackTransitionType.CROSSFADE
         elif direction == "back":
-            transition = Gtk.StackTransitionType.SLIDE_RIGHT_LEFT
+            transition = Gtk.StackTransitionType.SLIDE_RIGHT
         else:
             transition = Gtk.StackTransitionType.SLIDE_LEFT_RIGHT
+        self.current_id = page_id
         self.stack.set_transition_type(transition)
         self.stack.set_visible_child_name(page_id)
         self.title_widget.set_subtitle(T(module.TITLE_KEY) if module.TITLE_KEY else "")
@@ -240,6 +278,7 @@ class WizardWindow(Adw.ApplicationWindow):
         self.back_button.set_visible(back_visible)
         self.back_button.set_sensitive(not self.updating)
         self.next_button.set_sensitive(not self.updating)
+        self.update_button.set_sensitive(not self.updating)
 
         next_label = getattr(module, "next_label", None)
         if callable(next_label):
@@ -406,6 +445,86 @@ class WizardWindow(Adw.ApplicationWindow):
 
     def start_update_check(self) -> None:
         threading.Thread(target=self._update_check_worker, daemon=True).start()
+
+    def check_updates(self) -> None:
+        """Vérification manuelle des mises à jour (icône de la barre de titre)."""
+        if self.updating:
+            return
+        self.updating = True
+        self._refresh_footer()
+        self.banner_revealer.set_reveal_child(True)
+        self.banner_spinner.start()
+        self.banner_label.set_text(T("update.checking"))
+
+        def worker() -> None:
+            GLib.idle_add(self._manual_check_done, updater.check())
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _manual_check_done(self, update) -> bool:
+        self.updating = False
+        self.banner_spinner.stop()
+        self.banner_revealer.set_reveal_child(False)
+        self._refresh_footer()
+        if update.available and update.version:
+            self._begin_update(update.version)
+        elif update.version:
+            self.toast(T("update.up_to_date", version=paths.APP_VERSION))
+        else:
+            self.toast(T("update.check_failed"))
+        return False
+
+    # ------------------------------------------------------------------ changelog
+
+    def changelog_text(self) -> str:
+        """Changelog dans la langue de l'interface (repli sur l'anglais puis le français)."""
+        for lang in (i18n.LANG, "en", "fr"):
+            try:
+                return (paths.CHANGELOG_DIR / f"{lang}.md").read_text(encoding="utf-8")
+            except OSError:
+                continue
+        return ""
+
+    def show_changelog(self) -> None:
+        text = self.changelog_text()
+        if not text:
+            self.open_url(f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md")
+            return
+        try:
+            dialog = Adw.Dialog()
+            dialog.set_title(T("changelog.title"))
+            dialog.set_content_width(660)
+            dialog.set_content_height(580)
+            toolbar = Adw.ToolbarView()
+            header = Adw.HeaderBar()
+            header.set_title_widget(Adw.WindowTitle(title=T("changelog.title")))
+            toolbar.add_top_bar(header)
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            box.append(
+                page_base.label(
+                    T("changelog.current", version=paths.APP_VERSION), "frun-step-label", xalign=0.0
+                )
+            )
+            box.append(
+                page_base.label(_plain_markdown(text), xalign=0.0, wrap=True, selectable=True)
+            )
+            clamp = Adw.Clamp(maximum_size=620, tightening_threshold=60, child=box)
+            clamp.set_margin_top(18)
+            clamp.set_margin_bottom(22)
+            clamp.set_margin_start(18)
+            clamp.set_margin_end(18)
+            scrolled = Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+                vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+                vexpand=True,
+                hexpand=True,
+            )
+            scrolled.set_child(clamp)
+            toolbar.set_content(scrolled)
+            dialog.set_child(toolbar)
+            dialog.present(self)
+        except Exception:  # noqa: BLE001 - repli : changelog sur le dépôt
+            self.open_url(f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md")
 
     def _update_check_worker(self) -> None:
         update = updater.check()

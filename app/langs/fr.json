@@ -9,13 +9,11 @@
   "common.step": "Étape {current} sur {total}",
   "common.selected_count": "{count} sélectionné(s)",
   "common.version_tooltip": "Version {version} de First Run Assistant",
-
   "welcome.title": "Bienvenue dans PS5 Fedora",
   "welcome.subtitle": "Quelques étapes pour un système prêt à l'emploi.",
   "welcome.body": "Cet assistant ajoute les dépôts, les applications et les outils essentiels à votre Fedora. Choisissez ce que vous voulez installer à chaque page, puis suivez l'installation dans le terminal intégré. Vous pourrez relancer l'assistant à tout moment.",
   "welcome.chips": "Dépôts  •  Navigateurs  •  Bureautique  •  Multimédia  •  Jeux  •  Développement  •  Liens utiles",
   "welcome.version": "First Run Assistant v{version}",
-
   "page.language.title": "Langue de l'interface",
   "page.language.subtitle": "Choisissez la langue utilisée par l'assistant.",
   "page.language.label": "Langue",
@@ -23,36 +21,25 @@
   "page.language.note_title": "Modifiable plus tard",
   "page.language.note_body": "Vous pourrez changer la langue à tout moment en relançant l'assistant.",
   "page.language.applied": "Langue appliquée.",
-
   "page.repos.title": "Dépôts RPM et Flatpak",
   "page.repos.subtitle": "Ajoutez les dépôts recommandés pour Fedora 45, les codecs et les applications Flatpak. Les dépôts sont ensuite actualisés.",
-
   "page.bazaar.title": "Boutique d'applications Bazaar",
   "page.bazaar.subtitle": "Bazaar est une boutique moderne pour découvrir et installer des applications Flatpak depuis Flathub.",
-
   "page.browsers.title": "Navigateurs web",
   "page.browsers.subtitle": "Choisissez un ou plusieurs navigateurs. Les versions Flatpak incluent les codecs audio et vidéo.",
-
   "page.office.title": "Bureautique",
-  "page.office.subtitle": "Choisissez votre suite bureautique pour les documents, tableurs et présentations.",
-
+  "page.office.subtitle": "Suites bureautiques, éditeurs de texte et prise de notes pour vos documents.",
   "page.multimedia.title": "Multimédia",
   "page.multimedia.subtitle": "Lecteurs vidéo, musique, Kodi et codecs pour lire tous vos médias.",
-
   "page.games.title": "Jeux",
   "page.games.subtitle": "Magasins, lanceurs et outils pour jouer sur PS5 Fedora.",
-
   "page.coding.title": "Développement",
   "page.coding.subtitle": "Éditeurs de code, Git et GitHub Desktop pour coder sereinement.",
-
   "page.utilities.title": "Outils du bureau",
   "page.utilities.subtitle": "Utilitaires pratiques pour gérer Flatpak, les extensions GNOME et le système.",
-
   "page.links.title": "Liens utiles",
   "page.links.subtitle": "Retrouvez les dépôts GitHub PS5 Fedora, le wiki, la documentation et les dépôts recommandés. Chaque ligne ouvre le lien dans votre navigateur.",
-
   "page.finish.title": "Setup terminé",
-
   "install.title": "Installation",
   "install.subtitle": "Suivez l'avancement dans le journal ci-dessous. La barre de progression indique les étapes terminées.",
   "install.running": "Installation en cours…",
@@ -60,7 +47,6 @@
   "install.completed": "Installation terminée avec succès.",
   "install.completed_toast": "Installation terminée.",
   "install.failed": "{count} élément(s) en échec. Consultez le journal, puis réessayez depuis la page précédente.",
-
   "finish.title": "Votre Fedora est prêt !",
   "finish.installed_count": "{count} élément(s) installé(s) avec l'assistant.",
   "finish.none": "Aucun élément installé pour le moment. Vous pouvez relancer le setup quand vous voulez.",
@@ -74,16 +60,13 @@
   "finish.uninstall_confirm_title": "Désinstaller First Run Assistant ?",
   "finish.uninstall_confirm_body": "L'application sera retirée du système. Les applications déjà installées et vos réglages personnels sont conservés.",
   "finish.version": "First Run Assistant v{version}",
-
   "update.installing": "Mise à jour v{version} — installation automatique…",
   "update.restarting": "{message} Redémarrage de l'assistant…",
   "update.failed": "Mise à jour impossible. L'assistant continue avec la version installée.",
-
   "badge.recommended": "Recommandé",
   "badge.optional": "Optionnel",
   "badge.codecs": "Codecs",
   "badge.needs_rpmfusion": "RPM Fusion requis",
-
   "item.repo-rpmfusion-free.desc": "Dépôt RPM Fusion Free : paquets libres, pilotes et multimédia.",
   "item.repo-rpmfusion-nonfree.desc": "Dépôt RPM Fusion Nonfree : pilotes propriétaires et logiciels non libres.",
   "item.repo-openh264.desc": "Dépôt Fedora Cisco OpenH264 pour la lecture vidéo H.264.",
@@ -93,9 +76,7 @@
   "item.repo-negativo17.desc": "Dépôt tiers negativo17 Multimedia : codecs et pilotes multimédias.",
   "item.repo-refresh.title": "Actualiser les dépôts après l'ajout",
   "item.repo-refresh.desc": "Met à jour la liste des paquets DNF et les informations Flatpak.",
-
   "item.bazaar.desc": "Boutique d'applications moderne pour installer des logiciels Flatpak depuis Flathub.",
-
   "item.browser-opera.desc": "Navigateur Opera avec blocage des publicités et VPN intégré.",
   "item.browser-operagx.desc": "Le navigateur Opera GX pensé pour les joueurs, avec limiteurs de réseau et de mémoire.",
   "item.browser-firefox.desc": "Le navigateur libre de Mozilla, avec protection renforcée contre le pistage.",
@@ -103,40 +84,32 @@
   "item.browser-chrome.desc": "Navigateur Google Chrome avec la synchronisation des comptes Google.",
   "item.browser-chromium.desc": "Navigateur Chromium libre et open source, sans services Google.",
   "item.browser-vivaldi.desc": "Navigateur Vivaldi très personnalisable, avec onglets empilés et panneaux latéraux.",
-
   "item.office-libreoffice.desc": "Suite bureautique libre : Writer, Calc, Impress, Draw, Base et Math.",
   "item.office-onlyoffice.desc": "Suite bureautique compatible avec les formats Microsoft Office.",
   "item.office-openoffice.desc": "Suite Apache OpenOffice 4 : traitement de texte, tableur et présentations.",
-
-  "item.media-mpcqt.desc": "Lecteur vidéo léger MPC-QT, basé sur mpv, avec une interface simple.",
   "item.media-vlc.desc": "Lecteur multimédia VLC, lit presque tous les formats audio et vidéo.",
   "item.media-kodi.desc": "Centre multimédia Kodi pour films, séries, musique et photos.",
   "item.media-spotify.desc": "Écoutez de la musique en streaming avec Spotify.",
   "item.media-codecs.title": "Codecs multimédias",
   "item.media-codecs.desc": "Installe les codecs vidéo et audio (FFmpeg, GStreamer) depuis RPM Fusion. Activez d'abord RPM Fusion à la page Dépôts.",
-
   "item.game-steam.desc": "Magasin Steam et Steam Play (Proton) pour jouer sur Linux.",
   "item.game-lutris.desc": "Lanceur de jeux qui regroupe Steam, GOG, Epic et émulateurs.",
   "item.game-heroic.desc": "Lanceur pour les jeux Epic Games, GOG et Amazon Prime Gaming.",
   "item.game-bottles.desc": "Gérez facilement des environnements Windows (Wine) pour vos jeux et logiciels.",
   "item.game-retroarch.desc": "Frontend d'émulation multi-consoles basé sur libretro.",
   "item.game-protonup.desc": "Installe et gère les versions de Proton et de Wine pour les jeux.",
-
   "item.dev-vscodium.desc": "Éditeur de code libre, sans télémétrie, basé sur VS Code.",
   "item.dev-vscode.desc": "Éditeur Visual Studio Code de Microsoft avec ses extensions.",
   "item.dev-github-desktop.desc": "Client graphique Git pour GitHub : commits, branches et pull requests.",
   "item.dev-git.desc": "Système de contrôle de version Git en ligne de commande.",
-
   "item.util-flatseal.desc": "Gérez les permissions des applications Flatpak.",
   "item.util-extension-manager.desc": "Parcourez et installez des extensions pour GNOME.",
   "item.util-warehouse.desc": "Gérez les applications Flatpak, leurs données et leurs paramètres.",
   "item.util-gearlever.desc": "Intégrez et gérez facilement les applications AppImage.",
   "item.util-missioncenter.desc": "Surveillez l'utilisation du processeur, de la mémoire, du disque et du réseau.",
-
   "links.group_ps5": "Dépôts GitHub PS5 Fedora (nexgen999)",
   "links.group_fedora": "Fedora et PS5 Linux",
   "links.group_repos": "Dépôts de paquets recommandés",
-
   "link.ps5-fedora.desc": "Projet principal PS5 Fedora : présentation, images et actualités.",
   "link.desktop-edition.desc": "Édition bureau : scripts de construction de l'image Fedora pour PS5.",
   "link.gaming-center.desc": "Gaming Center : émulateurs, catalogues et plugins de jeu.",
@@ -156,5 +129,17 @@
   "link.flathub.desc": "Magasin d'applications Flatpak.",
   "link.rpmfusion.desc": "Dépôt RPM Fusion Free et Nonfree.",
   "link.terra.desc": "Dépôt tiers Terra pour Fedora.",
-  "link.negativo17.desc": "Dépôt multimédia negativo17."
+  "link.negativo17.desc": "Dépôt multimédia negativo17.",
+  "common.check_updates": "Vérifier les mises à jour",
+  "common.changelog_tooltip": "Lire le changelog",
+  "update.checking": "Recherche d'une mise à jour…",
+  "update.up_to_date": "L'application est à jour (v{version}).",
+  "update.check_failed": "Vérification des mises à jour impossible (réseau indisponible ?).",
+  "changelog.title": "Changelog",
+  "changelog.current": "Version installée : {version}",
+  "item.media-mpv.desc": "Lecteur vidéo libre et léger (mpv), avec une excellente qualité de lecture.",
+  "item.media-cine.desc": "Lecteur vidéo simple et moderne pour regarder vos films et vidéos.",
+  "item.office-notepadqq.desc": "Éditeur de texte pour développeurs, aux nombreux langages de programmation.",
+  "item.office-notepadnext.desc": "Notepad Next : éditeur de texte à onglets, alternative libre à Notepad++.",
+  "item.office-obsidian.desc": "Obsidian : prise de notes en Markdown et base de connaissances personnelle."
 }

@@ -9,7 +9,7 @@ ORDER = 70
 TITLE_KEY = "page.multimedia.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["media-mpcqt", "media-vlc", "media-kodi", "media-spotify", "media-codecs"]
+ITEM_IDS = ["media-mpv", "media-vlc", "media-cine", "media-kodi", "media-spotify", "media-codecs"]
 DEFAULTS = ["media-vlc"]
 
 

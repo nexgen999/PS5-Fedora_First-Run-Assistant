@@ -23,6 +23,7 @@ APP_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = APP_DIR.parent
 LANGS_DIR = APP_DIR / "langs"
 ICONS_DIR = APP_DIR / "icons"
+CHANGELOG_DIR = APP_DIR / "changelogs"
 
 
 def _read_version() -> str:

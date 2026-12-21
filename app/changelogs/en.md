@@ -1,0 +1,42 @@
+# Changelog
+
+## v0.2.4 — 2026-12-21
+
+- Multimedia: MPC-QT is replaced by **mpv** (`io.mpv.Mpv`); **Cine** (`io.github.diegopvlk.Cine`) is added.
+- Office: **Notepadqq** (`com.notepadqq.Notepadqq`), **Notepad Next** (`com.github.dail8859.NotepadNext`) and **Obsidian** (`md.obsidian.Obsidian`) are added.
+- **Back** button fixed: the `SLIDE_RIGHT_LEFT` transition does not exist in GTK 4 and raised an exception. The page changed internally but was not shown; users had to click Back then Next to go back.
+- Title bar: two small icons, **Check for updates** and **Read the changelog** (FR / EN inside the application).
+- Automatic update at launch confirmed: the app checks the latest version (GitHub release and `app/version.txt` on `main`), installs it alone and restarts.
+- Repository changelog available in French (`CHANGELOG.md`) and English (`CHANGELOG.en.md`).
+
+## v0.2.3 — 2026-12-21
+
+- Fix: the "Uninstall the application" button showed an error window from the launcher because the install script stopped the application itself during its own uninstallation (and its own update). Parent processes are now spared.
+
+## v0.2.2 — 2026-12-21
+
+- Root cause of "the application does not start" fixed: with GTK's single-instance mode, an old stuck instance without a window kept the application ID and every new launch exited immediately, with no message and no log. Each launch now opens its own window (`NON_UNIQUE`) and the installer stops old instances.
+
+## v0.2.1 — 2026-12-21
+
+- The launcher captures all Python error output (even an import error), writes it to `~/.local/state/ps5-first-run/launch-error.log` and shows it.
+- New `install.sh` at the repository root to install from a clone in the home folder.
+
+## v0.2.0 — 2026-12-21
+
+- Bash launcher: finds Python + PyGObject + GTK 4.0 + Libadwaita 1, clear message when a library is missing, `launch-error.log` journal.
+- `install.sh` checks the full GTK4 / Libadwaita stack and the launcher.
+- `tools/bootstrap.sh` always downloads the `main` archive (`PS5FR_USE_RELEASE=1` for a release).
+- README: "Aperçu" section with the mockup screenshots (`docs/screenshots/`).
+
+## v0.1.0 — 2026-12-21
+
+First release of **PS5 Fedora - First Run Assistant**.
+
+- GTK4 / Libadwaita assistant with 12 ordered, modular pages: welcome, FR/EN language, RPM and Flatpak repositories, Bazaar, browsers, office, multimedia, games, development, desktop tools, useful links, finish.
+- Built-in terminal with coloured log and progress bar for each installation.
+- Automatic update at launch, self-install and application restart.
+- Autostart at login, "Don't show again" option.
+- "Relaunch setup" and "Uninstall the application" buttons on the last page.
+- One-line remote install (`tools/bootstrap.sh`).
+- Visual mockup of the interface (`mockup/index.html`).

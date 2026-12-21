@@ -9,7 +9,14 @@ ORDER = 60
 TITLE_KEY = "page.office.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["office-libreoffice", "office-onlyoffice", "office-openoffice"]
+ITEM_IDS = [
+    "office-libreoffice",
+    "office-onlyoffice",
+    "office-openoffice",
+    "office-notepadqq",
+    "office-notepadnext",
+    "office-obsidian",
+]
 DEFAULTS = ["office-libreoffice"]
 
 

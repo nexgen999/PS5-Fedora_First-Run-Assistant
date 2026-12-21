@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.3-3C6EB4" alt="Version 0.2.3">
+  <img src="https://img.shields.io/badge/version-0.2.4-3C6EB4" alt="Version 0.2.4">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -29,6 +29,7 @@
 - Après validation : **journal de terminal** au centre et **barre de progression** en dessous.
 - **Mise à jour automatique** au lancement : la nouvelle version est installée seule, puis l'assistant redémarre.
 - **Version affichée** dans le coin de la barre de titre et sur les pages d'accueil et de fin.
+- Deux petites icônes dans la barre de titre : **vérifier les mises à jour** et **lire le changelog** (en français ou en anglais selon la langue de l'interface).
 - Dernière page : récapitulatif, case **« Ne plus afficher au démarrage »**, bouton **« Relancer le setup »** et bouton **« Désinstaller l'application »**.
 - **Pages modulaires** : chaque page est un fichier avec son numéro d'ordre (`ORDER`), facile à réordonner, masquer ou compléter.
 
@@ -107,8 +108,8 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 30 | Dépôts RPM et Flatpak | RPM Fusion Free, RPM Fusion Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia, actualisation des dépôts |
 | 40 | Bazaar | Bazaar (`io.github.kolunmi.Bazaar`) |
 | 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
-| 60 | Bureautique | LibreOffice, ONLYOFFICE, Apache OpenOffice |
-| 70 | Multimédia | MPC-QT, VLC, Kodi, Spotify, codecs multimédias (RPM Fusion) |
+| 60 | Bureautique | LibreOffice, ONLYOFFICE, Apache OpenOffice, Notepadqq, Notepad Next, Obsidian |
+| 70 | Multimédia | mpv, VLC, Cine, Kodi, Spotify, codecs multimédias (RPM Fusion) |
 | 80 | Jeux | Steam, Lutris, Heroic, Bottles, RetroArch, ProtonUp-Qt |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
@@ -137,7 +138,14 @@ DEFAULTS = [...]
 
 ## Mise à jour automatique
 
-Au lancement, l'application compare sa version à la dernière release GitHub (et à `main`). Si une version plus récente existe, elle est téléchargée, installée dans `/opt/ps5-first-run` avec `install.sh` (une seule demande de mot de passe), puis l'assistant redémarre automatiquement.
+Au lancement, l'application compare sa version à la dernière release GitHub (et à `main`). Si une version plus récente existe, elle est téléchargée, installée dans `/opt/ps5-first-run` avec `install.sh` (une seule demande de mot de passe), puis l'assistant redémarre automatiquement. L'icône de mise à jour de la barre de titre refait la même vérification à la demande et affiche un message si l'application est à jour.
+
+## Changelog
+
+- Français : [`CHANGELOG.md`](CHANGELOG.md)
+- English: [`CHANGELOG.en.md`](CHANGELOG.en.md)
+
+L'application affiche le même contenu (copies dans `app/changelogs/fr.md` et `app/changelogs/en.md`) via l'icône d'information de la barre de titre.
 
 ## Désinstallation
 
@@ -159,10 +167,12 @@ app/
   version.txt                version affichée, comparée par l'updater
   icons/                     logo officiel Fedora + icône de l'application
   langs/fr.json, en.json     traductions
+  changelogs/fr.md, en.md    changelog affiché dans l'application (FR / EN)
   frun/
     __main__.py              entrée « python3 -m frun »
     app.py                   Adw.Application, options en ligne de commande, journal d'erreurs
-    window.py                wizard : pages, navigation, vue d'installation, MAJ auto
+    window.py                wizard : pages, navigation, vue d'installation, MAJ auto,
+                             icônes mise à jour et changelog
     catalog.py               catalogue des éléments installables (source unique)
     runner.py                exécution des commandes, journal, progression
     updater.py               mise à jour automatique et relance
@@ -175,6 +185,8 @@ app/
       multimedia.py, games.py, coding.py, utilities.py, links.py, finish.py
 mockup/index.html            maquette visuelle de l'interface
 docs/screenshots/            captures d'écran de la maquette (README)
+CHANGELOG.md                 changelog en français
+CHANGELOG.en.md              changelog en anglais
 install.sh                   raccourci racine : installe app/ depuis un clone
 tools/bootstrap.sh           installation à distance (une ligne)
 tools/gen_mockup.py          régénère la maquette

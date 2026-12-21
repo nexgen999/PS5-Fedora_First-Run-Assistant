@@ -136,6 +136,9 @@ if [ -f "$SOURCE/version.txt" ]; then
 fi
 cp -a "$SOURCE/frun" "$PREFIX/app/frun"
 cp -a "$SOURCE/langs" "$PREFIX/app/langs"
+if [ -d "$SOURCE/changelogs" ]; then
+    cp -a "$SOURCE/changelogs" "$PREFIX/app/changelogs"
+fi
 install -d -m 0755 "$PREFIX/app/icons"
 for name in fedora-logo.svg "${SLUG}.svg"; do
     if [ -f "$SOURCE/icons/$name" ]; then
