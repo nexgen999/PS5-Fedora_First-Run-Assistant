@@ -69,6 +69,16 @@ APP_CSS = """
     background-color: alpha(@success_color, 0.18);
     color: @success_color;
 }
+.frun-status-ok {
+    color: @success_color;
+}
+.frun-status-warn {
+    color: #c64600;
+}
+.frun-dev-avatar {
+    border: 3px solid alpha(@accent_bg_color, 0.35);
+    box-shadow: 0 6px 18px alpha(@window_fg_color, 0.16);
+}
 .frun-list {
     background-color: transparent;
 }

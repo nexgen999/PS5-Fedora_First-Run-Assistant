@@ -142,7 +142,7 @@ WELCOME = f"""
   <div class="hero-body">Cet assistant ajoute les dépôts, les applications et les outils essentiels à votre Fedora.
   Choisissez ce que vous voulez installer à chaque page, puis suivez l'installation dans le terminal intégré.
   Vous pourrez relancer l'assistant à tout moment.</div>
-  <div class="badge chip">Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Proton  •  Développement&nbsp; • &nbsp;Liens utiles</div>
+  <div class="badge chip">Essentiel&nbsp; • &nbsp;Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Proton  •  Développement&nbsp; • &nbsp;Liens utiles&nbsp; • &nbsp;Apps nexgen999</div>
   <div class="tiny">First Run Assistant v{VERSION}</div>
 </div>
 """
@@ -286,13 +286,44 @@ FINISH = f"""
 </div>
 """
 
+ESSENTIALS = f"""
+<div class="page">
+  <div class="page-title">PS5 Essentiel</div>
+  <div class="page-sub">Réglages indispensables sur PS5 : ventilation et boost (ps5-linux-tools) et contrôle du matériel.</div>
+  <div class="group">
+    <div class="group-head"><span>Ventilation et boost (obligatoire)</span></div>
+    {row(sym_icon(ICON_SERVER), "ps5-linux-tools — Ventilation et boost", "Installe ps5-linux-tools avec ses dépendances, active ps5fan.service et ps5boost.service et crée ps5-performance.service (ventilateur et boost sur on au démarrage).", badge="Obligatoire", trailing='<span class="status warn">Non installé — sera installé automatiquement</span>')}
+  </div>
+  <div class="group">
+    {row(sym_icon(ICON_INFO), "PS5 Hardware Control", "Contrôle du matériel PS5 : ventilateur, fréquences CPU/GPU, LED. Installation sans mot de passe.", trailing=f'<span class="status">Non installé</span>{check(True)}')}
+  </div>
+</div>
+"""
+
+DEVAPPS = f"""
+<div class="page">
+  <div class="dev-hero">
+    <img class="dev-avatar" src="assets/nexgen999.jpg" alt="nexgen999">
+    <div class="dev-handle">nexgen999</div>
+    <div class="page-title center">Applications recommandées par nexgen999</div>
+    <div class="page-sub center">Applications PS5 Fedora créées par le développeur de l'assistant.</div>
+  </div>
+  <div class="group">
+    {row('<span class="icon-wrap app"><img src="assets/ps5-manager.png" alt=""></span>', "PS5 Fedora Manager", "Gestionnaire tout-en-un pour PS5 Fedora : paquets, Flatpak, services, mises à jour et réglages système.", checked=False)}
+    {row('<span class="icon-wrap app"><img src="assets/gaming-center.png" alt=""></span>', "PS5 Fedora Gaming Center", "Centre de jeux : émulateurs, launchers et outils gaming regroupés dans une seule application.", checked=False)}
+  </div>
+</div>
+"""
+
 SCREENS = [
     ("welcome", "Accueil", window("", WELCOME, footer_back=None, footer_next="Commencer")),
-    ("language", "Langue", window("Langue de l'interface", LANGUAGE, step="Étape 2 sur 12", footer_next="Suivant")),
-    ("repos", "Dépôts", window("Dépôts RPM et Flatpak", REPOS, step="Étape 3 sur 12", footer_next="Installer")),
-    ("browsers", "Navigateurs", window("Navigateurs web", BROWSERS, step="Étape 5 sur 12", footer_next="Installer")),
+    ("language", "Langue", window("Langue de l'interface", LANGUAGE, step="Étape 2 sur 14", footer_next="Suivant")),
+    ("essentials", "PS5 Essentiel", window("PS5 Essentiel", ESSENTIALS, step="Étape 3 sur 14", footer_next="Installer")),
+    ("repos", "Dépôts", window("Dépôts RPM et Flatpak", REPOS, step="Étape 4 sur 14", footer_next="Installer")),
+    ("browsers", "Navigateurs", window("Navigateurs web", BROWSERS, step="Étape 6 sur 14", footer_next="Installer")),
     ("install", "Installation", window("Installation", INSTALL, step="6 sur 9 étapes", footer_next="Continuer", next_disabled=True, back_disabled=True)),
-    ("links", "Liens utiles", window("Liens utiles", LINKS, step="Étape 11 sur 12", footer_next="Suivant")),
+    ("links", "Liens utiles", window("Liens utiles", LINKS, step="Étape 13 sur 14", footer_next="Suivant")),
+    ("devapps", "Apps nexgen999", window("Applications recommandées par nexgen999", DEVAPPS, step="Étape 14 sur 14", footer_next="Suivant")),
     ("finish", "Fin du setup", window("Setup terminé", FINISH, footer=False)),
 ]
 
@@ -411,6 +442,12 @@ body.single .gallery { padding: 28px; min-height: 100vh; justify-content: center
 .btn.pill.primary { background: #3584e4; border-color: transparent; }
 .btn.pill.danger { background: rgba(224, 27, 36, .08); color: #c01c28; border-color: rgba(224, 27, 36, .18); }
 .btn.disabled { opacity: .45; box-shadow: none; }
+.status { font-size: 12px; font-weight: 700; color: #26a269; white-space: nowrap; }
+.status.warn { color: #c64600; }
+.dev-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 6px 0; }
+.dev-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(53,132,228,.35); box-shadow: 0 6px 18px rgba(0,0,0,.16); background: #eef3fa; }
+.dev-handle { font-size: 13px; font-weight: 600; color: #7a8490; }
+.dev-hero .page-title.center, .dev-hero .page-sub.center { text-align: center; }
 """
 
 

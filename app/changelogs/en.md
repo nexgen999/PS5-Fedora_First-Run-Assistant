@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.6 — 2026-12-21
+
+- New **PS5 Essentials** page (before Repositories): **ps5-linux-tools** is installed for good, following the fan-boost wiki (dependencies `git`, `make`, `gcc`, `zlib-devel`, build, `install.sh`), `ps5fan.service` and `ps5boost.service` are enabled and `ps5-performance.service` is created (fan and boost on at boot); **PS5 Hardware Control** is added and installed without a password (`--passwordless`). The assistant checks the real state when the page is shown (`ps5_control` binary, services active and enabled) and installs automatically when something is missing or inactive.
+- New **Apps recommended by nexgen999** page (before Finish): **PS5 Fedora Manager** and **PS5 Fedora Gaming Center** with their icons, and nexgen999's GitHub profile picture centred in a round bubble.
+- French / English translations completed.
+
 ## v0.2.5 — 2026-12-21
 
 - Changelog now shown **inside the main window** (internal page) with a **Back** button to return to the previous page, instead of a separate window. The text is no longer selected.

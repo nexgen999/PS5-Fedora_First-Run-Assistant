@@ -186,12 +186,134 @@ def _appimage_item(
     )
     return _item(item_id, title, f"flathub:{icon_app_id}", (Step(shell=script, root=True),))
 
+# Script PS5 Essentiel : ps5-linux-tools (wiki PS5 Fedora, section fan-boost) :
+# dépendances, compilation, install.sh (ps5fan.service + ps5boost.service),
+# service ps5-performance.service (ventilateur + boost au démarrage) et
+# activation immédiate du ventilateur et du boost.
+ESSENTIAL_TOOLS_SCRIPT = r"""
+set -e
+dnf install -y git make gcc zlib-devel
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+git clone --depth=1 https://github.com/ps5-linux/ps5-linux-tools "$TMP/tools"
+cd "$TMP/tools"
+make
+./install.sh
+cat > /etc/systemd/system/ps5-performance.service <<'EOF'
+[Unit]
+Description=PS5 Fan Control and Boost Mode
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ps5_control --fan on
+ExecStartPost=/usr/local/sbin/ps5_control --boost on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now ps5fan.service ps5boost.service
+systemctl enable --now ps5-performance.service
+/usr/local/sbin/ps5_control --fan on
+/usr/local/sbin/ps5_control --boost on
+"""
+
+# Script PS5 Hardware Control (wiki PS5 Fedora, section hardware-control) : le
+# script officiel refuse de tourner en root et appelle sudo. Depuis pkexec
+# (déjà root), on simule le compte normal pour « id » et on exécute « sudo »
+# directement, puis on installe avec --passwordless (sans mot de passe).
+ESSENTIAL_HWCON_SCRIPT = r"""
+set -e
+REAL_USER="$(getent passwd "${PKEXEC_UID:-0}" | cut -d: -f1)"
+if [ -z "$REAL_USER" ] || [ "$REAL_USER" = "root" ]; then
+    REAL_USER="${SUDO_USER:-$(logname 2>/dev/null || echo root)}"
+fi
+REAL_UID="$(/usr/bin/id -u "$REAL_USER" 2>/dev/null || echo 1000)"
+REAL_HOME="$(getent passwd "$REAL_USER" | cut -d: -f6)"
+SHIM="$(mktemp -d)"
+trap 'rm -rf "$SHIM"' EXIT
+mkdir -p "$SHIM/bin"
+cat > "$SHIM/bin/id" <<SHIMEOF
+#!/bin/bash
+if [ "\$1" = "-u" ]; then echo $REAL_UID; exit 0; fi
+if [ "\$1" = "-un" ] || [ "\$1" = "-nu" ]; then echo $REAL_USER; exit 0; fi
+exec /usr/bin/id "\$@"
+SHIMEOF
+cat > "$SHIM/bin/sudo" <<'SHIMEOF'
+#!/bin/bash
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -n|-E) shift ;;
+        *) break ;;
+    esac
+done
+exec "$@"
+SHIMEOF
+chmod 0755 "$SHIM/bin/id" "$SHIM/bin/sudo"
+curl -fsSL https://raw.githubusercontent.com/NotHavocc/ps5-hwcon-gui/main/install.sh -o "$SHIM/install.sh"
+env HOME="$REAL_HOME" USER="$REAL_USER" LOGNAME="$REAL_USER" XDG_CONFIG_HOME="$REAL_HOME/.config" \
+    PATH="$SHIM/bin:$PATH" bash "$SHIM/install.sh" --passwordless
+if [ -f "$REAL_HOME/.config/autostart/ps5-hwcon-gui.desktop" ]; then
+    chown "$REAL_USER:" "$REAL_HOME/.config/autostart/ps5-hwcon-gui.desktop" 2>/dev/null || true
+fi
+"""
+
+# PS5 Fedora Manager : archive de main + install.sh (GTK4 / Libadwaita).
+MANAGER_SCRIPT = r"""
+set -e
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL https://github.com/nexgen999/ps5-fedora-manager/archive/refs/heads/main.tar.gz -o "$TMP/manager.tar.gz"
+tar -xzf "$TMP/manager.tar.gz" -C "$TMP"
+SCRIPT="$(find "$TMP" -maxdepth 3 -type f -name install.sh | head -n 1)"
+[ -n "$SCRIPT" ] || { echo "install.sh introuvable dans l'archive PS5 Fedora Manager"; exit 1; }
+bash "$SCRIPT"
+"""
+
+# PS5 Fedora Gaming Center : archive de main + app/install.sh.
+GAMING_CENTER_SCRIPT = r"""
+set -e
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL https://github.com/nexgen999/PS5-Fedora_Gaming-Center/archive/refs/heads/main.tar.gz -o "$TMP/gc.tar.gz"
+tar -xzf "$TMP/gc.tar.gz" -C "$TMP"
+SCRIPT="$(find "$TMP" -maxdepth 4 -type f -path '*/app/install.sh' | head -n 1)"
+[ -n "$SCRIPT" ] || { echo "app/install.sh introuvable dans l'archive Gaming Center"; exit 1; }
+bash "$SCRIPT" --source "$(dirname "$SCRIPT")"
+"""
+
 ITEMS: dict[str, Item] = {}
 
 
 def _register(item: Item) -> Item:
     ITEMS[item.id] = item
     return item
+
+
+# ------------------------------------------------------------------ PS5 Essentiel
+
+_register(
+    _item(
+        "essential-tools",
+        "ps5-linux-tools",
+        "applications-system-symbolic",
+        (Step(shell=ESSENTIAL_TOOLS_SCRIPT, root=True),),
+        title_key="item.essential-tools.title",
+        desc_key="item.essential-tools.desc",
+        badge_key="badge.required",
+    )
+)
+_register(
+    _item(
+        "essential-hwcon",
+        "PS5 Hardware Control",
+        "preferences-system-symbolic",
+        (Step(shell=ESSENTIAL_HWCON_SCRIPT, root=True),),
+        desc_key="item.essential-hwcon.desc",
+    )
+)
 
 
 # ------------------------------------------------------------------ dépôts
@@ -566,6 +688,26 @@ _register(
         "Mission Center",
         "io.missioncenter.MissionCenter",
         desc_key="item.util-missioncenter.desc",
+    )
+)
+
+
+# ------------------------------------------------------------------ applications recommandées
+
+_register(
+    _item(
+        "devrec-manager",
+        "PS5 Fedora Manager",
+        "file:ps5-manager",
+        (Step(shell=MANAGER_SCRIPT, root=True),),
+    )
+)
+_register(
+    _item(
+        "devrec-gaming-center",
+        "PS5 Fedora Gaming Center",
+        "file:gaming-center",
+        (Step(shell=GAMING_CENTER_SCRIPT, root=True),),
     )
 )
 

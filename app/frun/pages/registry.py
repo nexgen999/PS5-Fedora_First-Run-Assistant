@@ -19,6 +19,8 @@ from . import (
     bazaar,
     browsers,
     coding,
+    devapps,
+    essentials,
     finish,
     games,
     language,
@@ -35,6 +37,7 @@ from . import (
 MODULES: list[ModuleType] = [
     welcome,
     language,
+    essentials,
     repos,
     bazaar,
     browsers,
@@ -45,6 +48,7 @@ MODULES: list[ModuleType] = [
     coding,
     utilities,
     links,
+    devapps,
     finish,
 ]
 

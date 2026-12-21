@@ -5,12 +5,12 @@
 <h1 align="center">PS5 Fedora - First Run Assistant</h1>
 
 <p align="center">
-  <b>L'assistant graphique de premier démarrage pour PS5 Fedora : dépôts, navigateurs, bureautique, multimédia, jeux, développement et liens utiles.</b><br>
+  <b>L'assistant graphique de premier démarrage pour PS5 Fedora : essentiel PS5, dépôts, navigateurs, bureautique, multimédia, jeux, développement, liens utiles et applications recommandées.</b><br>
   Une interface GTK4 / Libadwaita, un terminal intégré et une barre de progression pour suivre chaque installation.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.5-3C6EB4" alt="Version 0.2.5">
+  <img src="https://img.shields.io/badge/version-0.2.6-3C6EB4" alt="Version 0.2.6">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -21,7 +21,7 @@
 
 ## Présentation
 
-**PS5 Fedora - First Run Assistant** s'ouvre au premier démarrage de Fedora, une fois arrivé sur le bureau, pour compléter l'installation sans ligne de commande. Chaque page propose une étape : choisir la langue, ajouter les dépôts RPM et Flatpak, installer Bazaar, un navigateur, une suite bureautique, des lecteurs multimédias, des jeux, des outils de développement, puis découvrir les liens utiles du projet PS5 Fedora.
+**PS5 Fedora - First Run Assistant** s'ouvre au premier démarrage de Fedora, une fois arrivé sur le bureau, pour compléter l'installation sans ligne de commande. Chaque page propose une étape : choisir la langue, vérifier les indispensables PS5 (ventilation + boost, contrôle matériel), ajouter les dépôts RPM et Flatpak, installer Bazaar, un navigateur, une suite bureautique, des lecteurs multimédias, des jeux, des outils de développement, découvrir les liens utiles et les applications recommandées par nexgen999.
 
 - Fenêtre rectangulaire GTK4 / Libadwaita, dans l'esprit de GNOME Setup.
 - Page d'accueil avec le **logo officiel Fedora** en haut et au centre.
@@ -35,15 +35,17 @@
 
 ## Aperçu
 
-Captures d'écran de la maquette [`mockup/index.html`](mockup/index.html) (sept écrans : accueil, langue, dépôts, navigateurs, installation, liens utiles et fin du setup).
+Captures d'écran de la maquette [`mockup/index.html`](mockup/index.html) (neuf écrans : accueil, langue, PS5 Essentiel, dépôts, navigateurs, installation, liens utiles, applications recommandées et fin du setup).
 
 | Accueil | Langue |
 | --- | --- |
 | ![Accueil](docs/screenshots/01-accueil.png) | ![Langue](docs/screenshots/02-langue.png) |
-| **Dépôts** | **Navigateurs** |
-| ![Dépôts](docs/screenshots/03-depots.png) | ![Navigateurs](docs/screenshots/04-navigateurs.png) |
-| **Installation** | **Liens utiles** |
-| ![Installation](docs/screenshots/05-installation.png) | ![Liens utiles](docs/screenshots/06-liens.png) |
+| **PS5 Essentiel** | **Dépôts** |
+| ![PS5 Essentiel](docs/screenshots/08-essentiel.png) | ![Dépôts](docs/screenshots/03-depots.png) |
+| **Navigateurs** | **Installation** |
+| ![Navigateurs](docs/screenshots/04-navigateurs.png) | ![Installation](docs/screenshots/05-installation.png) |
+| **Liens utiles** | **Applications recommandées** |
+| ![Liens utiles](docs/screenshots/06-liens.png) | ![Applications recommandées](docs/screenshots/09-apps-nexgen999.png) |
 | **Fin du setup** | |
 | ![Fin du setup](docs/screenshots/07-fin.png) | |
 
@@ -105,6 +107,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | --- | --- | --- |
 | 10 | Accueil | Logo Fedora, message de bienvenue, version |
 | 20 | Langue | Français, English (appliquée immédiatement) |
+| 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire : dépendances, `ps5fan.service`, `ps5boost.service`, `ps5-performance.service` avec ventilateur et boost sur on), **PS5 Hardware Control** (sans mot de passe) ; état vérifié à l'affichage et installation automatique si absent ou inactif |
 | 30 | Dépôts RPM et Flatpak | RPM Fusion Free, RPM Fusion Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia, actualisation des dépôts |
 | 40 | Bazaar | Bazaar (`io.github.kolunmi.Bazaar`) |
 | 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
@@ -115,9 +118,12 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
 | 110 | Liens utiles | Dépôts GitHub PS5 Fedora (nexgen999), Fedora, wiki, documentation, dépôts recommandés |
+| 120 | Applications recommandées par nexgen999 | **PS5 Fedora Manager**, **PS5 Fedora Gaming Center** (icônes des dépôts), photo de profil GitHub dans une bulle ronde |
+| 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
 
 Les AppImage de Lutris et Heroic sont téléchargées depuis la dernière release GitHub officielle du projet, placées dans `/opt/appimages` avec un lanceur (`lutris-appimage`, `heroic-appimage`) et une entrée dans le menu. Universe s'installe depuis le dépôt COPR Fedora `ilyasturki/universe` (paquets `universe`, `universe-desktop` et `gamescope`) ; lancer ensuite `universe setup` une fois.
-| 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
+
+Sur la page **PS5 Essentiel**, l'assistant vérifie `/usr/local/sbin/ps5_control`, les services `ps5fan.service`, `ps5boost.service` et `ps5-performance.service` (actifs et activés) ainsi que `/usr/local/bin/ps5-hwcon-gui` (règle sans mot de passe `/opt/ps5-hwcon-gui/passwordless`). Si `ps5-linux-tools` manque ou n'est pas actif, il est installé obligatoirement (guide fan-boost du wiki) ; PS5 Hardware Control utilise le script officiel avec `--passwordless` (guide hardware-control du wiki).
 
 Les applications passent par Flathub, ce qui garantit les codecs audio et vidéo et des mises à jour suivies. Les dépôts RPM sont installés avec `dnf`.
 
@@ -168,7 +174,7 @@ app/
   ps5-first-run.desktop
   install.sh                 installation / désinstallation (pkexec)
   version.txt                version affichée, comparée par l'updater
-  icons/                     logo officiel Fedora, icône de l'application, icône Universe
+  icons/                     logo officiel Fedora, icône de l'application, icône Universe, icônes Manager / Gaming Center, avatar nexgen999
   langs/fr.json, en.json     traductions
   changelogs/fr.md, en.md    changelog affiché dans l'application (FR / EN)
   frun/
@@ -185,9 +191,10 @@ app/
     pages/
       registry.py            ordre des pages et pages masquées
       base.py                composants partagés
-      welcome.py, language.py, repos.py, bazaar.py, browsers.py, office.py,
-      multimedia.py, games.py, proton.py, coding.py, utilities.py, links.py, finish.py
-mockup/index.html            maquette visuelle de l'interface
+      welcome.py, language.py, essentials.py, repos.py, bazaar.py, browsers.py,
+      office.py, multimedia.py, games.py, proton.py, coding.py, utilities.py,
+      links.py, devapps.py, finish.py
+mockup/index.html            maquette visuelle de l'interface (images dans mockup/assets/)
 docs/screenshots/            captures d'écran de la maquette (README)
 CHANGELOG.md                 changelog en français
 CHANGELOG.en.md              changelog en anglais
