@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
+import traceback
 
 import gi
 
@@ -16,6 +18,16 @@ from gi.repository import Adw, Gio, Gtk  # noqa: E402
 from . import i18n, paths  # noqa: E402
 from .theme import ThemeSync  # noqa: E402
 from .window import WizardWindow  # noqa: E402
+
+
+def log_crash(details: str) -> None:
+    """Écrit la trace d'erreur dans le journal de lancement."""
+    try:
+        paths.ensure_dirs()
+        with paths.LAUNCH_LOG.open("a", encoding="utf-8") as handle:
+            handle.write(f"---- {time.strftime('%Y-%m-%d %H:%M:%S')} ----\n{details}\n")
+    except OSError:
+        pass
 
 
 class FirstRunApplication(Adw.Application):
@@ -33,12 +45,23 @@ class FirstRunApplication(Adw.Application):
         self.start_page = start_page
         self.autostart = autostart
         self.update_enabled = update_enabled
+        self.failed = False
         relaunch_args: list[str] = ["--no-update"]
         if autostart:
             relaunch_args.append("--autostart")
         self.relaunch_args = relaunch_args
 
     def do_activate(self) -> None:  # noqa: N802 - API GTK
+        try:
+            self._activate()
+        except Exception:
+            details = traceback.format_exc()
+            log_crash(details)
+            print(details, file=sys.stderr)
+            self.failed = True
+            self.quit()
+
+    def _activate(self) -> None:
         paths.ensure_dirs()
         config = paths.load_config()
         i18n.set_language(str(config.get("language") or "fr"))
@@ -46,7 +69,7 @@ class FirstRunApplication(Adw.Application):
         theme.apply(config)
         try:
             Gtk.Window.set_default_icon_name(paths.APP_SLUG)
-        except AttributeError:
+        except Exception:  # noqa: BLE001 - icône facultative
             pass
         if self.window is None:
             self.window = WizardWindow(
@@ -88,7 +111,10 @@ def main(argv: list[str] | None = None) -> int:
         print(paths.APP_VERSION)
         return 0
 
-    config = paths.load_config()
+    try:
+        config = paths.load_config()
+    except Exception:  # noqa: BLE001 - configuration illisible
+        config = dict(paths.DEFAULT_CONFIG)
     # Au démarrage automatique : ne rien afficher si le setup est terminé et
     # que l'utilisateur a coché « ne plus afficher ».
     if args.autostart and config.get("completed") and config.get("hide_autostart"):
@@ -99,7 +125,14 @@ def main(argv: list[str] | None = None) -> int:
         autostart=args.autostart,
         update_enabled=not args.no_update,
     )
-    return application.run([sys.argv[0], *remaining])
+    try:
+        code = application.run([sys.argv[0], *remaining])
+    except Exception:
+        details = traceback.format_exc()
+        log_crash(details)
+        print(details, file=sys.stderr)
+        return 1
+    return 1 if application.failed else int(code or 0)
 
 
 if __name__ == "__main__":

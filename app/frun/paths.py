@@ -46,6 +46,7 @@ CACHE_HOME = _xdg("XDG_CACHE_HOME", "~/.cache") / APP_SLUG
 
 CONFIG_FILE = CONFIG_HOME / "config.json"
 LOG_FILE = STATE_HOME / "install.log"
+LAUNCH_LOG = STATE_HOME / "launch-error.log"
 ICON_CACHE = CACHE_HOME / "icons"
 
 AUTOSTART_DIRS = (

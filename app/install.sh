@@ -73,12 +73,22 @@ fi
 
 # ------------------------------------------------------------------------ installation
 
-if [ "$SKIP_DEPS" != "1" ] && ! python3 -c "import gi" >/dev/null 2>&1; then
+gtk_ready() {
+    python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Gtk, Adw' >/dev/null 2>&1
+}
+
+if [ "$SKIP_DEPS" != "1" ] && ! gtk_ready; then
     if command -v dnf >/dev/null 2>&1; then
-        echo "Installation des dépendances GTK4 / Libadwaita…"
-        dnf install -y --skip-unavailable python3-gobject gtk4 libadwaita polkit desktop-file-utils curl
+        echo "Installation des dépendances GTK4 / Libadwaita / PyGObject…"
+        dnf install -y --skip-unavailable \
+            python3 python3-gobject gtk4 libadwaita polkit desktop-file-utils curl
     else
-        echo "PyGObject manquant : installe python3-gobject, gtk4 et libadwaita." >&2
+        echo "Dépendances manquantes : installe python3-gobject, gtk4 et libadwaita." >&2
+        exit 1
+    fi
+    if ! gtk_ready; then
+        echo "Les bibliothèques GTK4 / Libadwaita pour Python restent introuvables." >&2
+        echo "Test : python3 -c 'import gi; gi.require_version(\"Adw\", \"1\"); from gi.repository import Gtk, Adw'" >&2
         exit 1
     fi
 fi
@@ -143,11 +153,13 @@ chmod 0644 "$AUTOSTART"
 
 VERSION="$(cat "$PREFIX/app/version.txt" 2>/dev/null || echo "0.0.0")"
 echo "PS5 Fedora - First Run Assistant $VERSION installé dans $PREFIX."
-if PYTHONDONTWRITEBYTECODE=1 "$BIN" --version >/dev/null 2>&1; then
+LAUNCH_OUTPUT="$(PS5FR_NO_DIALOG=1 PYTHONDONTWRITEBYTECODE=1 "$BIN" --version 2>&1)"
+if [ "$LAUNCH_OUTPUT" = "$VERSION" ]; then
     echo "Lanceur vérifié : $SLUG $VERSION"
 else
     echo "Attention : le lanceur n'a pas répondu correctement." >&2
-    echo "Diagnostic : python3 -c 'import gi' && $BIN --version" >&2
+    printf '%s\n' "$LAUNCH_OUTPUT" >&2
+    echo "Diagnostic : python3 -c 'import gi; gi.require_version(\"Adw\", \"1\"); from gi.repository import Gtk, Adw'" >&2
 fi
 echo "Lance-le depuis le menu des applications ou avec : $SLUG"
 echo "Désinstallation : sudo $PREFIX/app/install.sh --uninstall"

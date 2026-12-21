@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-3C6EB4" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.2.0-3C6EB4" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -32,9 +32,21 @@
 - Dernière page : récapitulatif, case **« Ne plus afficher au démarrage »**, bouton **« Relancer le setup »** et bouton **« Désinstaller l'application »**.
 - **Pages modulaires** : chaque page est un fichier avec son numéro d'ordre (`ORDER`), facile à réordonner, masquer ou compléter.
 
-## Aperçu (maquette)
+## Aperçu
 
-La maquette visuelle se trouve dans [`mockup/index.html`](mockup/index.html) : ouvrez-la dans un navigateur (ou activez GitHub Pages sur la branche `main`, dossier `/`, puis ouvrez `/mockup/`). Elle présente sept écrans : accueil, langue, dépôts, navigateurs, installation, liens utiles et fin du setup.
+Captures d'écran de la maquette [`mockup/index.html`](mockup/index.html) (sept écrans : accueil, langue, dépôts, navigateurs, installation, liens utiles et fin du setup).
+
+| Accueil | Langue |
+| --- | --- |
+| ![Accueil](docs/screenshots/01-accueil.png) | ![Langue](docs/screenshots/02-langue.png) |
+| **Dépôts** | **Navigateurs** |
+| ![Dépôts](docs/screenshots/03-depots.png) | ![Navigateurs](docs/screenshots/04-navigateurs.png) |
+| **Installation** | **Liens utiles** |
+| ![Installation](docs/screenshots/05-installation.png) | ![Liens utiles](docs/screenshots/06-liens.png) |
+| **Fin du setup** | |
+| ![Fin du setup](docs/screenshots/07-fin.png) | |
+
+La maquette interactive s'ouvre dans un navigateur (ou activez GitHub Pages sur la branche `main`, dossier `/`, puis ouvrez `/mockup/`). Les captures sont régénérées avec la maquette.
 
 ## Installation rapide (sans cloner le dépôt)
 
@@ -42,7 +54,7 @@ La maquette visuelle se trouve dans [`mockup/index.html`](mockup/index.html) : o
 curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash
 ```
 
-Le script télécharge uniquement l'archive de l'application (dernière release, sinon `main`), puis lance son installateur. Seuls les fichiers utiles à l'application sont copiés : le code, les traductions, les icônes et le numéro de version. La documentation du dépôt n'est pas installée.
+Le script télécharge l'archive de la branche `main` (toujours la dernière version corrigée), puis lance son installateur. Seuls les fichiers utiles à l'application sont copiés : le code, les traductions, les icônes et le numéro de version. La documentation du dépôt n'est pas installée. (Pour prendre une archive de release à la place : `PS5FR_USE_RELEASE=1` avant la commande.)
 
 Mot de passe administrateur demandé (via `pkexec`) :
 
@@ -63,7 +75,9 @@ cd PS5-Fedora_First-Run-Assistant
 bash app/install.sh
 ```
 
-Dépendances installées automatiquement si `import gi` échoue : `python3-gobject`, `gtk4`, `libadwaita`, `polkit`, `desktop-file-utils`, `curl`.
+Dépendances installées automatiquement si l'import complet `gi` + GTK 4.0 + Adw 1 échoue : `python3-gobject`, `gtk4`, `libadwaita`, `polkit`, `desktop-file-utils`, `curl`.
+
+Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de démarrer et affiche un message clair (avec le journal) en cas de problème.
 
 ## Utilisation
 
@@ -71,6 +85,8 @@ Dépendances installées automatiquement si `import gi` échoue : `python3-gobje
 - Options : `--version`, `--autostart` (démarrage automatique), `--page <id>` (ouvrir une page précise), `--no-update` (ne pas chercher de mise à jour).
 - Si le setup est terminé et que **« Ne plus afficher au démarrage »** est coché, l'assistant ne s'ouvre plus au démarrage automatique ; il reste lançable à la main.
 - Journal des installations : `~/.local/state/ps5-first-run/install.log`.
+- Journal de lancement (erreurs) : `~/.local/state/ps5-first-run/launch-error.log`.
+- En cas de souci au lancement, lancer `ps5-first-run` dans un terminal : le message d'erreur s'affiche et une fenêtre Zenity/notification apparaît.
 
 ## Pages et contenus
 
@@ -127,14 +143,15 @@ Les applications installées et les réglages personnels sont conservés.
 
 ```text
 app/
-  ps5-first-run              lanceur
+  ps5-first-run              lanceur (bash : détecte Python + GTK4/Adw, journalise les erreurs)
   ps5-first-run.desktop
   install.sh                 installation / désinstallation (pkexec)
   version.txt                version affichée, comparée par l'updater
   icons/                     logo officiel Fedora + icône de l'application
   langs/fr.json, en.json     traductions
   frun/
-    app.py                   Adw.Application, options en ligne de commande
+    __main__.py              entrée « python3 -m frun »
+    app.py                   Adw.Application, options en ligne de commande, journal d'erreurs
     window.py                wizard : pages, navigation, vue d'installation, MAJ auto
     catalog.py               catalogue des éléments installables (source unique)
     runner.py                exécution des commandes, journal, progression
@@ -147,6 +164,7 @@ app/
       welcome.py, language.py, repos.py, bazaar.py, browsers.py, office.py,
       multimedia.py, games.py, coding.py, utilities.py, links.py, finish.py
 mockup/index.html            maquette visuelle de l'interface
+docs/screenshots/            captures d'écran de la maquette (README)
 tools/bootstrap.sh           installation à distance (une ligne)
 tools/gen_mockup.py          régénère la maquette
 instructions.md              cahier des charges et suivi du projet

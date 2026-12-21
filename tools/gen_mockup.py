@@ -6,11 +6,25 @@ Usage : python3 tools/gen_mockup.py
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGO = (ROOT / "app/icons/fedora-logo.svg").read_text(encoding="utf-8")
-APPICON = (ROOT / "app/icons/ps5-first-run.svg").read_text(encoding="utf-8")
+
+
+def _embed_svg(svg: str, view_box: str) -> str:
+    """Prépare un SVG pour l'intégration dans la page (viewBox + taille fluide)."""
+    head_end = svg.index(">", svg.index("<svg"))
+    head, rest = svg[:head_end], svg[head_end:]
+    head = re.sub(r'\swidth="[^"]*"', "", head, count=1)
+    head = re.sub(r'\sheight="[^"]*"', "", head, count=1)
+    head += f' viewBox="{view_box}" preserveAspectRatio="xMidYMid meet"'
+    return head + rest
+
+
+LOGO = _embed_svg((ROOT / "app/icons/fedora-logo.svg").read_text(encoding="utf-8"), "0 0 267 267")
+APPICON = _embed_svg((ROOT / "app/icons/ps5-first-run.svg").read_text(encoding="utf-8"), "0 0 267 267")
+VERSION = (ROOT / "app/version.txt").read_text(encoding="utf-8").strip()
 
 FH = "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/{}.png"
 
@@ -111,7 +125,7 @@ def window(
         '<div class="window">'
         '<div class="titlebar"><div class="tb-side"></div>'
         f'<div class="tb-titles"><div class="tb-title">PS5 Fedora - First Run Assistant</div><div class="tb-sub">{subtitle}</div></div>'
-        '<div class="tb-side end"><span class="version-pill">v0.1.0</span></div></div>'
+        f'<div class="tb-side end"><span class="version-pill">v{VERSION}</span></div></div>'
         f'<div class="content">{content}</div>{footer_html}</div>'
     )
 
@@ -127,7 +141,7 @@ WELCOME = f"""
   Choisissez ce que vous voulez installer à chaque page, puis suivez l'installation dans le terminal intégré.
   Vous pourrez relancer l'assistant à tout moment.</div>
   <div class="badge chip">Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Développement&nbsp; • &nbsp;Liens utiles</div>
-  <div class="tiny">First Run Assistant v0.1.0</div>
+  <div class="tiny">First Run Assistant v{VERSION}</div>
 </div>
 """
 
@@ -266,7 +280,7 @@ FINISH = f"""
     <button class="btn pill danger">Désinstaller l'application</button>
     <button class="btn pill primary">Terminer</button>
   </div>
-  <div class="tiny center">First Run Assistant v0.1.0</div>
+  <div class="tiny center">First Run Assistant v{VERSION}</div>
 </div>
 """
 

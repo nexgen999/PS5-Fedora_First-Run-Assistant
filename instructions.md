@@ -34,14 +34,16 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.1.0` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.0` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
 | 25 | Maquette visuelle de l'interface | Fait | `mockup/index.html`, `tools/gen_mockup.py` |
 | 26 | README | Fait | `README.md` |
-| 27 | Commit et push sur GitHub | Fait | branche `main`, tag `v0.1.0` |
+| 27 | Commit et push sur GitHub | Fait | branche `main` (tag `v0.2.0` à pousser à la main) |
 | 28 | Pages et ordre à compléter au fur et à mesure | À poursuivre | voir § 7 |
+| 29 | Captures d'écran de la maquette dans le README | Fait | `docs/screenshots/`, section « Aperçu » |
+| 30 | L'application doit se lancer même si un prérequis manque (message clair) | Fait | lanceur bash, journal `launch-error.log`, vérif dans `install.sh` |
 
 ## 3. Conventions
 
@@ -58,14 +60,16 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 
 ```text
 app/
-  ps5-first-run              lanceur (ajoute app/ au sys.path, appelle frun.app.main)
+  ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.1.0)
+  version.txt                version (0.2.0)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
-    app.py                   Adw.Application, options --version/--autostart/--page/--no-update
+    __main__.py              entrée « python3 -m frun »
+    app.py                   Adw.Application, options --version/--autostart/--page/--no-update,
+                             journal des erreurs dans ~/.local/state/ps5-first-run/launch-error.log
     window.py                WizardWindow : pile de pages, pied de page, vue installation,
                              mise à jour auto, désinstallation
     catalog.py               ITEMS : Step(cmd|shell, root), Item(titre, icône, étapes)
@@ -82,6 +86,7 @@ app/
       browsers.py (50), office.py (60), multimedia.py (70), games.py (80),
       coding.py (90), utilities.py (100), links.py (110), finish.py (130)
 mockup/index.html            maquette (7 écrans)
+docs/screenshots/            captures d'écran de la maquette (README)
 tools/bootstrap.sh           installation à distance
 tools/gen_mockup.py          régénère la maquette
 ```
@@ -150,8 +155,9 @@ python3 tools/gen_mockup.py
 - L'application lance `updater.check()` au démarrage, compare avec la dernière
   release et `app/version.txt` sur `main`, puis `updater.apply()` télécharge,
   installe et relance (`updater.relaunch()`).
-- `tools/bootstrap.sh` télécharge l'archive de la dernière release (ou `main`)
-  et exécute `app/install.sh`. Ligne d'installation :
+- `tools/bootstrap.sh` télécharge l'archive de `main` (la plus récente) et
+  exécute `app/install.sh`. `PS5FR_USE_RELEASE=1` pour préférer la dernière
+  release. Ligne d'installation :
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash
@@ -194,3 +200,12 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - Correctif v0.1.0 : la méthode de journal de `TerminalView` s'appelait `append`,
   ce qui écrasait `Gtk.Box.append` et faisait planter l'application au démarrage.
   Renommée `log()`.
+- Correctif v0.2.0 : lanceur bash (détection Python + pile GTK4/Adw complète,
+  message clair + journal), exceptions capturées dans `app.py`, vérification
+  complète des dépendances dans `install.sh`, bootstrap toujours sur `main`,
+  `python3 -m frun`. Testé dans le sandbox : `--version` → `0.2.0`,
+  lancement sans pile GTK → code 1 et message clair, lancement sous GTK Broadway
+  → processus vivant sans erreur, parcours GUI complet → PASS.
+- Captures d'écran (Playwright, maquette `mockup/index.html`) dans
+  `docs/screenshots/` : accueil, langue, dépôts, navigateurs, installation,
+  liens utiles, fin. Accueil vérifié après correction du logo Fedora.

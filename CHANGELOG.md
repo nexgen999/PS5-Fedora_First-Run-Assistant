@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.2.0 — 2026-12-21
+
+Fiabilisation du lancement et aperçu dans le README.
+
+- Lanceur `app/ps5-first-run` réécrit en bash : cherche un Python qui possède
+  PyGObject + GTK 4.0 + Libadwaita 1, affiche un message clair (terminal,
+  Zenity ou notification) si une bibliothèque manque, et écrit les erreurs
+  dans `~/.local/state/ps5-first-run/launch-error.log`.
+- `frun/app.py` : capture et journalise toute exception au lancement ou dans
+  `do_activate` (au lieu de laisser un processus sans fenêtre), puis quitte
+  avec un code d'erreur.
+- `install.sh` : teste la pile complète `gi` + GTK 4.0 + Adw 1 (et non plus
+  seulement `import gi`), installe les paquets attendus si besoin, et vérifie
+  que le lanceur répond bien avec le numéro de version.
+- `tools/bootstrap.sh` : télécharge toujours l'archive de `main` (la plus
+  récente), `PS5FR_USE_RELEASE=1` pour préférer la dernière release.
+- Nouvelle entrée `frun/__main__.py` (`python3 -m frun`).
+- README : section « Aperçu » avec les captures d'écran des sept écrans de la
+  maquette (`docs/screenshots/`).
+- Maquette : logo Fedora affiché en entier (viewBox ajouté) et version
+  lue depuis `app/version.txt`.
+
 ## v0.1.0 — 2026-12-21
 
 Première version de **PS5 Fedora - First Run Assistant**.

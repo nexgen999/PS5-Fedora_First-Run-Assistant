@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
 # Installation à distance de PS5 Fedora - First Run Assistant.
 # Usage : curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash
-# Télécharge uniquement l'archive de l'application (dernière release, sinon main)
-# et lance son install.sh. Rien du dépôt (docs, README…) n'est installé.
+# Télécharge l'archive de la branche main (toujours à jour) et lance son
+# install.sh. Seuls les fichiers de app/ sont installés (pas la documentation).
 set -euo pipefail
 
 REPO="nexgen999/PS5-Fedora_First-Run-Assistant"
 API="https://api.github.com/repos/${REPO}/releases/latest"
-FALLBACK="https://github.com/${REPO}/archive/refs/heads/main.tar.gz"
+MAIN_ARCHIVE="https://github.com/${REPO}/archive/refs/heads/main.tar.gz"
 
 if ! command -v curl >/dev/null 2>&1; then
     echo "curl est requis pour télécharger l'application." >&2
     exit 1
 fi
 
-url=""
-if command -v python3 >/dev/null 2>&1; then
-    url="$(curl -fsSL "$API" 2>/dev/null | python3 -c '
+# Par défaut : archive de la branche main, toujours à jour. Mettre
+# PS5FR_USE_RELEASE=1 pour prendre l'archive de la dernière release.
+url="$MAIN_ARCHIVE"
+if [ "${PS5FR_USE_RELEASE:-0}" = "1" ] && command -v python3 >/dev/null 2>&1; then
+    release_url="$(curl -fsSL "$API" 2>/dev/null | python3 -c '
 import json, sys
 try:
     data = json.load(sys.stdin)
@@ -28,9 +30,9 @@ for asset in data.get("assets") or []:
         print(asset.get("browser_download_url") or "")
         break
 ' 2>/dev/null || true)"
-fi
-if [ -z "$url" ]; then
-    url="$FALLBACK"
+    if [ -n "$release_url" ]; then
+        url="$release_url"
+    fi
 fi
 
 tmp="$(mktemp -d)"

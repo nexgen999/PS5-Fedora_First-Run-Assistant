@@ -1,24 +1,67 @@
-#!/usr/bin/env python3
-"""Lanceur de PS5 Fedora - First Run Assistant."""
+#!/usr/bin/env bash
+# Lanceur de PS5 Fedora - First Run Assistant.
+# Cherche un Python qui possède PyGObject + GTK4 + Libadwaita, lance
+# l'application et affiche un message clair (et un journal) en cas d'échec.
+set -u
 
-from __future__ import annotations
+SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")"
+APP_DIR="$(cd "$(dirname "$SELF")" && pwd)"
+if [ ! -d "$APP_DIR/frun" ]; then
+    APP_DIR="${PS5FR_APP_DIR:-/opt/ps5-first-run/app}"
+fi
+export PS5FR_APP_DIR="$APP_DIR"
 
-import os
-import sys
-from pathlib import Path
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ps5-first-run"
+LOG="$STATE_DIR/launch-error.log"
 
-# Le paquet `frun` vit à côté du lanceur ; un lanceur copié ailleurs
-# (/usr/local/bin) doit quand même retrouver l'installation.
-CANDIDATES = [
-    Path(__file__).resolve().parent,
-    Path(os.environ.get("PS5FR_APP_DIR") or "/opt/ps5-first-run/app"),
-]
-for candidate in CANDIDATES:
-    if (candidate / "frun" / "__init__.py").is_file():
-        sys.path.insert(0, str(candidate))
-        break
+fail() {
+    local code="$1" message="$2"
+    mkdir -p "$STATE_DIR" 2>/dev/null || true
+    printf '%s\n' "$message" >> "$LOG" 2>/dev/null || true
+    printf '%s\n' "$message" >&2
+    if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ -z "${PS5FR_NO_DIALOG:-}" ]; then
+        if command -v zenity >/dev/null 2>&1; then
+            zenity --error --no-wrap --title="PS5 Fedora - First Run Assistant" \
+                --text="$message" >/dev/null 2>&1 &
+        elif command -v notify-send >/dev/null 2>&1; then
+            notify-send "PS5 Fedora - First Run Assistant" "$message" >/dev/null 2>&1 || true
+        fi
+    fi
+    exit "$code"
+}
 
-from frun.app import main  # noqa: E402
+if [ ! -d "$APP_DIR/frun" ]; then
+    fail 1 "Installation introuvable : $APP_DIR/frun est absent.
+Réinstalle l'assistant avec :
+  curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assistant/main/tools/bootstrap.sh | bash"
+fi
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+# Cherche un interpréteur Python avec PyGObject, GTK4 et Libadwaita.
+PYTHON=""
+for candidate in /usr/bin/python3 /usr/local/bin/python3 python3; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+        if "$candidate" -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Gtk, Adw' >/dev/null 2>&1; then
+            PYTHON="$candidate"
+            break
+        fi
+    fi
+done
+
+if [ -z "$PYTHON" ]; then
+    fail 1 "Impossible de lancer l'assistant : les bibliothèques GTK4 / Libadwaita pour Python sont manquantes.
+Installe-les avec :
+  sudo dnf install -y python3-gobject gtk4 libadwaita
+Puis relance : ps5-first-run"
+fi
+
+export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$STATE_DIR" 2>/dev/null || true
+"$PYTHON" -m frun "$@"
+status=$?
+if [ "$status" -ne 0 ]; then
+    if [ -s "$LOG" ]; then
+        printf '\n--- Dernières lignes du journal (%s) ---\n' "$LOG" >&2
+        tail -n 25 "$LOG" >&2
+    fi
+fi
+exit "$status"
