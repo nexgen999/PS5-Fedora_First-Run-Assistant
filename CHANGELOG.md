@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.2 — 2026-12-21
+
+Cause du « l'application ne se lance pas » trouvée et corrigée.
+
+- Avec le mode « instance unique » de GTK, une ancienne instance bloquée sans
+  fenêtre (version 0.1.0 lancée au démarrage automatique, plantée avant
+  d'afficher sa fenêtre) gardait l'identifiant de l'application : chaque
+  nouveau lancement transmettait la demande à cette instance et s'arrêtait
+  aussitôt avec le code 0, sans fenêtre, sans message et sans journal.
+  L'application utilise maintenant `Gio.ApplicationFlags.NON_UNIQUE` : chaque
+  lancement ouvre sa propre fenêtre.
+- `install.sh` (installation et désinstallation) arrête les instances en cours,
+  y compris les anciennes bloquées.
+- Vérifié dans une vraie session D-Bus : avant correctif, 2e lancement = code 0
+  en 0,7 s sans message ; après correctif, la 2e instance reste ouverte.
+
 ## v0.2.1 — 2026-12-21
 
 Diagnostic de lancement complet et installation depuis un clone.

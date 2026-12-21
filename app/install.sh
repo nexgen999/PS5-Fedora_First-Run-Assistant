@@ -58,9 +58,21 @@ if [ "$(id -u)" -ne 0 ] && [ -z "${PS5FR_PREFIX:-}" ]; then
     exit 1
 fi
 
+stop_instances() {
+    # Arrête les instances en cours (dont les anciennes restées bloquées sans
+    # fenêtre, qui gardaient l'identifiant de l'application).
+    command -v pkill >/dev/null 2>&1 || return 0
+    pkill -f '[p]ython3 -m frun' 2>/dev/null || true
+    pkill -f '[p]ython3 [^ ]*ps5-first-run' 2>/dev/null || true
+    pkill -f 'bin/ps5-first-run' 2>/dev/null || true
+    pkill -f 'app/ps5-first-run' 2>/dev/null || true
+    return 0
+}
+
 # ------------------------------------------------------------------ désinstallation
 
 if [ "$MODE" = "uninstall" ]; then
+    stop_instances
     rm -rf "$PREFIX"
     rm -f "$BIN" "$DESKTOP" "$AUTOSTART" "$ICON"
     rm -f "$ICON_ROOT/scalable/apps/${SLUG}.svg"
@@ -119,6 +131,8 @@ for name in fedora-logo.svg "${SLUG}.svg"; do
     fi
 done
 find "$PREFIX/app" -name "__pycache__" -type d -prune -exec rm -rf {} + 2>/dev/null || true
+# Une ancienne instance en mémoire ferait tourner l'ancien code : on l'arrête.
+stop_instances
 
 # ------------------------------------------------------------------ intégration système
 

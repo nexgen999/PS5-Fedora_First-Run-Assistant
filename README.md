@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.1-3C6EB4" alt="Version 0.2.1">
+  <img src="https://img.shields.io/badge/version-0.2.2-3C6EB4" alt="Version 0.2.2">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -96,6 +96,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 - Journal de lancement (erreurs) : `~/.local/state/ps5-first-run/launch-error.log`.
 - En cas de souci au lancement, lancer `ps5-first-run` dans un terminal : le message d'erreur s'affiche et une fenêtre Zenity/notification apparaît.
 - Le journal `launch-error.log` contient aussi la sortie d'erreur de Python (même une erreur d'import au tout début).
+- Chaque lancement ouvre sa propre fenêtre (`NON_UNIQUE`) : une ancienne instance bloquée ne peut plus empêcher le démarrage. L'installation arrête aussi les anciennes instances.
 
 ## Pages et contenus
 

@@ -39,7 +39,11 @@ class FirstRunApplication(Adw.Application):
     ) -> None:
         super().__init__(
             application_id=paths.APP_ID,
-            flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
+            # NON_UNIQUE : chaque lancement ouvre sa propre fenêtre. Avec le mode
+            # « instance unique », une ancienne instance bloquée sans fenêtre
+            # (ex. version 0.1.0 lancée au démarrage) garde l'identifiant et la
+            # nouvelle instance s'arrête aussitôt, sans message ni fenêtre.
+            flags=Gio.ApplicationFlags.NON_UNIQUE,
         )
         self.window: WizardWindow | None = None
         self.start_page = start_page
