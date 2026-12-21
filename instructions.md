@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.7` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.0` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -74,7 +74,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.7)
+  version.txt                version (0.3.0)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
                              playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
@@ -125,9 +125,14 @@ un élément ; sinon il passe simplement à la page suivante.
 ### Changer l'ordre des pages
 
 Modifier `ORDER` dans le module de la page. L'ordre actuel :
-accueil 10, langue 20, essentiel 25, apps nexgen999 27, dépôts 30, bazaar 40,
-navigateurs 50, bureautique 60, multimédia 70, jeux 80, proton 85,
-développement 90, outils 100, liens 110, fin 130.
+accueil 10, langue 20, essentiel 25, apps nexgen999 27, dépôts 30,
+composants système 32, bazaar 40, navigateurs 50, email 55, messagerie 56,
+mots de passe 57, réseau 58, téléchargements 59, bureautique 60, organisation 61,
+finances 64, images 65, audio 68, vidéo (multimedia) 72, streaming 74,
+lecture 76, jeux 80, proton 85, outils jeux vidéo 86, IA 88, développement 90,
+virtualisation 92, mobile 95, personnalisation GNOME 99, outils 100,
+accessibilité 102, périphériques 104, sauvegarde 108, entretien 109,
+liens 110, vérification 120, fin 130.
 
 Sans modifier le code : `~/.config/ps5-first-run/config.json`
 
@@ -149,6 +154,25 @@ Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
   ilyasturki/universe && dnf install -y universe universe-desktop gamescope`),
   icône `app/icons/universe.svg` copiée depuis
   `ui/icons/hicolor/scalable/apps/universe-ui.svg` du dépôt.
+
+### Pages v0.3.0 (catalogue, extensions GNOME, vérification)
+
+- Les pages de sélection (`email.py`, `messaging.py`, `syscomponents.py`, etc.)
+  utilisent `base.selection_page` et `base.collect_selection` : choix multiples
+  sans limite, `DEFAULTS` pour les cases cochées.
+- `catalog.py` : `_register_flatpaks` enregistre les applications Flatpak par
+  lots ; les scripts RPM/COPR sont dans des constantes (`DOCKER_SCRIPT`,
+  `FORGEJO_SCRIPT`, `LAMP_SCRIPT`, `GNOME_EXTENSION_SCRIPT`…).
+  `GNOME_EXTENSION_SCRIPT` télécharge la version compatible avec le shell
+  depuis extensions.gnome.org, l'installe dans `/usr/share/gnome-shell/extensions`
+  et l'ajoute à `enabled-extensions` via `/etc/dconf/db/local.d/00-ps5-extensions`.
+  Extensions actives par défaut : Dash to Dock, Just Perfection, Tiling Shell,
+  Vitals, Clipboard Indicator, Bluetooth Battery Monitor.
+- `pages/verify.py` : contrôles réseau (`ip route`), audio (PipeWire/pactl),
+  GPU (`/dev/dri`), manette PS5 (`/proc/bus/input/devices`), ventilateur/boost
+  (`essentials_state()`), et bouton « Redémarrer » (`pkexec systemctl reboot`).
+- `pages/multimedia.py` est devenue la page Vidéo ; Spotify et les codecs sont
+  sur la page Audio (codecs restent en Vidéo).
 
 ### PS5 Essentiel et applications recommandées (v0.2.6)
 
@@ -240,7 +264,9 @@ curl -fsSL https://raw.githubusercontent.com/nexgen999/PS5-Fedora_First-Run-Assi
 Pages ou éléments à compléter plus tard (demande de l'utilisateur : « on
 ajoutera les autres pages et leur ordre au fur et à mesure ») :
 
-- [ ] Nouvelles pages thématiques (ex. internet/messagerie, création, cloud, sécurité).
+- [x] Pages thématiques créées en v0.3.0 (composants système, email, messagerie, mots de passe, réseau, téléchargements, organisation, finances, images, audio, vidéo, streaming, lecture, outils jeux vidéo, IA, virtualisation, mobile, GNOME, accessibilité, périphériques, sécurité, sauvegarde, entretien, vérification).
+- [x] Personnalisation GNOME : extensions de `common_gnome_extra.yml`, thèmes, curseurs, clavier virtuel.
+- [ ] Revoir les applications page par page avec l'utilisateur (v0.3.1+).
 - [ ] Nouvelles applications par page (compléter `catalog.py` + `ITEM_IDS`).
 - [ ] Options par application (versions, dépôt RPM ou Flatpak).
 - [ ] Choix du mode d'installation (système ou utilisateur).
@@ -248,6 +274,14 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - [ ] Traductions supplémentaires.
 
 ## 8. Vérifications faites
+
+- v0.3.0 : 38 pages, 216 éléments ; `newpages_test.py` (GTK Broadway) →
+  `RESULT PASS` (883 vérifications : ordre des pages, affichage de chaque page
+  en FR et EN, titres/descriptions traduits, sélection multiple, scripts des
+  extensions GNOME, composants système, page de vérification) ; `bash -n` sur
+  tous les scripts du catalogue → 0 erreur ; `compileall` OK ; clés i18n FR/EN
+  identiques (394 clés). Installation réelle des paquets, extensions et
+  services non testable dans le sandbox (pas de dnf, pas de GNOME Shell).
 
 - `python3 -m compileall app/frun` : OK.
 - Test d'import de tous les modules avec un faux module `gi` : OK.

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0 — 2026-12-21
+
+- 23 nouvelles pages pour un assistant complet : **Composants système** (juste après Dépôts), Email, Messagerie, Mots de passe, Réseau et VPN, Téléchargements, Organisation et notes, Finances, Images, Audio, **Vidéo** (ex-Multimédia), Streaming, Lecture, **Outils jeux vidéo** (juste après Proton), IA, Virtualisation, Mobile, Personnalisation GNOME, Accessibilité, Périphériques et matériel, Sécurité, Sauvegarde, Entretien et mises à jour, Vérification finale (avant Fin).
+- **Composants système** : Docker, Podman, Podman Desktop, Cockpit, Portainer, Runtipi, Forgejo, LAMP, Nginx, Caddy, Nginx Proxy Manager, phpMyAdmin, Node.js/npm, pnpm, Bun, Python, Java, Go, Rust, PHP, Ruby et outils de compilation. Plusieurs applications peuvent être cochées par page, sans limite.
+- **Personnalisation GNOME** : GNOME Tweaks, dconf Editor, Onboard (clavier virtuel), thèmes adw-gtk3, Papirus et Bibata, polices de programmation, et les extensions GNOME Shell de `common_gnome_extra.yml` (Dash to Dock, Just Perfection, Tiling Shell, Vitals, Clipboard Indicator et Bluetooth Battery Monitor actives par défaut ; ArcMenu, Blur my Shell, Dhruva, EasyEffects Preset Selector, AppIndicator Support et GSConnect en option).
+- **Outils jeux vidéo** : MangoHud, Goverlay, GameMode, gamescope, vkBasalt et AntiMicroX.
+- **Vérification finale** : réseau, audio, carte graphique, manette PS5, ventilateur et boost, avec bouton de redémarrage.
+- Traductions FR / EN complétées (394 clés).
+
 ## v0.2.7 — 2026-12-21
 
 - Page **Applications recommandées par nexgen999** déplacée juste après **PS5 Essentiel** (avant Dépôts).

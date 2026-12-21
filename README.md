@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.7-3C6EB4" alt="Version 0.2.7">
+  <img src="https://img.shields.io/badge/version-0.3.0-3C6EB4" alt="Version 0.3.0">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -21,7 +21,7 @@
 
 ## Présentation
 
-**PS5 Fedora - First Run Assistant** s'ouvre au premier démarrage de Fedora, une fois arrivé sur le bureau, pour compléter l'installation sans ligne de commande. Chaque page propose une étape : choisir la langue, vérifier les indispensables PS5 (ventilation + boost, contrôle matériel), ajouter les dépôts RPM et Flatpak, installer Bazaar, un navigateur, une suite bureautique, des lecteurs multimédias, des jeux, des outils de développement, découvrir les liens utiles et les applications recommandées par nexgen999.
+**PS5 Fedora - First Run Assistant** s'ouvre au premier démarrage de Fedora, une fois arrivé sur le bureau, pour compléter l'installation sans ligne de commande. Chaque page propose une étape : choisir la langue, vérifier les indispensables PS5 (ventilation + boost, contrôle matériel), ajouter les dépôts RPM et Flatpak, installer les composants système (Docker, Podman, Cockpit, LAMP, Node.js…), puis les applications de chaque domaine (email, messagerie, réseau, images, audio, vidéo, jeux, IA, développement, GNOME, sécurité, sauvegarde…) et terminer par une vérification finale.
 
 - Fenêtre rectangulaire GTK4 / Libadwaita, dans l'esprit de GNOME Setup.
 - Page d'accueil avec le **logo officiel Fedora** en haut et au centre.
@@ -107,18 +107,41 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | --- | --- | --- |
 | 10 | Accueil | Logo Fedora, message de bienvenue, version |
 | 20 | Langue | Français, English (appliquée immédiatement) |
-| 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire : dépendances, `ps5fan.service`, `ps5boost.service`, `ps5-performance.service` avec ventilateur et boost sur on ; icône PS5), **PS5 Hardware Control** (sans mot de passe ; icône du dépôt) ; état vérifié à l'affichage et installation automatique si absent ou inactif |
-| 27 | Applications recommandées par nexgen999 | **PS5 Fedora Manager**, **PS5 Fedora Gaming Center**, **PS5 Fedora System Manager** (icônes des dépôts), photo de profil GitHub dans une bulle ronde |
-| 30 | Dépôts RPM et Flatpak | RPM Fusion Free, RPM Fusion Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia, actualisation des dépôts |
-| 40 | Bazaar | Bazaar (`io.github.kolunmi.Bazaar`) |
-| 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
-| 60 | Bureautique | LibreOffice, ONLYOFFICE, Apache OpenOffice, Notepadqq, Notepad Next, Obsidian |
-| 70 | Multimédia | mpv, VLC, Cine, Kodi, Spotify, codecs multimédias (RPM Fusion) |
-| 80 | Jeux | Steam (RPM recommandé ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe (COPR), Bottles, RetroArch |
+| 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire), **PS5 Hardware Control** ; état vérifié à l'affichage |
+| 27 | Applications recommandées par nexgen999 | PS5 Fedora Manager, Gaming Center, System Manager |
+| 30 | Dépôts RPM et Flatpak | RPM Fusion Free / Nonfree, OpenH264, Flatpak, Flathub, Terra, negativo17, actualisation |
+| 32 | Composants système | Outils de compilation, Python, Node.js, pnpm, Bun, Java, Go, Rust, PHP, Ruby, Docker, Podman, Podman Desktop, Portainer, Cockpit, Runtipi, Forgejo, LAMP, Nginx, Caddy, Nginx Proxy Manager, phpMyAdmin |
+| 40 | Bazaar | Bazaar |
+| 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Chrome, Chromium, Vivaldi |
+| 55 | Email | Thunderbird, Betterbird, Evolution, Geary, Mailspring |
+| 56 | Messagerie | Signal, Telegram, Element, Discord, Fractal, Dino, Zoom, Slack |
+| 57 | Mots de passe | KeePassXC, Bitwarden, Proton Pass, Secrets, 1Password |
+| 58 | Réseau et VPN | Proton VPN, Mullvad, WireGuard, Tailscale, ZeroTier, Remmina, RustDesk, Wireshark, Nmap |
+| 59 | Téléchargements | qBittorrent, Transmission, Motrix, Free Download Manager, aria2 |
+| 60 | Bureautique | LibreOffice, ONLYOFFICE, OpenOffice, Notepadqq, Notepad Next, Obsidian |
+| 61 | Organisation et notes | Joplin, Logseq, Super Productivity, Notes, Endeavour, Calendrier GNOME, Planify |
+| 64 | Finances | GnuCash, KMyMoney |
+| 65 | Images | GIMP, Krita, Inkscape, Darktable, RawTherapee, digiKam, Shotwell, Loupe, Flameshot, Upscayl |
+| 68 | Audio | Amberol, Elisa, Audacious, Strawberry, Lollypop, Spotify, EasyEffects, Audacity, Ardour, LMMS |
+| 72 | Vidéo | VLC, mpv, Cine, Kodi, Celluloid, HandBrake, Kdenlive, Shotcut, LosslessCut, OBS Studio, codecs |
+| 74 | Streaming et lecture | Jellyfin Media Player, Plex, Stremio, FreeTube, Streamlink |
+| 76 | Lecture | Calibre, Foliate, Okular |
+| 80 | Jeux | Steam (RPM ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe, Bottles, RetroArch |
 | 85 | Proton | ProtonUp-Qt, ProtonPlus |
+| 86 | Outils jeux vidéo | MangoHud, Goverlay, GameMode, gamescope, vkBasalt, AntiMicroX |
+| 88 | IA | Alpaca, Ollama, Open WebUI |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
+| 92 | Virtualisation | GNOME Boxes, virt-manager, VirtualBox, Distrobox, Toolbox |
+| 95 | Mobile | KDE Connect, LocalSend, scrcpy, outils Android (adb/fastboot), Waydroid |
+| 99 | Personnalisation GNOME | GNOME Tweaks, dconf Editor, Onboard, adw-gtk3, Papirus, Bibata, polices, 12 extensions GNOME Shell (actives par défaut : Dash to Dock, Just Perfection, Tiling Shell, Vitals, Clipboard Indicator, Bluetooth Battery Monitor) |
 | 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
-| 110 | Liens utiles | Dépôts GitHub PS5 Fedora (nexgen999), Fedora, wiki, documentation, dépôts recommandés |
+| 102 | Accessibilité | Orca, KMagnifier, Mousetweaks, BRLTTY, eSpeak NG |
+| 104 | Périphériques et matériel | Pilotes imprimante/scanner, Blueman, Cheese, Solaar, Piper, keyd, OpenRGB |
+| 106 | Sécurité et confidentialité | Cryptomator, Kleopatra, Tor Browser, OnionShare, ClamTk |
+| 108 | Sauvegarde et synchronisation | Timeshift, Pika Backup, Vorta, Syncthing, Nextcloud Desktop, rclone, Déjà Dup |
+| 109 | Entretien et mises à jour | dnf-automatic, fwupd, mises à jour Flatpak, BleachBit, TRIM SSD |
+| 110 | Liens utiles | Dépôts GitHub PS5 Fedora, Fedora, wiki, documentation, dépôts recommandés |
+| 120 | Vérification finale | Réseau, audio, GPU, manette PS5, ventilateur et boost ; bouton Redémarrer |
 | 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
 
 Les AppImage de Lutris et Heroic sont téléchargées depuis la dernière release GitHub officielle du projet, placées dans `/opt/appimages` avec un lanceur (`lutris-appimage`, `heroic-appimage`) et une entrée dans le menu. Universe s'installe depuis le dépôt COPR Fedora `ilyasturki/universe` (paquets `universe`, `universe-desktop` et `gamescope`) ; lancer ensuite `universe setup` une fois.
@@ -192,9 +215,13 @@ app/
     pages/
       registry.py            ordre des pages et pages masquées
       base.py                composants partagés
-      welcome.py, language.py, essentials.py, repos.py, bazaar.py, browsers.py,
-      office.py, multimedia.py, games.py, proton.py, coding.py, utilities.py,
-      links.py, devapps.py, finish.py
+      welcome.py, language.py, essentials.py, devapps.py, repos.py, syscomponents.py,
+      bazaar.py, browsers.py, email.py, messaging.py, passwords.py, network.py,
+      downloads.py, office.py, organization.py, finance.py, images.py, audio.py,
+      multimedia.py, streaming.py, reading.py, games.py, proton.py, gameextras.py,
+      ai.py, coding.py, virtualization.py, mobile.py, gnome.py, utilities.py,
+      accessibility.py, hardware.py, security.py, backup.py, maintenance.py,
+      links.py, verify.py, finish.py
 mockup/index.html            maquette visuelle de l'interface (images dans mockup/assets/)
 docs/screenshots/            captures d'écran de la maquette (README)
 CHANGELOG.md                 changelog en français

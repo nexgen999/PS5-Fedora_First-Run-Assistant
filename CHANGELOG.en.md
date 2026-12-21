@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0 — 2026-12-21
+
+- 23 new pages for a complete assistant: **System components** (right after Repositories), Email, Messaging, Passwords, Network and VPN, Downloads, Organization and notes, Finance, Images, Audio, **Video** (former Multimedia), Streaming, Reading, **Gaming tools** (right after Proton), AI, Virtualization, Mobile, GNOME customization, Accessibility, Devices and hardware, Security, Backup, Maintenance and updates, Final check (before Finish).
+- **System components**: Docker, Podman, Podman Desktop, Cockpit, Portainer, Runtipi, Forgejo, LAMP, Nginx, Caddy, Nginx Proxy Manager, phpMyAdmin, Node.js/npm, pnpm, Bun, Python, Java, Go, Rust, PHP, Ruby and build tools. Several applications can be selected on each page, with no limit.
+- **GNOME customization**: GNOME Tweaks, dconf Editor, Onboard (virtual keyboard), adw-gtk3, Papirus and Bibata themes, programming fonts, and the GNOME Shell extensions from `common_gnome_extra.yml` (Dash to Dock, Just Perfection, Tiling Shell, Vitals, Clipboard Indicator and Bluetooth Battery Monitor on by default; ArcMenu, Blur my Shell, Dhruva, EasyEffects Preset Selector, AppIndicator Support and GSConnect optional).
+- **Gaming tools**: MangoHud, Goverlay, GameMode, gamescope, vkBasalt and AntiMicroX.
+- **Final check**: network, audio, graphics card, PS5 controller, fan and boost, with a reboot button.
+- French / English translations completed (394 keys).
+
 ## v0.2.7 — 2026-12-21
 
 - **Apps recommended by nexgen999** page moved right after **PS5 Essentials** (before Repositories).
