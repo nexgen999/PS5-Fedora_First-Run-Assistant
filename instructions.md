@@ -187,5 +187,10 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - `install.sh` dans un préfixe temporaire (installation, contenu, autostart,
   désinstallation) : OK.
 - Archive de release simulée : contient uniquement `app/` (40 entrées).
-- Interface GTK réelle : non lancée dans l'environnement de développement (pas de
-  session graphique) ; à valider sur Fedora.
+- Interface GTK4 / Libadwaita réelle lancée sous GTK Broadway (Ubuntu 24.04,
+  GTK 4.14, Libadwaita 1.5) : démarrage sans erreur, parcours complet des
+  12 pages avec installations simulées, changement de langue, vue terminal +
+  progression, fin du setup, relance du setup, autostart « ne plus afficher ».
+- Correctif v0.1.0 : la méthode de journal de `TerminalView` s'appelait `append`,
+  ce qui écrasait `Gtk.Box.append` et faisait planter l'application au démarrage.
+  Renommée `log()`.

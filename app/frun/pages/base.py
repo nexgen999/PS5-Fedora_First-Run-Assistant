@@ -116,7 +116,9 @@ def _item_row(item: catalog.Item, selected: bool, on_toggle, badge_map: dict[str
 
     badge_key = (badge_map or {}).get(item.id, item.badge_key)
     if badge_key:
-        badge = label(T(badge_key), "frun-badge frun-recommended" if badge_key == "badge.recommended" else "frun-badge", wrap=False)
+        badge = label(T(badge_key), "frun-badge", wrap=False)
+        if badge_key == "badge.recommended":
+            badge.add_css_class("frun-recommended")
         badge.set_valign(Gtk.Align.CENTER)
         row.add_suffix(badge)
 

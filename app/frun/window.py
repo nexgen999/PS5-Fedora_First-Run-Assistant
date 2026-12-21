@@ -364,7 +364,7 @@ class WizardWindow(Adw.ApplicationWindow):
         self.runner.start(items)
 
     def _install_log(self, text: str, kind: str) -> bool:
-        self.terminal.append(text, kind)
+        self.terminal.log(text, kind)
         paths.append_log(text)
         return False
 
@@ -396,7 +396,7 @@ class WizardWindow(Adw.ApplicationWindow):
             self.toast(T("install.completed_toast"))
         else:
             message = T("install.failed", count=len(result.failed))
-            self.terminal.append(message, "err")
+            self.terminal.log(message, "err")
             self.terminal.set_status(message)
             paths.append_log(message)
             self.toast(message)
@@ -484,7 +484,7 @@ class WizardWindow(Adw.ApplicationWindow):
     def _uninstall_done(self, ok: bool, message: str) -> bool:
         self.install_running = False
         self.install_done = True
-        self.terminal.append(message, "ok" if ok else "err")
+        self.terminal.log(message, "ok" if ok else "err")
         self.terminal.set_status(message)
         self.terminal.set_progress(1.0 if ok else 0.5)
         if ok:

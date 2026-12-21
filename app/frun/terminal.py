@@ -95,7 +95,7 @@ class TerminalView(Gtk.Box):
         self.set_progress(0.0)
         self.set_status("")
 
-    def append(self, text: str, kind: str = "out") -> None:
+    def log(self, text: str, kind: str = "out") -> None:
         if kind == "blank":
             text = ""
         tag = self._tags.get(kind) or self._tags["out"]

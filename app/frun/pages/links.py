@@ -30,7 +30,7 @@ GROUPS: list[tuple[str, str, list[tuple[str, str, str]]]] = [
             ("PS5-Fedora Gaming Center", "link.gaming-center.desc", GITHUB + "PS5-Fedora_Gaming-Center"),
             ("PS5-Fedora System Manager", "link.system-manager.desc", GITHUB + "PS5-Fedora_System-Manager"),
             ("PS5-Fedora Manager", "link.manager.desc", GITHUB + "ps5-fedora-manager"),
-            ("PS5-Fedora Addons & Scripts", "link.addons.desc", GITHUB + "PS5-Fedora_Addons-Scripts"),
+            ("PS5-Fedora Addons-Scripts", "link.addons.desc", GITHUB + "PS5-Fedora_Addons-Scripts"),
             ("PS5-Fedora Guides", "link.guides.desc", GITHUB + "PS5-Fedora-Guides"),
             ("PS5-Fedora Wiki", "link.wiki.desc", GITHUB + "PS5-Fedora-Wiki"),
             ("PS5-Fedora First Run Assistant", "link.assistant.desc", GITHUB + "PS5-Fedora_First-Run-Assistant"),
