@@ -110,7 +110,8 @@ def _item_row(item: catalog.Item, selected: bool, on_toggle, badge_map: dict[str
         row.set_title_lines(1)
     except AttributeError:
         pass
-    prefix = icons.item_image(item.icon, 46 if item.icon.startswith("flathub:") else 30)
+    large = item.icon.startswith(("flathub:", "dash:"))
+    prefix = icons.item_image(item.icon, 46 if large else 30)
     prefix.set_valign(Gtk.Align.CENTER)
     row.add_prefix(prefix)
 

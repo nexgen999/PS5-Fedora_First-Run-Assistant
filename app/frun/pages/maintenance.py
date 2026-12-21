@@ -9,8 +9,8 @@ ORDER = 109
 TITLE_KEY = "page.maintenance.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["mnt-dnfauto", "mnt-fwupd", "mnt-flatpak", "mnt-bleachbit", "mnt-trim"]
-DEFAULTS = ["mnt-dnfauto", "mnt-fwupd"]
+ITEM_IDS = ["mnt-dnfauto", "mnt-flatpak", "mnt-bleachbit", "mnt-trim"]
+DEFAULTS = ["mnt-dnfauto"]
 
 
 def build(wizard):

@@ -8,7 +8,8 @@ la page voulue (voir ``frun/pages``). Changer l'ordre des pages se fait dans
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 
 from .i18n import T
 
@@ -824,21 +825,381 @@ systemctl daemon-reload
 systemctl enable --now forgejo.service
 """
 
-LAMP_SCRIPT = r"""
-set -e
-dnf install -y httpd mariadb-server mariadb php php-cli php-mysqlnd php-gd php-mbstring php-xml php-fpm
-systemctl enable --now httpd mariadb
+# ------------------------------------------------------------------ serveur web
+
+# Fichiers de site générés par le micro-assistant de la page Serveur web :
+# domaine, email, racine et cible du reverse proxy (bloc optionnel) sont
+# validés par ``web_config`` puis insérés ici.
+APACHE_SITE_TEMPLATE = """<VirtualHost *:80>
+    ServerName __DOMAIN__
+    ServerAlias www.__DOMAIN__
+    ServerAdmin __EMAIL__
+    DocumentRoot "__ROOT__"
+
+    DirectoryIndex index.php index.html
+    <Directory "__ROOT__">
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    <FilesMatch \\.php$>
+        SetHandler "proxy:unix:/run/php-fpm/www.sock|fcgi://localhost"
+    </FilesMatch>
+__PROXY_BLOCK__
+    ErrorLog /var/log/httpd/__DOMAIN__-error.log
+    CustomLog /var/log/httpd/__DOMAIN__-access.log combined
+</VirtualHost>
 """
 
-NGINX_SCRIPT = "dnf install -y nginx && systemctl enable --now nginx"
+APACHE_PROXY_TEMPLATE = """    ProxyPass "/app/" "__PROXY__/"
+    ProxyPassReverse "/app/" "__PROXY__/"
+    <Location "/app/">
+        Require all granted
+    </Location>
+"""
+
+NGINX_SITE_TEMPLATE = """server {
+    listen 80;
+    server_name __DOMAIN__ www.__DOMAIN__;
+
+    root __ROOT__;
+    index index.php index.html;
+    server_tokens off;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \\.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+__PROXY_BLOCK__
+}
+"""
+
+NGINX_PROXY_TEMPLATE = """    location /app/ {
+        proxy_pass __PROXY__/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+"""
+
+APACHE_WEB_TEMPLATE = r"""
+set -e
+dnf install -y httpd mod_ssl php php-cli php-fpm php-mysqlnd php-gd php-mbstring php-xml php-zip php-intl
+install -d -m 0755 "__ROOT__"
+cat > "__ROOT__/index.html" <<'EOF'
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Serveur web prêt</title></head>
+<body><h1>Serveur web prêt</h1><p>__DOMAIN__ — Apache</p></body>
+</html>
+EOF
+cat > "__ROOT__/info.php" <<'EOF'
+<?php phpinfo();
+EOF
+cat > /etc/httpd/conf.d/ps5-site.conf <<'EOF'
+__SITE_CONF__
+EOF
+systemctl enable --now php-fpm
+httpd -t
+systemctl enable --now httpd
+systemctl restart php-fpm httpd
+chcon -R -t httpd_sys_content_t "__ROOT__" 2>/dev/null || true
+setsebool -P httpd_can_network_connect 1 2>/dev/null || true
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent --add-service=http --add-service=https >/dev/null
+    firewall-cmd --reload >/dev/null
+fi
+echo "Apache configuré : http://__DOMAIN__/ (racine __ROOT__)"
+"""
+
+NGINX_WEB_TEMPLATE = r"""
+set -e
+dnf install -y nginx php php-cli php-fpm php-mysqlnd php-gd php-mbstring php-xml php-zip php-intl
+install -d -m 0755 "__ROOT__"
+cat > "__ROOT__/index.html" <<'EOF'
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Serveur web prêt</title></head>
+<body><h1>Serveur web prêt</h1><p>__DOMAIN__ — Nginx</p></body>
+</html>
+EOF
+cat > "__ROOT__/info.php" <<'EOF'
+<?php phpinfo();
+EOF
+if [ -f /etc/php-fpm.d/www.conf ]; then
+    sed -i 's/^user = .*/user = nginx/' /etc/php-fpm.d/www.conf
+    sed -i 's/^group = .*/group = nginx/' /etc/php-fpm.d/www.conf
+    sed -i 's/^listen.owner = .*/listen.owner = nginx/' /etc/php-fpm.d/www.conf
+    sed -i 's/^listen.group = .*/listen.group = nginx/' /etc/php-fpm.d/www.conf
+    sed -i 's/^listen.acl_users = .*/listen.acl_users = apache,nginx/' /etc/php-fpm.d/www.conf
+fi
+cat > /etc/nginx/conf.d/ps5-site.conf <<'EOF'
+__SITE_CONF__
+EOF
+rm -f /etc/nginx/conf.d/default.conf
+nginx -t
+systemctl enable --now php-fpm nginx
+systemctl restart php-fpm nginx
+chcon -R -t httpd_sys_content_t "__ROOT__" 2>/dev/null || true
+setsebool -P httpd_can_network_connect 1 2>/dev/null || true
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent --add-service=http --add-service=https >/dev/null
+    firewall-cmd --reload >/dev/null
+fi
+echo "Nginx configuré : http://__DOMAIN__/ (racine __ROOT__)"
+"""
+
+LAMP_TEMPLATE = r"""
+set -e
+dnf install -y httpd mod_ssl mariadb-server mariadb php php-cli php-fpm php-mysqlnd php-gd php-mbstring php-xml php-zip php-intl
+install -d -m 0755 "__ROOT__"
+cat > "__ROOT__/index.html" <<'EOF'
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Serveur web prêt</title></head>
+<body><h1>Serveur web prêt</h1><p>__DOMAIN__ — LAMP (Apache, MariaDB, PHP)</p></body>
+</html>
+EOF
+cat > "__ROOT__/info.php" <<'EOF'
+<?php phpinfo();
+EOF
+cat > /etc/httpd/conf.d/ps5-site.conf <<'EOF'
+__SITE_CONF__
+EOF
+systemctl enable --now php-fpm mariadb
+httpd -t
+systemctl enable --now httpd
+systemctl restart php-fpm httpd
+chcon -R -t httpd_sys_content_t "__ROOT__" 2>/dev/null || true
+setsebool -P httpd_can_network_connect 1 2>/dev/null || true
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent --add-service=http --add-service=https >/dev/null
+    firewall-cmd --reload >/dev/null
+fi
+echo "LAMP configuré : http://__DOMAIN__/ (racine __ROOT__)"
+"""
+
+WEB_DEFAULTS = {
+    "domain": "ps5.local",
+    "admin": "admin@ps5.local",
+    "root": "/var/www/ps5-site",
+    "proxy": "",
+}
+_SAFE_DOMAIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$")
+_SAFE_EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$")
+_SAFE_ROOT = re.compile(r"^/[A-Za-z0-9._/-]*$")
+_SAFE_PROXY = re.compile(r"^https?://[A-Za-z0-9._:-]+$")
+
+
+def web_config(raw: dict | None = None) -> dict[str, str]:
+    """Valeurs validées du micro-assistant Serveur web (repli sur les défauts)."""
+    raw = raw if isinstance(raw, dict) else {}
+    values = dict(WEB_DEFAULTS)
+    domain = str(raw.get("domain") or "").strip().lower()
+    if _SAFE_DOMAIN.match(domain):
+        values["domain"] = domain
+    admin = str(raw.get("admin") or "").strip()
+    if _SAFE_EMAIL.match(admin):
+        values["admin"] = admin
+    root = str(raw.get("root") or "").strip().rstrip("/")
+    if _SAFE_ROOT.match(root) and root not in ("", "/") and ".." not in root.split("/"):
+        values["root"] = root
+    proxy = str(raw.get("proxy") or "").strip().rstrip("/")
+    if _SAFE_PROXY.match(proxy):
+        values["proxy"] = proxy
+    return values
+
+
+def _site_config(server: str, values: dict[str, str]) -> str:
+    proxy = values["proxy"]
+    if server == "nginx":
+        block = NGINX_PROXY_TEMPLATE.replace("__PROXY__", proxy) if proxy else ""
+        return (
+            NGINX_SITE_TEMPLATE.replace("__PROXY_BLOCK__", block)
+            .replace("__DOMAIN__", values["domain"])
+            .replace("__ROOT__", values["root"])
+        )
+    block = APACHE_PROXY_TEMPLATE.replace("__PROXY__", proxy) if proxy else ""
+    return (
+        APACHE_SITE_TEMPLATE.replace("__PROXY_BLOCK__", block)
+        .replace("__DOMAIN__", values["domain"])
+        .replace("__EMAIL__", values["admin"])
+        .replace("__ROOT__", values["root"])
+    )
+
+
+def render_web_script(template: str, server: str, values: dict | None = None) -> str:
+    """Remplace les placeholders d'un script Apache/Nginx par les valeurs validées."""
+    v = web_config(values)
+    site = _site_config(server, v)
+    return (
+        template.replace("__SITE_CONF__", site)
+        .replace("__DOMAIN__", v["domain"])
+        .replace("__EMAIL__", v["admin"])
+        .replace("__ROOT__", v["root"])
+    )
+
+
+WEB_ITEM_TEMPLATES: dict[str, tuple[str, str]] = {
+    "sys-apache": ("apache", APACHE_WEB_TEMPLATE),
+    "sys-nginx": ("nginx", NGINX_WEB_TEMPLATE),
+    "sys-lamp": ("apache", LAMP_TEMPLATE),
+}
+
+
+def configured_item(item_id: str, values: dict | None = None) -> Item:
+    """Élément avec le script de configuration web du micro-assistant."""
+    item = ITEMS[item_id]
+    spec = WEB_ITEM_TEMPLATES.get(item_id)
+    if spec is None:
+        return item
+    server, template = spec
+    script = render_web_script(template, server, values)
+    return replace(item, steps=(Step(shell=script, root=True),))
+
+
+MARIADB_SCRIPT = r"""
+set -e
+dnf install -y mariadb-server mariadb
+systemctl enable --now mariadb
+"""
+MYSQL_SCRIPT = r"""
+set -e
+dnf install -y community-mysql-server community-mysql
+systemctl enable --now mysqld
+"""
+PHP_SCRIPT = "dnf install -y php php-cli php-fpm php-mysqlnd php-gd php-mbstring php-xml php-zip php-intl"
+PHP_FPM_SCRIPT = r"""
+set -e
+dnf install -y php php-cli php-fpm php-mysqlnd php-gd php-mbstring php-xml php-zip php-intl
+systemctl enable --now php-fpm
+"""
+PHPMYADMIN_SCRIPT = r"""
+set -e
+dnf install -y phpmyadmin php-mysqlnd php-mbstring php-json
+if systemctl is-active --quiet httpd; then systemctl restart httpd; fi
+if systemctl is-active --quiet nginx; then systemctl restart nginx; fi
+"""
+WEBMIN_SCRIPT = r"""
+set -e
+cat > /etc/yum.repos.d/webmin.repo <<'EOF'
+[Webmin]
+name=Webmin Distribution Neutral
+baseurl=https://download.webmin.com/download/yum
+enabled=1
+gpgcheck=1
+gpgkey=https://download.webmin.com/download/yum/RPM-GPG-KEY-webmin
+EOF
+dnf install -y webmin
+systemctl enable --now webmin
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent --add-port=10000/tcp >/dev/null
+    firewall-cmd --reload >/dev/null
+fi
+"""
+
 CADDY_SCRIPT = "dnf install -y caddy && systemctl enable --now caddy"
 COCKPIT_SCRIPT = r"""
 set -e
-dnf install -y cockpit cockpit-podman cockpit-storaged
+dnf install -y cockpit cockpit-podman cockpit-storaged cockpit-networkmanager
 systemctl enable --now cockpit.socket
 systemctl enable --now podman.socket 2>/dev/null || true
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent --add-service=cockpit >/dev/null
+    firewall-cmd --reload >/dev/null
+fi
 """
 
+# --- Docker
+_register(_item("sys-docker", "Docker CE", "dash:docker", (Step(shell=DOCKER_SCRIPT, root=True),)))
+_register(
+    _item(
+        "sys-portainer",
+        "Portainer",
+        "dash:portainer",
+        (Step(shell=PORTAINER_SCRIPT, root=True),),
+        badge_key="badge.needs_docker",
+    )
+)
+_register(
+    _item(
+        "sys-runtipi",
+        "Runtipi",
+        "network-server-symbolic",
+        (Step(shell=RUNTIPI_SCRIPT, root=True),),
+        badge_key="badge.needs_docker",
+    )
+)
+
+# --- Podman (tout Podman sur la page Podman)
+_register(_item("sys-podman", "Podman", "dash:podman", (_dnf("podman", "podman-compose"),)))
+_register(_flatpak_item("sys-podman-desktop", "Podman Desktop", "io.podman_desktop.PodmanDesktop"))
+_register(_flatpak_item("sys-pods", "Pods", "com.github.marhkb.Pods"))
+
+# --- Serveur web (configuration complète Apache / Nginx via le micro-assistant)
+_register(
+    _item(
+        "sys-apache",
+        "Apache (configuration complète)",
+        "dash:apache",
+        (Step(shell=render_web_script(APACHE_WEB_TEMPLATE, "apache"), root=True),),
+    )
+)
+_register(
+    _item(
+        "sys-nginx",
+        "Nginx (configuration complète)",
+        "dash:nginx",
+        (Step(shell=render_web_script(NGINX_WEB_TEMPLATE, "nginx"), root=True),),
+    )
+)
+_register(
+    _item(
+        "sys-lamp",
+        "LAMP (Apache, MariaDB, PHP)",
+        "dash:apache",
+        (Step(shell=render_web_script(LAMP_TEMPLATE, "apache"), root=True),),
+    )
+)
+_register(_item("sys-mariadb", "MariaDB", "dash:mariadb", (Step(shell=MARIADB_SCRIPT, root=True),)))
+_register(_item("sys-mysql", "MySQL", "dash:mysql", (Step(shell=MYSQL_SCRIPT, root=True),)))
+_register(_item("sys-php", "PHP et extensions", "dash:php", (Step(shell=PHP_FPM_SCRIPT, root=True),)))
+_register(
+    _item(
+        "sys-phpmyadmin",
+        "phpMyAdmin",
+        "dash:phpmyadmin",
+        (Step(shell=PHPMYADMIN_SCRIPT, root=True),),
+    )
+)
+_register(
+    _item(
+        "sys-npm",
+        "Nginx Proxy Manager (reverse proxy)",
+        "dash:nginx-proxy-manager",
+        (Step(shell=NGINX_PROXY_MANAGER_SCRIPT, root=True),),
+        badge_key="badge.needs_docker",
+    )
+)
+_register(_item("sys-caddy", "Caddy", "dash:caddy", (Step(shell=CADDY_SCRIPT, root=True),)))
+_register(_item("sys-cockpit", "Cockpit", "dash:cockpit", (Step(shell=COCKPIT_SCRIPT, root=True),)))
+_register(_item("sys-webmin", "Webmin", "dash:webmin", (Step(shell=WEBMIN_SCRIPT, root=True),)))
+_register(_item("sys-forgejo", "Forgejo", "dash:forgejo", (Step(shell=FORGEJO_SCRIPT, root=True),)))
+
+# --- Langages et outils (après les conteneurs et le serveur web)
 _register(
     _item(
         "sys-buildtools",
@@ -855,9 +1216,7 @@ _register(
         (_dnf("python3", "python3-pip", "python3-virtualenv"),),
     )
 )
-_register(
-    _item("sys-node", "Node.js et npm", "text-x-script-symbolic", (_dnf("nodejs", "npm"),))
-)
+_register(_item("sys-node", "Node.js et npm", "text-x-script-symbolic", (_dnf("nodejs", "npm"),)))
 _register(
     _item(
         "sys-pnpm",
@@ -877,89 +1236,7 @@ _register(
 _register(_item("sys-java", "OpenJDK 21", "applications-engineering-symbolic", (_dnf("java-21-openjdk"),)))
 _register(_item("sys-go", "Go", "text-x-script-symbolic", (_dnf("golang"),)))
 _register(_item("sys-rust", "Rust et Cargo", "text-x-script-symbolic", (_dnf("rust", "cargo"),)))
-_register(
-    _item(
-        "sys-php",
-        "PHP et extensions",
-        "text-html-symbolic",
-        (_dnf("php", "php-cli", "php-mysqlnd", "php-fpm", "php-gd", "php-mbstring", "php-xml"),),
-    )
-)
 _register(_item("sys-ruby", "Ruby", "text-x-script-symbolic", (_dnf("ruby", "ruby-devel"),)))
-_register(
-    _item("sys-docker", "Docker", "application-x-executable-symbolic", (Step(shell=DOCKER_SCRIPT, root=True),))
-)
-_register(_item("sys-podman", "Podman", "application-x-executable-symbolic", (_dnf("podman", "podman-compose"),)))
-_register(
-    _flatpak_item(
-        "sys-podman-desktop",
-        "Podman Desktop",
-        "io.podman_desktop.PodmanDesktop",
-    )
-)
-_register(
-    _item(
-        "sys-portainer",
-        "Portainer",
-        "network-server-symbolic",
-        (Step(shell=PORTAINER_SCRIPT, root=True),),
-        badge_key="badge.needs_docker",
-    )
-)
-_register(
-    _item("sys-cockpit", "Cockpit", "network-server-symbolic", (Step(shell=COCKPIT_SCRIPT, root=True),))
-)
-_register(
-    _item(
-        "sys-runtipi",
-        "Runtipi",
-        "network-server-symbolic",
-        (Step(shell=RUNTIPI_SCRIPT, root=True),),
-        badge_key="badge.needs_docker",
-    )
-)
-_register(
-    _item(
-        "sys-forgejo",
-        "Forgejo",
-        "network-server-symbolic",
-        (Step(shell=FORGEJO_SCRIPT, root=True),),
-    )
-)
-_register(
-    _item(
-        "sys-lamp",
-        "LAMP (Apache, MariaDB, PHP)",
-        "network-server-symbolic",
-        (Step(shell=LAMP_SCRIPT, root=True),),
-    )
-)
-_register(
-    _item(
-        "sys-nginx",
-        "Nginx",
-        "network-server-symbolic",
-        (Step(shell=NGINX_SCRIPT, root=True),),
-    )
-)
-_register(
-    _item(
-        "sys-caddy",
-        "Caddy",
-        "network-server-symbolic",
-        (Step(shell=CADDY_SCRIPT, root=True),),
-    )
-)
-_register(
-    _item(
-        "sys-npm",
-        "Nginx Proxy Manager",
-        "network-server-symbolic",
-        (Step(shell=NGINX_PROXY_MANAGER_SCRIPT, root=True),),
-        badge_key="badge.needs_docker",
-    )
-)
-_register(_item("sys-phpmyadmin", "phpMyAdmin", "network-server-symbolic", (_dnf("phpmyadmin"),)))
 
 
 # ------------------------------------------------------------------ applications Flatpak
@@ -986,6 +1263,7 @@ _register_flatpaks(
         ("msg-discord", "Discord", "com.discordapp.Discord", ""),
         ("msg-fractal", "Fractal", "org.gnome.Fractal", ""),
         ("msg-dino", "Dino", "im.dino.Dino", ""),
+        ("msg-halloy", "Halloy", "org.squidowl.halloy", ""),
         ("msg-zoom", "Zoom", "us.zoom.Zoom", ""),
         ("msg-slack", "Slack", "com.slack.Slack", ""),
         # Mots de passe
@@ -997,12 +1275,17 @@ _register_flatpaks(
         # Réseau et VPN
         ("net-remmina", "Remmina", "org.remmina.Remmina", ""),
         ("net-rustdesk", "RustDesk", "com.rustdesk.RustDesk", ""),
+        ("net-filezilla", "FileZilla", "org.filezillaproject.Filezilla", ""),
+        ("net-termius", "Termius", "com.termius.Termius", ""),
+        ("net-sshstudio", "SSH Studio", "io.github.BuddySirJava.SSH-Studio", ""),
+        ("net-sshpilot", "SSH Pilot", "io.github.mfat.sshpilot", ""),
         ("net-wireshark", "Wireshark", "org.wireshark.Wireshark", ""),
         # Téléchargements
         ("dl-qbittorrent", "qBittorrent", "org.qbittorrent.qBittorrent", "badge.recommended"),
         ("dl-transmission", "Transmission", "com.transmissionbt.Transmission", ""),
         ("dl-motrix", "Motrix", "net.agalwood.Motrix", ""),
         ("dl-fdm", "Free Download Manager", "org.freedownloadmanager.Manager", ""),
+        ("dl-jdownloader", "JDownloader", "org.jdownloader.JDownloader", ""),
         # Organisation
         ("org-joplin", "Joplin", "net.cozic.joplin_desktop", "badge.recommended"),
         ("org-logseq", "Logseq", "com.logseq.Logseq", ""),
@@ -1024,6 +1307,8 @@ _register_flatpaks(
         ("img-shotwell", "Shotwell", "org.gnome.Shotwell", ""),
         ("img-loupe", "Loupe", "org.gnome.Loupe", ""),
         ("img-flameshot", "Flameshot", "org.flameshot.Flameshot", ""),
+        ("img-gradia", "Gradia", "be.alexandervanhee.gradia", ""),
+        ("img-pinta", "Pinta", "com.github.PintaProject.Pinta", ""),
         ("img-upscayl", "Upscayl", "org.upscayl.Upscayl", ""),
         # Audio
         ("aud-amberol", "Amberol", "io.bassi.Amberol", ""),
@@ -1042,6 +1327,7 @@ _register_flatpaks(
         ("vid-shotcut", "Shotcut", "org.shotcut.Shotcut", ""),
         ("vid-losslesscut", "LosslessCut", "no.mifi.losslesscut", ""),
         ("vid-obs", "OBS Studio", "com.obsproject.Studio", "badge.recommended"),
+        ("vid-kooha", "Kooha", "io.github.seadve.Kooha", ""),
         # Streaming et lecture
         ("str-jellyfin", "Jellyfin Media Player", "com.github.iwalton3.jellyfin-media-player", ""),
         ("str-plex", "Plex", "tv.plex.PlexDesktop", ""),
@@ -1053,14 +1339,21 @@ _register_flatpaks(
         # Outils jeux vidéo
         ("ge-goverlay", "Goverlay", "io.github.benjamimgois.goverlay", ""),
         ("ge-antimicrox", "AntiMicroX", "io.github.antimicrox.antimicrox", ""),
+        ("ge-adwsteam", "AdwSteamGtk", "io.github.Foldex.AdwSteamGtk", ""),
         # IA
         ("ai-alpaca", "Alpaca", "com.jeffser.Alpaca", "badge.recommended"),
         # Virtualisation
         ("virt-boxes", "GNOME Boxes", "org.gnome.Boxes", ""),
         # Mobile
         ("mob-localsend", "LocalSend", "org.localsend.localsend_app", ""),
+        # Outils du bureau
+        ("util-appimagepool", "AppImage Pool", "io.github.prateekmedia.appimagepool", ""),
+        ("util-appeditor", "AppEditor", "com.github.donadigo.appeditor", ""),
+        ("util-ashyterm", "Ashy Terminal", "org.communitybig.ashyterm", ""),
+        ("util-webapps", "Web Apps", "net.codelogistics.webapps", ""),
         # Personnalisation GNOME
         ("gn-dconf", "dconf Editor", "ca.desrt.dconf-editor", ""),
+        ("gn-wardrobe", "Wardrobe", "io.github.swordpuffin.wardrobe", ""),
         # Périphériques
         ("hw-cheese", "Cheese (webcam)", "org.gnome.Cheese", ""),
         ("hw-openrgb", "OpenRGB", "org.openrgb.OpenRGB", ""),
@@ -1348,11 +1641,6 @@ set -e
 dnf install -y dnf-automatic
 systemctl enable --now dnf-automatic.timer
 """
-FWUPD_SCRIPT = r"""
-set -e
-dnf install -y fwupd
-systemctl enable --now fwupd-refresh.timer 2>/dev/null || true
-"""
 FLATPAK_AUTO_SCRIPT = r"""
 set -e
 cat > /etc/systemd/system/flatpak-update.service <<'EOF'
@@ -1379,7 +1667,6 @@ systemctl enable --now flatpak-update.timer
 """
 TRIM_SCRIPT = "systemctl enable --now fstrim.timer"
 _register(_item("mnt-dnfauto", "Mises à jour automatiques DNF", "software-update-available-symbolic", (Step(shell=DNF_AUTOMATIC_SCRIPT, root=True),)))
-_register(_item("mnt-fwupd", "Mises à jour du firmware (fwupd)", "software-update-available-symbolic", (Step(shell=FWUPD_SCRIPT, root=True),)))
 _register(_item("mnt-flatpak", "Mises à jour automatiques Flatpak", "software-update-available-symbolic", (Step(shell=FLATPAK_AUTO_SCRIPT, root=True),)))
 _register(_item("mnt-trim", "TRIM SSD", "drive-harddisk-symbolic", (Step(shell=TRIM_SCRIPT, root=True),)))
 

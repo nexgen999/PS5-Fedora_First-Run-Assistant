@@ -20,6 +20,7 @@ ITEM_IDS = [
     "vid-shotcut",
     "vid-losslesscut",
     "vid-obs",
+    "vid-kooha",
     "media-codecs",
 ]
 DEFAULTS = ["media-vlc", "media-codecs"]

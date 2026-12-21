@@ -19,6 +19,8 @@ ITEM_IDS = [
     "img-shotwell",
     "img-loupe",
     "img-flameshot",
+    "img-gradia",
+    "img-pinta",
     "img-upscayl",
 ]
 DEFAULTS = ["img-gimp", "img-loupe", "img-flameshot"]

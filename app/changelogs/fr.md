@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.1 — 2026-12-21
+
+- **Composants réorganisés en plusieurs pages**, placées avant les langages : **Conteneurs Docker** (Docker CE, Portainer, Runtipi), **Conteneurs Podman** (Podman, Podman Desktop, Pods) et **Serveur web**.
+- **Serveur web** : Apache (configuration complète), Nginx (configuration complète), LAMP, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager (reverse proxy), Caddy, Cockpit, Webmin et Forgejo. Un **micro-assistant de configuration** règle le domaine, l'email, la racine du site et le reverse proxy optionnel (sous `/app/`) ; chaque script génère un vhost propre, active PHP-FPM, le pare-feu et une page de test.
+- **Langages et outils** (Node.js, Python, Java, Go, Rust, Ruby, compilation) déplacés après les conteneurs et le serveur web.
+- **Applications ajoutées** : Gradia et Pinta (Images), Halloy (Messagerie), FileZilla, Termius, SSH Studio et SSH Pilot (Réseau), JDownloader (Téléchargements), Kooha (Vidéo), AdwSteamGtk (Outils jeux vidéo), AppImage Pool, AppEditor, Ashy Terminal et Web Apps (Outils du bureau), Wardrobe (GNOME).
+- **Personnalisation GNOME** : outils GNOME et extensions GNOME Shell regroupés sur une seule page, en deux sections.
+- **fwupd retiré** de la page Entretien et mises à jour.
+- **Icônes Dashboard Icons** (dashboardicons.com) pour Docker, Portainer, Podman, Apache, Nginx, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager, Caddy, Cockpit, Webmin et Forgejo.
+- Traductions FR / EN complétées (431 clés).
+
 ## v0.3.0 — 2026-12-21
 
 - 23 nouvelles pages pour un assistant complet : **Composants système** (juste après Dépôts), Email, Messagerie, Mots de passe, Réseau et VPN, Téléchargements, Organisation et notes, Finances, Images, Audio, **Vidéo** (ex-Multimédia), Streaming, Lecture, **Outils jeux vidéo** (juste après Proton), IA, Virtualisation, Mobile, Personnalisation GNOME, Accessibilité, Périphériques et matériel, Sécurité, Sauvegarde, Entretien et mises à jour, Vérification finale (avant Fin).

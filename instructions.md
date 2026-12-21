@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.0` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.1` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -74,7 +74,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.3.0)
+  version.txt                version (0.3.1)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
                              playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
@@ -90,15 +90,16 @@ app/
     runner.py                Runner : exécute les étapes, journal, progression, élévation
     updater.py               check(), apply(), relaunch(), uninstall_self()
     terminal.py              TerminalView : TextView coloré + Gtk.ProgressBar
-    icons.py                 icônes Flathub téléchargées dans ~/.cache/ps5-first-run/icons
+    icons.py                 icônes Flathub et Dashboard Icons (dash:<nom>) en cache dans ~/.cache/ps5-first-run/icons
     net.py, i18n.py, paths.py, theme.py
     pages/
       registry.py            MODULES, HIDDEN_PAGES, ordered_pages(config)
       base.py                label(), page_scroller(), page_box(), page_header(),
                              selection_group(), selection_page(), collect_selection()
       welcome.py (10), language.py (20), essentials.py (25), devapps.py (27),
-      repos.py (30), bazaar.py (40), browsers.py (50), office.py (60),
-      multimedia.py (70), games.py (80), proton.py (85), coding.py (90),
+      repos.py (30), docker.py (32), podman.py (33), webserver.py (34),
+      syscomponents.py (35), bazaar.py (40), browsers.py (50), office.py (60),
+      multimedia.py (72), games.py (80), proton.py (85), coding.py (90),
       utilities.py (100), links.py (110), finish.py (130)
 install.sh                   raccourci racine (clone → app/install.sh)
 mockup/index.html            maquette (7 écrans)
@@ -126,7 +127,8 @@ un élément ; sinon il passe simplement à la page suivante.
 
 Modifier `ORDER` dans le module de la page. L'ordre actuel :
 accueil 10, langue 20, essentiel 25, apps nexgen999 27, dépôts 30,
-composants système 32, bazaar 40, navigateurs 50, email 55, messagerie 56,
+docker 32, podman 33, serveur web (webserver) 34, langages (syscomponents) 35,
+bazaar 40, navigateurs 50, email 55, messagerie 56,
 mots de passe 57, réseau 58, téléchargements 59, bureautique 60, organisation 61,
 finances 64, images 65, audio 68, vidéo (multimedia) 72, streaming 74,
 lecture 76, jeux 80, proton 85, outils jeux vidéo 86, IA 88, développement 90,
@@ -154,6 +156,30 @@ Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
   ilyasturki/universe && dnf install -y universe universe-desktop gamescope`),
   icône `app/icons/universe.svg` copiée depuis
   `ui/icons/hicolor/scalable/apps/universe-ui.svg` du dépôt.
+
+### Pages v0.3.1 (conteneurs, serveur web, applications)
+
+- `pages/docker.py` (32) : Docker CE, Portainer, Runtipi.
+- `pages/podman.py` (33) : Podman, Podman Desktop, Pods (tout Podman sur une page).
+- `pages/webserver.py` (34) : Apache, Nginx, LAMP, MariaDB, MySQL, PHP,
+  phpMyAdmin, Nginx Proxy Manager, Caddy, Cockpit, Webmin, Forgejo. La page
+  contient un micro-assistant (`Adw.EntryRow`) : domaine, email, racine et
+  reverse proxy optionnel, enregistrés dans `config["webserver"]`.
+  `collect()` remplace les étapes par `catalog.configured_item()` :
+  `render_web_script()` valide les valeurs (`web_config`), génère un vhost
+  Apache ou Nginx propre (PHP-FPM, bloc `/app/` de reverse proxy), active
+  PHP-FPM, le pare-feu et une page de test.
+- `pages/syscomponents.py` (35) : langages et outils (Python, Node.js, etc.),
+  désormais après les conteneurs et le serveur web.
+- `pages/gnome.py` : outils GNOME et extensions GNOME Shell sur une seule page,
+  en deux groupes (`gnome.group_tools`, `gnome.group_extensions`).
+- `fwupd` retiré de la page Entretien.
+- Applications ajoutées : Gradia, Pinta, Halloy, FileZilla, Termius, SSH Studio,
+  SSH Pilot, JDownloader, Kooha, AdwSteamGtk, AppImage Pool, AppEditor,
+  Ashy Terminal, Web Apps, Wardrobe.
+- Icônes `dash:<nom>` : téléchargées depuis
+  `https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/<nom>.png`
+  (dashboardicons.com), en cache dans `ICON_CACHE`.
 
 ### Pages v0.3.0 (catalogue, extensions GNOME, vérification)
 
@@ -274,6 +300,18 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - [ ] Traductions supplémentaires.
 
 ## 8. Vérifications faites
+
+- v0.3.1 : 41 pages, 235 éléments ; test GTK Broadway → `RESULT PASS`
+  (278 vérifications : ordre docker 32 / podman 33 / webserver 34 /
+  syscomponents 35, page Podman avec Pods, Gradia/Pinta, FileZilla/Termius/
+  SSH Studio/SSH Pilot, AppImage Pool/AppEditor/Ashy Terminal/Web Apps, absence
+  de fwupd, deux groupes sur la page GNOME, micro-assistant webserver :
+  saisie des 4 champs, enregistrement dans la config et scripts Apache/Nginx
+  générés avec domaine, email, racine et reverse proxy, pages en FR et EN) ;
+  `bash -n` sur tous les scripts du catalogue et les scripts Apache/Nginx/LAMP
+  personnalisés → 0 erreur ; `compileall` OK ; clés i18n FR/EN identiques
+  (431 clés). Installation réelle des paquets et services non testée dans le
+  sandbox (pas de dnf, pas de systemd).
 
 - v0.3.0 : 38 pages, 216 éléments ; `newpages_test.py` (GTK Broadway) →
   `RESULT PASS` (883 vérifications : ordre des pages, affichage de chaque page

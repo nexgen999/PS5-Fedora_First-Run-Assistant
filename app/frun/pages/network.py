@@ -17,6 +17,10 @@ ITEM_IDS = [
     "net-zerotier",
     "net-remmina",
     "net-rustdesk",
+    "net-filezilla",
+    "net-termius",
+    "net-sshstudio",
+    "net-sshpilot",
     "net-wireshark",
     "net-nmap",
 ]

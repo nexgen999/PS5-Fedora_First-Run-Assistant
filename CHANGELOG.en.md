@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.1 — 2026-12-21
+
+- **Components split into several pages**, placed before the languages: **Docker containers** (Docker CE, Portainer, Runtipi), **Podman containers** (Podman, Podman Desktop, Pods) and **Web server**.
+- **Web server**: Apache (complete configuration), Nginx (complete configuration), LAMP, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager (reverse proxy), Caddy, Cockpit, Webmin and Forgejo. A **configuration mini-assistant** sets the domain, email, site root and optional reverse proxy (under `/app/`); each script generates a clean virtual host, enables PHP-FPM, the firewall and a test page.
+- **Languages and tools** (Node.js, Python, Java, Go, Rust, Ruby, build tools) moved after containers and the web server.
+- **Added applications**: Gradia and Pinta (Images), Halloy (Messaging), FileZilla, Termius, SSH Studio and SSH Pilot (Network), JDownloader (Downloads), Kooha (Video), AdwSteamGtk (Gaming tools), AppImage Pool, AppEditor, Ashy Terminal and Web Apps (Desktop tools), Wardrobe (GNOME).
+- **GNOME customization**: GNOME tools and GNOME Shell extensions grouped on a single page, in two sections.
+- **fwupd removed** from the Maintenance and updates page.
+- **Dashboard Icons** (dashboardicons.com) for Docker, Portainer, Podman, Apache, Nginx, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager, Caddy, Cockpit, Webmin and Forgejo.
+- French / English translations completed (431 keys).
+
 ## v0.3.0 — 2026-12-21
 
 - 23 new pages for a complete assistant: **System components** (right after Repositories), Email, Messaging, Passwords, Network and VPN, Downloads, Organization and notes, Finance, Images, Audio, **Video** (former Multimedia), Streaming, Reading, **Gaming tools** (right after Proton), AI, Virtualization, Mobile, GNOME customization, Accessibility, Devices and hardware, Security, Backup, Maintenance and updates, Final check (before Finish).

@@ -14,7 +14,11 @@ ITEM_IDS = [
     "util-extension-manager",
     "util-warehouse",
     "util-gearlever",
+    "util-appimagepool",
     "util-missioncenter",
+    "util-ashyterm",
+    "util-appeditor",
+    "util-webapps",
 ]
 DEFAULTS = ["util-flatseal"]
 

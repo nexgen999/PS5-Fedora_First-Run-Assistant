@@ -16,6 +16,7 @@ ITEM_IDS = [
     "ge-gamescope",
     "ge-vkbasalt",
     "ge-antimicrox",
+    "ge-adwsteam",
 ]
 DEFAULTS = ["ge-mangohud", "ge-gamemode"]
 

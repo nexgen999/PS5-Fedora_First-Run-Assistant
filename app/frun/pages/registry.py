@@ -24,6 +24,7 @@ from . import (
     browsers,
     coding,
     devapps,
+    docker,
     downloads,
     email,
     essentials,
@@ -44,6 +45,7 @@ from . import (
     office,
     organization,
     passwords,
+    podman,
     proton,
     reading,
     repos,
@@ -53,6 +55,7 @@ from . import (
     utilities,
     verify,
     virtualization,
+    webserver,
     welcome,
 )
 
@@ -63,6 +66,9 @@ MODULES: list[ModuleType] = [
     essentials,
     devapps,
     repos,
+    docker,
+    podman,
+    webserver,
     syscomponents,
     bazaar,
     browsers,

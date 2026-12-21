@@ -9,7 +9,14 @@ ORDER = 59
 TITLE_KEY = "page.downloads.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["dl-qbittorrent", "dl-transmission", "dl-motrix", "dl-fdm", "dl-aria2"]
+ITEM_IDS = [
+    "dl-qbittorrent",
+    "dl-transmission",
+    "dl-motrix",
+    "dl-fdm",
+    "dl-jdownloader",
+    "dl-aria2",
+]
 DEFAULTS = ["dl-qbittorrent"]
 
 

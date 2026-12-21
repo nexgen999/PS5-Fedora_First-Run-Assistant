@@ -1,8 +1,16 @@
-"""Page personnalisation GNOME : extensions, thèmes, curseurs et clavier virtuel."""
+"""Page personnalisation GNOME : outils et extensions GNOME Shell regroupés."""
 
 from __future__ import annotations
 
-from . import base
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from gi.repository import Gtk  # noqa: E402
+
+from ..i18n import T  # noqa: E402
+from . import base  # noqa: E402
 
 ID = "gnome"
 ORDER = 99
@@ -11,7 +19,7 @@ HIDE_NAV = False
 
 # Outils (thèmes, curseurs, clavier virtuel), puis extensions GNOME Shell.
 # Les extensions marquées actives par défaut sont cochées par défaut.
-ITEM_IDS = [
+TOOL_IDS = [
     "gn-tweaks",
     "gn-dconf",
     "gn-onboard",
@@ -19,6 +27,9 @@ ITEM_IDS = [
     "gn-papirus",
     "gn-bibata",
     "gn-fonts",
+    "gn-wardrobe",
+]
+EXTENSION_IDS = [
     "gx-dock",
     "gx-perfection",
     "gx-tiling",
@@ -32,6 +43,7 @@ ITEM_IDS = [
     "gx-appindicator",
     "gx-gsconnect",
 ]
+ITEM_IDS = TOOL_IDS + EXTENSION_IDS
 DEFAULTS = [
     "gx-dock",
     "gx-perfection",
@@ -42,10 +54,23 @@ DEFAULTS = [
 ]
 
 
-def build(wizard):
-    return base.selection_page(
-        wizard, ID, TITLE_KEY, "page.gnome.subtitle", ITEM_IDS, DEFAULTS
+def build(wizard) -> Gtk.Widget:
+    box = base.page_box()
+    box.append(base.page_header(TITLE_KEY, "page.gnome.subtitle"))
+
+    tools_group, _tools_count = base.selection_group(
+        wizard, ID, TOOL_IDS, DEFAULTS
     )
+    tools_group.set_title(T("gnome.group_tools"))
+    box.append(tools_group)
+
+    extensions_group, _ext_count = base.selection_group(
+        wizard, ID, EXTENSION_IDS, DEFAULTS
+    )
+    extensions_group.set_title(T("gnome.group_extensions"))
+    box.append(extensions_group)
+
+    return base.page_scroller(box)
 
 
 def collect(wizard):

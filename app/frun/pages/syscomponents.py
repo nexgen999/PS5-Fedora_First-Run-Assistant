@@ -1,11 +1,11 @@
-"""Page composants système : runtimes, conteneurs, serveurs et outils web."""
+"""Page langages et outils : compilation, Python, Node.js, Java, Go, Rust, Ruby."""
 
 from __future__ import annotations
 
 from . import base
 
 ID = "syscomponents"
-ORDER = 32
+ORDER = 35
 TITLE_KEY = "page.syscomponents.title"
 HIDE_NAV = False
 
@@ -18,20 +18,7 @@ ITEM_IDS = [
     "sys-java",
     "sys-go",
     "sys-rust",
-    "sys-php",
     "sys-ruby",
-    "sys-docker",
-    "sys-podman",
-    "sys-podman-desktop",
-    "sys-portainer",
-    "sys-cockpit",
-    "sys-runtipi",
-    "sys-forgejo",
-    "sys-lamp",
-    "sys-nginx",
-    "sys-caddy",
-    "sys-npm",
-    "sys-phpmyadmin",
 ]
 DEFAULTS = ["sys-buildtools", "sys-python"]
 
