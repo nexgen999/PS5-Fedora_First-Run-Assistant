@@ -10,14 +10,17 @@ TITLE_KEY = "page.games.title"
 HIDE_NAV = False
 
 ITEM_IDS = [
-    "game-steam",
+    "game-steam-rpm",
+    "game-steam-flatpak",
     "game-lutris",
+    "game-lutris-appimage",
     "game-heroic",
+    "game-heroic-appimage",
+    "game-universe",
     "game-bottles",
     "game-retroarch",
-    "game-protonup",
 ]
-DEFAULTS = ["game-steam"]
+DEFAULTS = ["game-steam-rpm"]
 
 
 def build(wizard):

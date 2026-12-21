@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.4` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.5` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -49,6 +49,9 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 33 | Bouton Retour réparé | Fait | transition `SLIDE_RIGHT` (voir § 8, v0.2.4) |
 | 34 | Mise à jour automatique au lancement, icône « vérifier l'application », icône « changelog » | Fait | `window.py` (`start_update_check`, `check_updates`, `show_changelog`) |
 | 35 | Changelog sur le dépôt en FR et EN | Fait | `CHANGELOG.md`, `CHANGELOG.en.md`, `app/changelogs/` |
+| 36 | Changelog dans la fenêtre principale avec bouton Retour, texte non sélectionné | Fait | `window.py` (`CHANGELOG_PAGE`, `show_changelog`, `go_back`) |
+| 37 | Jeux : Steam RPM recommandé + choix Flatpak ; Lutris et Heroic en Flatpak ou AppImage (GitHub) ; Universe (COPR) | Fait | `catalog.py` (`APPIMAGE_SCRIPT`), `pages/games.py`, `icons/universe.svg` |
+| 38 | Page Proton (ProtonUp-Qt, ProtonPlus) juste après Jeux | Fait | `pages/proton.py` (ORDER 85), `registry.py` |
 
 ## 3. Conventions
 
@@ -68,9 +71,9 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.4)
+  version.txt                version (0.2.5)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
-  icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône)
+  icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
     __main__.py              entrée « python3 -m frun »
@@ -90,7 +93,8 @@ app/
                              selection_group(), selection_page(), collect_selection()
       welcome.py (10), language.py (20), repos.py (30), bazaar.py (40),
       browsers.py (50), office.py (60), multimedia.py (70), games.py (80),
-      coding.py (90), utilities.py (100), links.py (110), finish.py (130)
+      proton.py (85), coding.py (90), utilities.py (100), links.py (110),
+      finish.py (130)
 install.sh                   raccourci racine (clone → app/install.sh)
 mockup/index.html            maquette (7 écrans)
 docs/screenshots/            captures d'écran de la maquette (README)
@@ -117,7 +121,8 @@ un élément ; sinon il passe simplement à la page suivante.
 
 Modifier `ORDER` dans le module de la page. L'ordre actuel :
 accueil 10, langue 20, dépôts 30, bazaar 40, navigateurs 50, bureautique 60,
-multimédia 70, jeux 80, développement 90, outils 100, liens 110, fin 130.
+multimédia 70, jeux 80, proton 85, développement 90, outils 100, liens 110,
+fin 130.
 
 Sans modifier le code : `~/.config/ps5-first-run/config.json`
 
@@ -128,6 +133,17 @@ Sans modifier le code : `~/.config/ps5-first-run/config.json`
 ### Masquer une page par défaut
 
 Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
+
+### AppImage et dépôts externes
+
+- Les items AppImage (Lutris, Heroic) utilisent `APPIMAGE_SCRIPT`
+  (`catalog.py`) : dernière release GitHub, asset `*x86_64*.AppImage`,
+  installation dans `/opt/appimages/<nom>.AppImage`, lien
+  `/usr/local/bin/<nom>` et entrée `.desktop` avec l'icône Flathub.
+- Universe : COPR Fedora `ilyasturki/universe` (`dnf copr enable -y
+  ilyasturki/universe && dnf install -y universe universe-desktop gamescope`),
+  icône `app/icons/universe.svg` copiée depuis
+  `ui/icons/hicolor/scalable/apps/universe-ui.svg` du dépôt.
 
 ### Ajouter une page
 

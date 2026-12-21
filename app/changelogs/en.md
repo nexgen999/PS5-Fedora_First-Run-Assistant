@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.5 — 2026-12-21
+
+- Changelog now shown **inside the main window** (internal page) with a **Back** button to return to the previous page, instead of a separate window. The text is no longer selected.
+- Games: **Steam (RPM)** recommended (RPM Fusion) with the **Steam (Flatpak)** choice; **Lutris** and **Heroic** as **Flatpak** or **AppImage** (latest official GitHub release, installed in `/opt/appimages` with a menu entry); added **Universe** (COPR repository `ilyasturki/universe`, icon from the repository).
+- New **Proton** page (right after Games): **ProtonUp-Qt** and **ProtonPlus**.
+- FR / EN translations completed.
+
 ## v0.2.4 — 2026-12-21
 
 - Multimedia: MPC-QT is replaced by **mpv** (`io.mpv.Mpv`); **Cine** (`io.github.diegopvlk.Cine`) is added.

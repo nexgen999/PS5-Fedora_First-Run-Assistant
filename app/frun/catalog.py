@@ -130,6 +130,62 @@ CODECS_SCRIPT = (
     "gstreamer1-plugins-ugly gstreamer1-plugins-bad-free-extras gstreamer1-plugin-openh264"
 )
 
+# Script d'installation d'une AppImage depuis la dernière release GitHub :
+# télécharge l'AppImage x86_64, l'installe dans /opt/appimages, crée le
+# lanceur /usr/local/bin/<nom> et l'entrée du menu avec l'icône Flathub.
+APPIMAGE_SCRIPT = r"""
+set -e
+REPO="__REPO__"
+NAME="__NAME__"
+TITLE="__TITLE__"
+ICON_ID="__ICON_ID__"
+DESKTOP_ID="__DESKTOP_ID__"
+URL="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" | python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+for asset in data.get("assets") or []:
+    name = str(asset.get("name") or "")
+    if "x86_64" in name and name.endswith(".AppImage"):
+        print(asset.get("browser_download_url") or "")
+        break
+')"
+[ -n "$URL" ] || { echo "AppImage introuvable pour $REPO"; exit 1; }
+echo "Téléchargement de $URL"
+dnf install -y fuse-libs >/dev/null 2>&1 || true
+install -d -m 0755 /opt/appimages
+curl -fsSL "$URL" -o "/opt/appimages/$NAME.AppImage"
+chmod 0755 "/opt/appimages/$NAME.AppImage"
+ln -sfn "/opt/appimages/$NAME.AppImage" "/usr/local/bin/$NAME"
+curl -fsSL "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/$ICON_ID.png" -o "/opt/appimages/$NAME.png" || true
+cat > "/usr/share/applications/$DESKTOP_ID.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=$TITLE
+Exec=/opt/appimages/$NAME.AppImage %U
+Icon=/opt/appimages/$NAME.png
+Categories=Game;
+Terminal=false
+EOF
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+"""
+
+
+def _appimage_item(
+    item_id: str,
+    title: str,
+    repo: str,
+    name: str,
+    icon_app_id: str,
+) -> Item:
+    script = (
+        APPIMAGE_SCRIPT.replace("__REPO__", repo)
+        .replace("__NAME__", name)
+        .replace("__TITLE__", title)
+        .replace("__ICON_ID__", icon_app_id)
+        .replace("__DESKTOP_ID__", name)
+    )
+    return _item(item_id, title, f"flathub:{icon_app_id}", (Step(shell=script, root=True),))
+
 ITEMS: dict[str, Item] = {}
 
 
@@ -379,20 +435,62 @@ _register(
 
 # ------------------------------------------------------------------ jeux
 
+# Steam : la version RPM (RPM Fusion) est recommandée ; la version Flatpak
+# reste proposée en choix.
 _register(
-    _flatpak_item(
-        "game-steam",
-        "Steam",
-        "com.valvesoftware.Steam",
-        desc_key="item.game-steam.desc",
+    _item(
+        "game-steam-rpm",
+        "Steam (RPM)",
+        "flathub:com.valvesoftware.Steam",
+        (Step(cmd=("dnf", "install", "-y", "steam"), root=True),),
         badge_key="badge.recommended",
     )
 )
-_register(_flatpak_item("game-lutris", "Lutris", "net.lutris.Lutris"))
-_register(_flatpak_item("game-heroic", "Heroic Games Launcher", "com.heroicgameslauncher.hgl"))
+_register(_flatpak_item("game-steam-flatpak", "Steam (Flatpak)", "com.valvesoftware.Steam"))
+_register(_flatpak_item("game-lutris", "Lutris (Flatpak)", "net.lutris.Lutris"))
+_register(
+    _appimage_item(
+        "game-lutris-appimage",
+        "Lutris (AppImage)",
+        "lutris/lutris",
+        "lutris-appimage",
+        "net.lutris.Lutris",
+    )
+)
+_register(_flatpak_item("game-heroic", "Heroic (Flatpak)", "com.heroicgameslauncher.hgl"))
+_register(
+    _appimage_item(
+        "game-heroic-appimage",
+        "Heroic (AppImage)",
+        "Heroic-Games-Launcher/HeroicGamesLauncher",
+        "heroic-appimage",
+        "com.heroicgameslauncher.hgl",
+    )
+)
+# Universe : dépôt COPR Fedora (voir https://github.com/ilyasturki/universe).
+_register(
+    _item(
+        "game-universe",
+        "Universe",
+        "file:universe",
+        (
+            Step(
+                shell=(
+                    "dnf copr enable -y ilyasturki/universe && "
+                    "dnf install -y universe universe-desktop gamescope"
+                ),
+                root=True,
+            ),
+        ),
+    )
+)
 _register(_flatpak_item("game-bottles", "Bottles", "com.usebottles.bottles"))
 _register(_flatpak_item("game-retroarch", "RetroArch", "org.libretro.RetroArch"))
-_register(_flatpak_item("game-protonup", "ProtonUp-Qt", "net.davidotek.pupgui2"))
+
+# ------------------------------------------------------------------ proton
+
+_register(_flatpak_item("proton-protonup", "ProtonUp-Qt", "net.davidotek.pupgui2"))
+_register(_flatpak_item("proton-protonplus", "ProtonPlus", "com.vysp3r.ProtonPlus"))
 
 # ------------------------------------------------------------------ développement
 

@@ -18,6 +18,7 @@ from .pages import registry  # noqa: E402
 from .terminal import TerminalView  # noqa: E402
 
 INSTALL_PAGE = "__install__"
+CHANGELOG_PAGE = "__changelog__"
 
 
 def _plain_markdown(text: str) -> str:
@@ -75,6 +76,7 @@ class WizardWindow(Adw.ApplicationWindow):
         self.install_running = False
         self.install_done = False
         self.install_is_uninstall = False
+        self.changelog_origin = ""
         self.runner: runner_module.Runner | None = None
         self.updating = False
 
@@ -164,6 +166,8 @@ class WizardWindow(Adw.ApplicationWindow):
             self.page_widgets[module.ID] = widget
         self.install_view = self._build_install_view()
         self.stack.add_named(self.install_view, INSTALL_PAGE)
+        self.changelog_view = self._build_changelog_view()
+        self.stack.add_named(self.changelog_view, CHANGELOG_PAGE)
         self.root.append(self.stack)
 
         # Pied de page : Retour — étape — Suivant / Installer / Continuer.
@@ -209,6 +213,33 @@ class WizardWindow(Adw.ApplicationWindow):
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True, hexpand=True)
         outer.append(clamp)
         return outer
+
+    def _build_changelog_view(self) -> Gtk.Widget:
+        inner = page_base.page_box(spacing=12)
+        header = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        header.append(page_base.label(T("changelog.title"), "frun-page-title"))
+        self.changelog_version = page_base.label("", "frun-page-subtitle")
+        header.append(self.changelog_version)
+        inner.append(header)
+        # Texte non sélectionnable : pas de surbrillance « copier-coller ».
+        self.changelog_label = page_base.label("", xalign=0.0, wrap=True, hexpand=True, selectable=False)
+        inner.append(self.changelog_label)
+        clamp = Adw.Clamp(
+            maximum_size=780,
+            tightening_threshold=100,
+            vexpand=True,
+            hexpand=True,
+            child=inner,
+        )
+        scrolled = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+            vexpand=True,
+            hexpand=True,
+        )
+        scrolled.set_child(clamp)
+        self.changelog_scroller = scrolled
+        return scrolled
 
     # ------------------------------------------------------------------ navigation
 
@@ -275,8 +306,10 @@ class WizardWindow(Adw.ApplicationWindow):
 
         show_back = getattr(module, "show_back", None)
         back_visible = index > 0 and (show_back(self) if callable(show_back) else True)
+        self.back_button.set_label(T("common.back"))
         self.back_button.set_visible(back_visible)
         self.back_button.set_sensitive(not self.updating)
+        self.next_button.set_visible(True)
         self.next_button.set_sensitive(not self.updating)
         self.update_button.set_sensitive(not self.updating)
 
@@ -303,6 +336,8 @@ class WizardWindow(Adw.ApplicationWindow):
             if self.install_after:
                 self.go_to(self.install_after)
             return
+        if self.current_id == CHANGELOG_PAGE:
+            return
         module = self._current_module()
         if module is None:
             return
@@ -325,6 +360,10 @@ class WizardWindow(Adw.ApplicationWindow):
 
     def go_back(self) -> None:
         if self.updating:
+            return
+        if self.current_id == CHANGELOG_PAGE:
+            origin = self.changelog_origin or (self.pages[0].ID if self.pages else "welcome")
+            self.go_to(origin, direction="back")
             return
         if self.current_id == INSTALL_PAGE:
             if self.install_running or self.install_is_uninstall:
@@ -486,45 +525,31 @@ class WizardWindow(Adw.ApplicationWindow):
         return ""
 
     def show_changelog(self) -> None:
+        """Affiche le changelog dans la fenêtre principale, avec un bouton Retour."""
+        if self.install_running:
+            return
         text = self.changelog_text()
         if not text:
             self.open_url(f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md")
             return
-        try:
-            dialog = Adw.Dialog()
-            dialog.set_title(T("changelog.title"))
-            dialog.set_content_width(660)
-            dialog.set_content_height(580)
-            toolbar = Adw.ToolbarView()
-            header = Adw.HeaderBar()
-            header.set_title_widget(Adw.WindowTitle(title=T("changelog.title")))
-            toolbar.add_top_bar(header)
-            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-            box.append(
-                page_base.label(
-                    T("changelog.current", version=paths.APP_VERSION), "frun-step-label", xalign=0.0
-                )
-            )
-            box.append(
-                page_base.label(_plain_markdown(text), xalign=0.0, wrap=True, selectable=True)
-            )
-            clamp = Adw.Clamp(maximum_size=620, tightening_threshold=60, child=box)
-            clamp.set_margin_top(18)
-            clamp.set_margin_bottom(22)
-            clamp.set_margin_start(18)
-            clamp.set_margin_end(18)
-            scrolled = Gtk.ScrolledWindow(
-                hscrollbar_policy=Gtk.PolicyType.NEVER,
-                vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
-                vexpand=True,
-                hexpand=True,
-            )
-            scrolled.set_child(clamp)
-            toolbar.set_content(scrolled)
-            dialog.set_child(toolbar)
-            dialog.present(self)
-        except Exception:  # noqa: BLE001 - repli : changelog sur le dépôt
-            self.open_url(f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md")
+        page_ids = [module.ID for module in self.pages]
+        if self.current_id in page_ids:
+            self.changelog_origin = self.current_id
+        self.current_id = CHANGELOG_PAGE
+        self.changelog_version.set_text(T("changelog.current", version=paths.APP_VERSION))
+        self.changelog_label.set_text(_plain_markdown(text))
+        self.title_widget.set_subtitle(T("changelog.title"))
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.stack.set_visible_child_name(CHANGELOG_PAGE)
+        self.footer.set_visible(True)
+        self.back_button.set_label(T("common.back"))
+        self.back_button.set_visible(True)
+        self.back_button.set_sensitive(True)
+        self.next_button.set_visible(False)
+        self.step_label.set_text("")
+        adjustment = self.changelog_scroller.get_vadjustment()
+        if adjustment is not None:
+            adjustment.set_value(0)
 
     def _update_check_worker(self) -> None:
         update = updater.check()

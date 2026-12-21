@@ -142,7 +142,7 @@ WELCOME = f"""
   <div class="hero-body">Cet assistant ajoute les dépôts, les applications et les outils essentiels à votre Fedora.
   Choisissez ce que vous voulez installer à chaque page, puis suivez l'installation dans le terminal intégré.
   Vous pourrez relancer l'assistant à tout moment.</div>
-  <div class="badge chip">Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Développement&nbsp; • &nbsp;Liens utiles</div>
+  <div class="badge chip">Dépôts&nbsp; • &nbsp;Navigateurs&nbsp; • &nbsp;Bureautique&nbsp; • &nbsp;Multimédia&nbsp; • &nbsp;Jeux&nbsp; • &nbsp;Proton  •  Développement&nbsp; • &nbsp;Liens utiles</div>
   <div class="tiny">First Run Assistant v{VERSION}</div>
 </div>
 """

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.4-3C6EB4" alt="Version 0.2.4">
+  <img src="https://img.shields.io/badge/version-0.2.5-3C6EB4" alt="Version 0.2.5">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -29,7 +29,7 @@
 - Après validation : **journal de terminal** au centre et **barre de progression** en dessous.
 - **Mise à jour automatique** au lancement : la nouvelle version est installée seule, puis l'assistant redémarre.
 - **Version affichée** dans le coin de la barre de titre et sur les pages d'accueil et de fin.
-- Deux petites icônes dans la barre de titre : **vérifier les mises à jour** et **lire le changelog** (en français ou en anglais selon la langue de l'interface).
+- Deux petites icônes dans la barre de titre : **vérifier les mises à jour** et **lire le changelog** (dans la fenêtre principale, avec un bouton **Retour** ; en français ou en anglais selon la langue de l'interface).
 - Dernière page : récapitulatif, case **« Ne plus afficher au démarrage »**, bouton **« Relancer le setup »** et bouton **« Désinstaller l'application »**.
 - **Pages modulaires** : chaque page est un fichier avec son numéro d'ordre (`ORDER`), facile à réordonner, masquer ou compléter.
 
@@ -110,10 +110,13 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
 | 60 | Bureautique | LibreOffice, ONLYOFFICE, Apache OpenOffice, Notepadqq, Notepad Next, Obsidian |
 | 70 | Multimédia | mpv, VLC, Cine, Kodi, Spotify, codecs multimédias (RPM Fusion) |
-| 80 | Jeux | Steam, Lutris, Heroic, Bottles, RetroArch, ProtonUp-Qt |
+| 80 | Jeux | Steam (RPM recommandé ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe (COPR), Bottles, RetroArch |
+| 85 | Proton | ProtonUp-Qt, ProtonPlus |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
 | 110 | Liens utiles | Dépôts GitHub PS5 Fedora (nexgen999), Fedora, wiki, documentation, dépôts recommandés |
+
+Les AppImage de Lutris et Heroic sont téléchargées depuis la dernière release GitHub officielle du projet, placées dans `/opt/appimages` avec un lanceur (`lutris-appimage`, `heroic-appimage`) et une entrée dans le menu. Universe s'installe depuis le dépôt COPR Fedora `ilyasturki/universe` (paquets `universe`, `universe-desktop` et `gamescope`) ; lancer ensuite `universe setup` une fois.
 | 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
 
 Les applications passent par Flathub, ce qui garantit les codecs audio et vidéo et des mises à jour suivies. Les dépôts RPM sont installés avec `dnf`.
@@ -165,12 +168,13 @@ app/
   ps5-first-run.desktop
   install.sh                 installation / désinstallation (pkexec)
   version.txt                version affichée, comparée par l'updater
-  icons/                     logo officiel Fedora + icône de l'application
+  icons/                     logo officiel Fedora, icône de l'application, icône Universe
   langs/fr.json, en.json     traductions
   changelogs/fr.md, en.md    changelog affiché dans l'application (FR / EN)
   frun/
     __main__.py              entrée « python3 -m frun »
     app.py                   Adw.Application, options en ligne de commande, journal d'erreurs
+    (window.py contient aussi la page interne du changelog et la vérification manuelle des mises à jour)
     window.py                wizard : pages, navigation, vue d'installation, MAJ auto,
                              icônes mise à jour et changelog
     catalog.py               catalogue des éléments installables (source unique)
@@ -182,7 +186,7 @@ app/
       registry.py            ordre des pages et pages masquées
       base.py                composants partagés
       welcome.py, language.py, repos.py, bazaar.py, browsers.py, office.py,
-      multimedia.py, games.py, coding.py, utilities.py, links.py, finish.py
+      multimedia.py, games.py, proton.py, coding.py, utilities.py, links.py, finish.py
 mockup/index.html            maquette visuelle de l'interface
 docs/screenshots/            captures d'écran de la maquette (README)
 CHANGELOG.md                 changelog en français
