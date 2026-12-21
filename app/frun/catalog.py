@@ -482,6 +482,7 @@ _register(_flatpak_item("browser-operagx", "Opera GX", "com.opera.opera-gx"))
 _register(
     _flatpak_item("browser-firefox", "Firefox", "org.mozilla.firefox", badge_key="badge.recommended")
 )
+_register(_flatpak_item("browser-librewolf", "LibreWolf", "io.gitlab.librewolf-community"))
 _register(_flatpak_item("browser-brave", "Brave", "com.brave.Browser"))
 _register(_flatpak_item("browser-chrome", "Google Chrome", "com.google.Chrome"))
 _register(_flatpak_item("browser-chromium", "Chromium", "org.chromium.Chromium"))
@@ -1255,6 +1256,7 @@ _register_flatpaks(
         ("mail-betterbird", "Betterbird", "eu.betterbird.Betterbird", "badge.optional"),
         ("mail-evolution", "Evolution", "org.gnome.Evolution", ""),
         ("mail-geary", "Geary", "org.gnome.Geary", ""),
+        ("mail-stamp", "Stamp", "org.tabos.stamp", ""),
         ("mail-mailspring", "Mailspring", "com.getmailspring.Mailspring", ""),
         # Messagerie
         ("msg-signal", "Signal", "org.signal.Signal", "badge.recommended"),
@@ -1272,6 +1274,8 @@ _register_flatpaks(
         ("pw-protonpass", "Proton Pass", "me.proton.Pass", ""),
         ("pw-secrets", "Secrets", "org.gnome.World.Secrets", ""),
         ("pw-onepassword", "1Password", "com.onepassword.OnePassword", ""),
+        ("pw-authenticator", "Authenticator", "com.belmoussaoui.Authenticator", ""),
+        ("pw-keyguard", "Keyguard", "com.artemchep.keyguard", ""),
         # Réseau et VPN
         ("net-remmina", "Remmina", "org.remmina.Remmina", ""),
         ("net-rustdesk", "RustDesk", "com.rustdesk.RustDesk", ""),
@@ -1286,6 +1290,8 @@ _register_flatpaks(
         ("dl-motrix", "Motrix", "net.agalwood.Motrix", ""),
         ("dl-fdm", "Free Download Manager", "org.freedownloadmanager.Manager", ""),
         ("dl-jdownloader", "JDownloader", "org.jdownloader.JDownloader", ""),
+        ("dl-ytdn", "ytDownloader", "io.github.aandrew_me.ytdn", ""),
+        ("dl-abdownload", "AB Download Manager", "com.abdownloadmanager.abdownloadmanager", ""),
         # Organisation
         ("org-joplin", "Joplin", "net.cozic.joplin_desktop", "badge.recommended"),
         ("org-logseq", "Logseq", "com.logseq.Logseq", ""),
@@ -1310,6 +1316,7 @@ _register_flatpaks(
         ("img-gradia", "Gradia", "be.alexandervanhee.gradia", ""),
         ("img-pinta", "Pinta", "com.github.PintaProject.Pinta", ""),
         ("img-upscayl", "Upscayl", "org.upscayl.Upscayl", ""),
+        ("img-upscaler", "Upscaler", "io.gitlab.theevilskeleton.Upscaler", ""),
         # Audio
         ("aud-amberol", "Amberol", "io.bassi.Amberol", ""),
         ("aud-elisa", "Elisa", "org.kde.elisa", ""),
@@ -1320,6 +1327,9 @@ _register_flatpaks(
         ("aud-audacity", "Audacity", "org.audacityteam.Audacity", ""),
         ("aud-ardour", "Ardour", "org.ardour.Ardour", ""),
         ("aud-lmms", "LMMS", "io.lmms.LMMS", ""),
+        ("aud-rufin", "Rufin", "app.rufin.rufin", ""),
+        ("aud-shortwave", "Shortwave", "de.haeckerfelix.Shortwave", ""),
+        ("aud-tuner", "Tuner", "io.github.tuner_labs.tuner", ""),
         # Vidéo
         ("vid-celluloid", "Celluloid", "io.github.celluloid_player.Celluloid", ""),
         ("vid-handbrake", "HandBrake", "fr.handbrake.ghb", ""),
@@ -1333,6 +1343,8 @@ _register_flatpaks(
         ("str-plex", "Plex", "tv.plex.PlexDesktop", ""),
         ("str-stremio", "Stremio", "com.stremio.Stremio", ""),
         ("str-freetube", "FreeTube", "io.freetubeapp.FreeTube", ""),
+        ("str-moonfin", "Moonfin", "io.moonfin.moonfin", ""),
+        ("str-jellyfinserver", "Jellyfin Server", "org.jellyfin.JellyfinServer", ""),
         ("read-calibre", "Calibre", "com.calibre_ebook.calibre", ""),
         ("read-foliate", "Foliate", "com.github.johnfactotum.Foliate", ""),
         ("read-okular", "Okular", "org.kde.okular", ""),
@@ -1342,6 +1354,8 @@ _register_flatpaks(
         ("ge-adwsteam", "AdwSteamGtk", "io.github.Foldex.AdwSteamGtk", ""),
         # IA
         ("ai-alpaca", "Alpaca", "com.jeffser.Alpaca", "badge.recommended"),
+        ("ai-opencode", "OpenCode", "ai.opencode.opencode", ""),
+        ("ai-jan", "Jan", "ai.jan.Jan", ""),
         # Virtualisation
         ("virt-boxes", "GNOME Boxes", "org.gnome.Boxes", ""),
         # Mobile
@@ -1351,6 +1365,7 @@ _register_flatpaks(
         ("util-appeditor", "AppEditor", "com.github.donadigo.appeditor", ""),
         ("util-ashyterm", "Ashy Terminal", "org.communitybig.ashyterm", ""),
         ("util-webapps", "Web Apps", "net.codelogistics.webapps", ""),
+        ("util-mousam", "Mousam", "io.github.amit9838.mousam", ""),
         # Personnalisation GNOME
         ("gn-dconf", "dconf Editor", "ca.desrt.dconf-editor", ""),
         ("gn-wardrobe", "Wardrobe", "io.github.swordpuffin.wardrobe", ""),
@@ -1619,7 +1634,27 @@ _register(_item("hw-keyd", "keyd (clavier)", "input-keyboard-symbolic", (_dnf("k
 
 # ------------------------------------------------------------------ sécurité et confidentialité
 
+# ClamUI n'embarque pas le moteur : ClamAV et freshclam sont installés sur l'hôte.
+CLAMAV_SCRIPT = r"""
+set -e
+dnf install -y --skip-unavailable clamav clamav-freshclam clamd
+freshclam || true
+systemctl enable --now clamav-freshclam 2>/dev/null || true
+if [ -f /etc/clamd.d/scan.conf ]; then
+    sed -i 's/^#LocalSocket /LocalSocket /' /etc/clamd.d/scan.conf
+fi
+systemctl enable --now clamd@scan 2>/dev/null || true
+"""
 _register(_item("sec-clamtk", "ClamTk", "security-high-symbolic", (_dnf("clamtk"),)))
+_register(
+    _item(
+        "sec-clamui",
+        "ClamUI",
+        "flathub:io.github.linx_systems.ClamUI",
+        (Step(shell=CLAMAV_SCRIPT, root=True), _flatpak("io.github.linx_systems.ClamUI")),
+        flathub="io.github.linx_systems.ClamUI",
+    )
+)
 
 # ------------------------------------------------------------------ sauvegarde et synchronisation
 

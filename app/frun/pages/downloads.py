@@ -15,6 +15,8 @@ ITEM_IDS = [
     "dl-motrix",
     "dl-fdm",
     "dl-jdownloader",
+    "dl-ytdn",
+    "dl-abdownload",
     "dl-aria2",
 ]
 DEFAULTS = ["dl-qbittorrent"]

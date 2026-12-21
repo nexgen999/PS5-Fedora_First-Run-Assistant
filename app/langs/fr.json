@@ -429,5 +429,21 @@
   "item.util-appeditor.desc": "Modifie les entrées du menu des applications (.desktop) sans éditer le fichier.",
   "item.util-ashyterm.desc": "Terminal graphique pour gérer vos terminaux, sessions SSH et fichiers.",
   "item.util-webapps.desc": "Installe des sites web comme des applications du bureau, avec leur propre fenêtre.",
-  "item.gn-wardrobe.desc": "Télécharge et active thèmes GNOME Shell, GTK, icônes, curseurs et fonds d'écran."
+  "item.gn-wardrobe.desc": "Télécharge et active thèmes GNOME Shell, GTK, icônes, curseurs et fonds d'écran.",
+  "item.mail-stamp.desc": "Client de messagerie moderne pour GNOME (courrier, contacts et calendrier), basé sur Evolution Data Server.",
+  "item.browser-librewolf.desc": "Navigateur libre basé sur Firefox, axé sur la confidentialité (sans télémétrie).",
+  "item.aud-rufin.desc": "Lecteur de musique tout-en-un : dossiers locaux, partages réseau et serveurs Jellyfin, Plex, Navidrome ou Emby.",
+  "item.aud-shortwave.desc": "Radio Internet : des milliers de stations du monde entier.",
+  "item.aud-tuner.desc": "Découvrir et écouter des radios Internet au hasard, avec un catalogue communautaire.",
+  "item.pw-authenticator.desc": "Générateur de codes à deux facteurs (TOTP) pour GNOME.",
+  "item.pw-keyguard.desc": "Gestionnaire de mots de passe sécurisé, avec application pour ordinateur et mobile.",
+  "item.dl-ytdn.desc": "Télécharge des vidéos et de l'audio depuis YouTube et des centaines d'autres sites.",
+  "item.dl-abdownload.desc": "Gestionnaire de téléchargements moderne avec téléchargements segmentés et reprise.",
+  "item.ai-opencode.desc": "Agent de programmation IA dans le terminal.",
+  "item.ai-jan.desc": "Assistant IA local (modèles sur l'ordinateur), sans compte en ligne.",
+  "item.util-mousam.desc": "Météo : conditions actuelles et prévisions sur plusieurs jours.",
+  "item.str-moonfin.desc": "Client multimédia pour serveurs Jellyfin, Emby et Plex.",
+  "item.str-jellyfinserver.desc": "Serveur multimédia Jellyfin : héberge et diffuse vos films, séries et musique.",
+  "item.img-upscaler.desc": "Agrandissement d'images par IA.",
+  "item.sec-clamui.desc": "Interface graphique moderne pour l'anti-virus ClamAV. ClamAV est installé automatiquement avec l'interface."
 }

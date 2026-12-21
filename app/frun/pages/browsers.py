@@ -13,6 +13,7 @@ ITEM_IDS = [
     "browser-opera",
     "browser-operagx",
     "browser-firefox",
+    "browser-librewolf",
     "browser-brave",
     "browser-chrome",
     "browser-chromium",

@@ -9,7 +9,15 @@ ORDER = 74
 TITLE_KEY = "page.streaming.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["str-jellyfin", "str-plex", "str-stremio", "str-freetube", "str-streamlink"]
+ITEM_IDS = [
+    "str-jellyfin",
+    "str-jellyfinserver",
+    "str-moonfin",
+    "str-plex",
+    "str-stremio",
+    "str-freetube",
+    "str-streamlink",
+]
 DEFAULTS: list[str] = []
 
 

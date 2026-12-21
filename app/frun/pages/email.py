@@ -14,6 +14,7 @@ ITEM_IDS = [
     "mail-betterbird",
     "mail-evolution",
     "mail-geary",
+    "mail-stamp",
     "mail-mailspring",
 ]
 DEFAULTS = ["mail-thunderbird"]

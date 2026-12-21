@@ -19,6 +19,7 @@ ITEM_IDS = [
     "util-ashyterm",
     "util-appeditor",
     "util-webapps",
+    "util-mousam",
 ]
 DEFAULTS = ["util-flatseal"]
 

@@ -429,5 +429,21 @@
   "item.util-appeditor.desc": "Edit application menu entries (.desktop) without editing the file.",
   "item.util-ashyterm.desc": "Graphical terminal to manage your terminals, SSH sessions and files.",
   "item.util-webapps.desc": "Install websites as desktop applications, each in its own window.",
-  "item.gn-wardrobe.desc": "Download and enable GNOME Shell, GTK, icon, cursor themes and wallpapers."
+  "item.gn-wardrobe.desc": "Download and enable GNOME Shell, GTK, icon, cursor themes and wallpapers.",
+  "item.mail-stamp.desc": "Modern mail client for GNOME (mail, contacts and calendar), based on Evolution Data Server.",
+  "item.browser-librewolf.desc": "Free browser based on Firefox, focused on privacy (no telemetry).",
+  "item.aud-rufin.desc": "All-in-one music player: local folders, network shares and Jellyfin, Plex, Navidrome or Emby servers.",
+  "item.aud-shortwave.desc": "Internet radio: thousands of stations from around the world.",
+  "item.aud-tuner.desc": "Discover and listen to Internet radio stations at random, with a community catalog.",
+  "item.pw-authenticator.desc": "Two-factor code generator (TOTP) for GNOME.",
+  "item.pw-keyguard.desc": "Secure password manager with desktop and mobile applications.",
+  "item.dl-ytdn.desc": "Download videos and audio from YouTube and hundreds of other sites.",
+  "item.dl-abdownload.desc": "Modern download manager with segmented downloads and resume.",
+  "item.ai-opencode.desc": "AI coding agent in the terminal.",
+  "item.ai-jan.desc": "Local AI assistant (models on the computer), without an online account.",
+  "item.util-mousam.desc": "Weather: current conditions and multi-day forecast.",
+  "item.str-moonfin.desc": "Media client for Jellyfin, Emby and Plex servers.",
+  "item.str-jellyfinserver.desc": "Jellyfin media server: hosts and streams your movies, series and music.",
+  "item.img-upscaler.desc": "AI image upscaling.",
+  "item.sec-clamui.desc": "Modern graphical interface for the ClamAV antivirus. ClamAV is installed automatically with the interface."
 }

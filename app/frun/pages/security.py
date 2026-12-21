@@ -9,7 +9,14 @@ ORDER = 106
 TITLE_KEY = "page.security.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["sec-cryptomator", "sec-kleopatra", "sec-tor", "sec-onionshare", "sec-clamtk"]
+ITEM_IDS = [
+    "sec-cryptomator",
+    "sec-kleopatra",
+    "sec-tor",
+    "sec-onionshare",
+    "sec-clamtk",
+    "sec-clamui",
+]
 DEFAULTS: list[str] = []
 
 

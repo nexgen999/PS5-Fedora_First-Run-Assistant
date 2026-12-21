@@ -20,6 +20,9 @@ ITEM_IDS = [
     "aud-audacity",
     "aud-ardour",
     "aud-lmms",
+    "aud-rufin",
+    "aud-shortwave",
+    "aud-tuner",
 ]
 DEFAULTS = ["aud-amberol"]
 
