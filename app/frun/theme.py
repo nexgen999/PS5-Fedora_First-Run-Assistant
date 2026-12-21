@@ -75,9 +75,10 @@ APP_CSS = """
 .frun-status-warn {
     color: #c64600;
 }
-.frun-dev-avatar {
-    border: 3px solid alpha(@accent_bg_color, 0.35);
-    box-shadow: 0 6px 18px alpha(@window_fg_color, 0.16);
+.frun-ps5-tile {
+    background-color: #0b0f1a;
+    border-radius: 9px;
+    padding: 4px;
 }
 .frun-list {
     background-color: transparent;

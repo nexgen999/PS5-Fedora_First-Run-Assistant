@@ -52,16 +52,23 @@ def essentials_state() -> dict[str, bool]:
     return {"tools_ok": tools_ok, "hwcon_ok": hwcon_ok}
 
 
-def _icon(name: str):
+def _icon(name: str, tile: bool = False):
     import gi
 
     gi.require_version("Gtk", "4.0")
     from gi.repository import Gtk
 
-    image = Gtk.Image.new_from_icon_name(name)
-    image.set_pixel_size(26)
-    image.set_valign(Gtk.Align.CENTER)
-    return image
+    from .. import icons
+
+    image = icons.item_image(f"file:{name}", 26 if tile else 30)
+    if not tile:
+        image.set_valign(Gtk.Align.CENTER)
+        return image
+    # Logo PS5 blanc (variante « dark ») posé sur une petite tuile sombre.
+    box = Gtk.Box(valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER)
+    box.add_css_class("frun-ps5-tile")
+    box.append(image)
+    return box
 
 
 def _refresh_status(wizard) -> None:
@@ -109,7 +116,7 @@ def build(wizard):
         subtitle=T("item.essential-tools.desc"),
     )
     tools_row.set_subtitle_lines(4)
-    tools_row.add_prefix(_icon("applications-system-symbolic"))
+    tools_row.add_prefix(_icon("playstation5", tile=True))
     badge = base.label(T("badge.required"), "frun-badge", wrap=False)
     badge.set_valign(Gtk.Align.CENTER)
     tools_row.add_suffix(badge)
@@ -126,7 +133,7 @@ def build(wizard):
         subtitle=T("item.essential-hwcon.desc"),
     )
     hw_row.set_subtitle_lines(4)
-    hw_row.add_prefix(_icon("preferences-system-symbolic"))
+    hw_row.add_prefix(_icon("ps5-hwcon"))
     wizard.essentials_hw_status = base.label("", "frun-step-label", wrap=False)
     wizard.essentials_hw_status.set_valign(Gtk.Align.CENTER)
     hw_row.add_suffix(wizard.essentials_hw_status)

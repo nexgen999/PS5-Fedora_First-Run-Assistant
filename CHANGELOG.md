@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.7 — 2026-12-21
+
+- Page **Applications recommandées par nexgen999** déplacée juste après **PS5 Essentiel** (avant Dépôts).
+- Avatar GitHub de nexgen999 : bordure et ombre carrées retirées, la photo est maintenant une simple bulle ronde.
+- Ajout de **PS5 Fedora System Manager** sur la page des applications recommandées (archive `main` + `app/install.sh`, icône du dépôt).
+- PS5 Essentiel : icône PS5 pour **ps5-linux-tools** (logo blanc sur une petite tuile sombre, lisible en thème clair et sombre) et icône `ps5-hwcon` pour **PS5 Hardware Control**.
+- Traductions FR / EN complétées.
+
 ## v0.2.6 — 2026-12-21
 
 - Nouvelle page **PS5 Essentiel** (avant Dépôts) : installation obligatoire de **ps5-linux-tools** selon le wiki fan-boost (dépendances `git`, `make`, `gcc`, `zlib-devel`, compilation, `install.sh`), services `ps5fan.service` et `ps5boost.service` activés et service `ps5-performance.service` créé (ventilateur et boost sur on au démarrage) ; ajout de **PS5 Hardware Control** installé sans mot de passe (`--passwordless`). L'assistant vérifie l'état à l'affichage (binaire `ps5_control`, services actifs et activés) et installe automatiquement s'il manque quelque chose d'actif ou d'installé.

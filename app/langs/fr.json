@@ -162,5 +162,6 @@
   "page.devapps.title": "Applications recommandées par nexgen999",
   "page.devapps.subtitle": "Applications PS5 Fedora créées par le développeur de l'assistant.",
   "item.devrec-manager.desc": "Gestionnaire tout-en-un pour PS5 Fedora : paquets, Flatpak, services, mises à jour et réglages système.",
-  "item.devrec-gaming-center.desc": "Centre de jeux : émulateurs, launchers et outils gaming regroupés dans une seule application."
+  "item.devrec-gaming-center.desc": "Centre de jeux : émulateurs, launchers et outils gaming regroupés dans une seule application.",
+  "item.devrec-system-manager.desc": "Maintenance complète de Fedora : DNF, Flatpak, Pacman, dépôts, AppImages et système."
 }

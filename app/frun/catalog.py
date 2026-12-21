@@ -284,6 +284,18 @@ SCRIPT="$(find "$TMP" -maxdepth 4 -type f -path '*/app/install.sh' | head -n 1)"
 bash "$SCRIPT" --source "$(dirname "$SCRIPT")"
 """
 
+# PS5 Fedora System Manager : archive de main + app/install.sh.
+SYSTEM_MANAGER_SCRIPT = r"""
+set -e
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+curl -fsSL https://github.com/nexgen999/PS5-Fedora_System-Manager/archive/refs/heads/main.tar.gz -o "$TMP/sm.tar.gz"
+tar -xzf "$TMP/sm.tar.gz" -C "$TMP"
+SCRIPT="$(find "$TMP" -maxdepth 4 -type f -path '*/app/install.sh' | head -n 1)"
+[ -n "$SCRIPT" ] || { echo "app/install.sh introuvable dans l'archive System Manager"; exit 1; }
+bash "$SCRIPT" --source "$(dirname "$SCRIPT")"
+"""
+
 ITEMS: dict[str, Item] = {}
 
 
@@ -298,7 +310,7 @@ _register(
     _item(
         "essential-tools",
         "ps5-linux-tools",
-        "applications-system-symbolic",
+        "file:playstation5",
         (Step(shell=ESSENTIAL_TOOLS_SCRIPT, root=True),),
         title_key="item.essential-tools.title",
         desc_key="item.essential-tools.desc",
@@ -309,7 +321,7 @@ _register(
     _item(
         "essential-hwcon",
         "PS5 Hardware Control",
-        "preferences-system-symbolic",
+        "file:ps5-hwcon",
         (Step(shell=ESSENTIAL_HWCON_SCRIPT, root=True),),
         desc_key="item.essential-hwcon.desc",
     )
@@ -708,6 +720,14 @@ _register(
         "PS5 Fedora Gaming Center",
         "file:gaming-center",
         (Step(shell=GAMING_CENTER_SCRIPT, root=True),),
+    )
+)
+_register(
+    _item(
+        "devrec-system-manager",
+        "PS5 Fedora System Manager",
+        "file:system-manager",
+        (Step(shell=SYSTEM_MANAGER_SCRIPT, root=True),),
     )
 )
 

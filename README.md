@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.6-3C6EB4" alt="Version 0.2.6">
+  <img src="https://img.shields.io/badge/version-0.2.7-3C6EB4" alt="Version 0.2.7">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -35,7 +35,7 @@
 
 ## Aperçu
 
-Captures d'écran de la maquette [`mockup/index.html`](mockup/index.html) (neuf écrans : accueil, langue, PS5 Essentiel, dépôts, navigateurs, installation, liens utiles, applications recommandées et fin du setup).
+Captures d'écran de la maquette [`mockup/index.html`](mockup/index.html) (neuf écrans : accueil, langue, PS5 Essentiel, applications recommandées, dépôts, navigateurs, installation, liens utiles et fin du setup).
 
 | Accueil | Langue |
 | --- | --- |
@@ -107,7 +107,8 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | --- | --- | --- |
 | 10 | Accueil | Logo Fedora, message de bienvenue, version |
 | 20 | Langue | Français, English (appliquée immédiatement) |
-| 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire : dépendances, `ps5fan.service`, `ps5boost.service`, `ps5-performance.service` avec ventilateur et boost sur on), **PS5 Hardware Control** (sans mot de passe) ; état vérifié à l'affichage et installation automatique si absent ou inactif |
+| 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire : dépendances, `ps5fan.service`, `ps5boost.service`, `ps5-performance.service` avec ventilateur et boost sur on ; icône PS5), **PS5 Hardware Control** (sans mot de passe ; icône du dépôt) ; état vérifié à l'affichage et installation automatique si absent ou inactif |
+| 27 | Applications recommandées par nexgen999 | **PS5 Fedora Manager**, **PS5 Fedora Gaming Center**, **PS5 Fedora System Manager** (icônes des dépôts), photo de profil GitHub dans une bulle ronde |
 | 30 | Dépôts RPM et Flatpak | RPM Fusion Free, RPM Fusion Nonfree, Fedora Cisco OpenH264, Flatpak, Flathub, Terra, negativo17 Multimedia, actualisation des dépôts |
 | 40 | Bazaar | Bazaar (`io.github.kolunmi.Bazaar`) |
 | 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Google Chrome, Chromium, Vivaldi |
@@ -118,7 +119,6 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, Mission Center |
 | 110 | Liens utiles | Dépôts GitHub PS5 Fedora (nexgen999), Fedora, wiki, documentation, dépôts recommandés |
-| 120 | Applications recommandées par nexgen999 | **PS5 Fedora Manager**, **PS5 Fedora Gaming Center** (icônes des dépôts), photo de profil GitHub dans une bulle ronde |
 | 130 | Fin du setup | Récapitulatif, ne plus afficher, relancer le setup, désinstaller |
 
 Les AppImage de Lutris et Heroic sont téléchargées depuis la dernière release GitHub officielle du projet, placées dans `/opt/appimages` avec un lanceur (`lutris-appimage`, `heroic-appimage`) et une entrée dans le menu. Universe s'installe depuis le dépôt COPR Fedora `ilyasturki/universe` (paquets `universe`, `universe-desktop` et `gamescope`) ; lancer ensuite `universe setup` une fois.
@@ -174,7 +174,8 @@ app/
   ps5-first-run.desktop
   install.sh                 installation / désinstallation (pkexec)
   version.txt                version affichée, comparée par l'updater
-  icons/                     logo officiel Fedora, icône de l'application, icône Universe, icônes Manager / Gaming Center, avatar nexgen999
+  icons/                     logo officiel Fedora, icône de l'application, icône Universe, icône PS5, icône hwcon,
+                             icônes Manager / Gaming Center / System Manager, avatar nexgen999
   langs/fr.json, en.json     traductions
   changelogs/fr.md, en.md    changelog affiché dans l'application (FR / EN)
   frun/

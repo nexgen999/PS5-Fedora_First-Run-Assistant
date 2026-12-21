@@ -14,11 +14,11 @@ from ..i18n import T  # noqa: E402
 from . import base  # noqa: E402
 
 ID = "devapps"
-ORDER = 120
+ORDER = 27
 TITLE_KEY = "page.devapps.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["devrec-manager", "devrec-gaming-center"]
+ITEM_IDS = ["devrec-manager", "devrec-gaming-center", "devrec-system-manager"]
 DEFAULTS: list[str] = []
 
 
@@ -26,7 +26,6 @@ def _avatar() -> Adw.Avatar:
     """Photo de profil GitHub de nexgen999 dans une bulle ronde (Adw.Avatar)."""
     avatar = Adw.Avatar(size=96, text="nexgen999", show_initials=True)
     avatar.set_halign(Gtk.Align.CENTER)
-    avatar.add_css_class("frun-dev-avatar")
     image = paths.ICONS_DIR / "nexgen999.jpg"
     try:
         avatar.set_custom_image(Gdk.Texture.new_from_filename(str(image)))

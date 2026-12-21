@@ -140,7 +140,7 @@ if [ -d "$SOURCE/changelogs" ]; then
     cp -a "$SOURCE/changelogs" "$PREFIX/app/changelogs"
 fi
 install -d -m 0755 "$PREFIX/app/icons"
-for name in fedora-logo.svg "${SLUG}.svg" universe.svg ps5-manager.png gaming-center.png nexgen999.jpg; do
+for name in fedora-logo.svg "${SLUG}.svg" universe.svg ps5-manager.png gaming-center.png system-manager.png playstation5.png ps5-hwcon.png nexgen999.jpg; do
     if [ -f "$SOURCE/icons/$name" ]; then
         install -m 0644 "$SOURCE/icons/$name" "$PREFIX/app/icons/$name"
     fi

@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.6` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.2.7` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -53,7 +53,8 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 37 | Jeux : Steam RPM recommandé + choix Flatpak ; Lutris et Heroic en Flatpak ou AppImage (GitHub) ; Universe (COPR) | Fait | `catalog.py` (`APPIMAGE_SCRIPT`), `pages/games.py`, `icons/universe.svg` |
 | 38 | Page Proton (ProtonUp-Qt, ProtonPlus) juste après Jeux | Fait | `pages/proton.py` (ORDER 85), `registry.py` |
 | 39 | Page PS5 Essentiel avant Dépôts : ps5-linux-tools obligatoire (dépendances, services fan/boost/performance on) + PS5 Hardware Control sans mot de passe ; vérification réelle à l'affichage, installation forcée si absent/inactif | Fait | `pages/essentials.py` (ORDER 25), `catalog.py` (`ESSENTIAL_TOOLS_SCRIPT`, `ESSENTIAL_HWCON_SCRIPT`), `window.py` (`on_show`) |
-| 40 | Page applications recommandées par nexgen999 (Manager + Gaming Center avec icônes, avatar GitHub centré en bulle ronde) | Fait | `pages/devapps.py` (ORDER 120), `catalog.py`, `icons/ps5-manager.png`, `icons/gaming-center.png`, `icons/nexgen999.jpg` |
+| 40 | Page applications recommandées par nexgen999 juste après PS5 Essentiel (Manager + Gaming Center + System Manager avec icônes, avatar GitHub centré en bulle ronde sans cadre) | Fait | `pages/devapps.py` (ORDER 27), `catalog.py`, `icons/ps5-manager.png`, `icons/gaming-center.png`, `icons/system-manager.png`, `icons/nexgen999.jpg` |
+| 41 | Icônes PS5 Essentiel : logo PS5 (dashboardicons) sur tuile sombre + icône ps5-hwcon | Fait | `icons/playstation5.png`, `icons/ps5-hwcon.png`, `pages/essentials.py`, `theme.py` |
 
 ## 3. Conventions
 
@@ -73,10 +74,11 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.2.6)
+  version.txt                version (0.2.7)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
-                             ps5-manager.png, gaming-center.png (icônes des dépôts), nexgen999.jpg (avatar GitHub)
+                             playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
+                             system-manager.png (icônes des dépôts), nexgen999.jpg (avatar GitHub)
   langs/fr.json, en.json     traductions (clé → texte)
   frun/
     __main__.py              entrée « python3 -m frun »
@@ -94,10 +96,10 @@ app/
       registry.py            MODULES, HIDDEN_PAGES, ordered_pages(config)
       base.py                label(), page_scroller(), page_box(), page_header(),
                              selection_group(), selection_page(), collect_selection()
-      welcome.py (10), language.py (20), essentials.py (25), repos.py (30),
-      bazaar.py (40), browsers.py (50), office.py (60), multimedia.py (70),
-      games.py (80), proton.py (85), coding.py (90), utilities.py (100),
-      links.py (110), devapps.py (120), finish.py (130)
+      welcome.py (10), language.py (20), essentials.py (25), devapps.py (27),
+      repos.py (30), bazaar.py (40), browsers.py (50), office.py (60),
+      multimedia.py (70), games.py (80), proton.py (85), coding.py (90),
+      utilities.py (100), links.py (110), finish.py (130)
 install.sh                   raccourci racine (clone → app/install.sh)
 mockup/index.html            maquette (7 écrans)
 docs/screenshots/            captures d'écran de la maquette (README)
@@ -123,9 +125,9 @@ un élément ; sinon il passe simplement à la page suivante.
 ### Changer l'ordre des pages
 
 Modifier `ORDER` dans le module de la page. L'ordre actuel :
-accueil 10, langue 20, essentiel 25, dépôts 30, bazaar 40, navigateurs 50,
-bureautique 60, multimédia 70, jeux 80, proton 85, développement 90, outils 100,
-liens 110, apps nexgen999 120, fin 130.
+accueil 10, langue 20, essentiel 25, apps nexgen999 27, dépôts 30, bazaar 40,
+navigateurs 50, bureautique 60, multimédia 70, jeux 80, proton 85,
+développement 90, outils 100, liens 110, fin 130.
 
 Sans modifier le code : `~/.config/ps5-first-run/config.json`
 
@@ -167,10 +169,15 @@ Ajouter son identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
   normal (`id -u`/`id -un` via un shim, `SUDO_USER`/`PKEXEC_UID`) et exécute
   `sudo` directement, puis lance `install.sh --passwordless` avec `HOME` et
   `XDG_CONFIG_HOME` de l'utilisateur réel.
-- `pages/devapps.py` : `Adw.Avatar` 96 px centré (photo `icons/nexgen999.jpg`,
-  repli initiales), `@nexgen999`, titre et sous-titre centrés, puis sélection
-  Manager (`MANAGER_SCRIPT` : archive `main` + `install.sh`) et Gaming Center
-  (`GAMING_CENTER_SCRIPT` : archive `main` + `app/install.sh`).
+- `pages/devapps.py` (ORDER 27, juste après PS5 Essentiel) : `Adw.Avatar` 96 px
+  centré (photo `icons/nexgen999.jpg`, repli initiales, aucune bordure CSS :
+  la bulle ronde est dessinée par `Adw.Avatar`), `@nexgen999`, titre et
+  sous-titre centrés, puis sélection Manager (`MANAGER_SCRIPT` : archive `main`
+  + `install.sh`), Gaming Center (`GAMING_CENTER_SCRIPT`) et System Manager
+  (`SYSTEM_MANAGER_SCRIPT` : archive `main` + `app/install.sh`).
+- Icônes PS5 Essentiel : `playstation5.png` (logo blanc dashboardicons, variante
+  sombre) posé sur une tuile sombre `.frun-ps5-tile` pour rester lisible en
+  thème clair ; `ps5-hwcon.png` vient de `NotHavocc/ps5-hwcon-gui`.
 
 ### Ajouter une page
 
@@ -285,6 +292,10 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
   `docs/screenshots/` : accueil, langue, PS5 Essentiel, dépôts, navigateurs,
   installation, liens utiles, applications recommandées, fin. Accueil vérifié
   après correction du logo Fedora.
+- v0.2.7 : ordre essentials → devapps → repos, 3 apps sur la page nexgen999,
+icônes locales (playstation5, ps5-hwcon, system-manager), avatar sans cadre
+carré ; `gui_test.py`, `back_test.py`, `changelog_test.py`, `compileall`, `bash -n`
+et maquette + captures régénérées.
 - v0.2.6 : `gui_test.py` (parcours complet, `RESULT PASS`), `back_test.py`
   (`RESULT 0`), `changelog_test.py` (`RESULT 0`, 100+ vérifications dont ordre
   `essentials` entre `language` et `repos`, `devapps` avant `finish`,

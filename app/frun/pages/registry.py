@@ -38,6 +38,7 @@ MODULES: list[ModuleType] = [
     welcome,
     language,
     essentials,
+    devapps,
     repos,
     bazaar,
     browsers,
@@ -48,7 +49,6 @@ MODULES: list[ModuleType] = [
     coding,
     utilities,
     links,
-    devapps,
     finish,
 ]
 
