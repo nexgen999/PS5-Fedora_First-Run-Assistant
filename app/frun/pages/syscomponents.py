@@ -20,7 +20,7 @@ ITEM_IDS = [
     "sys-rust",
     "sys-ruby",
 ]
-DEFAULTS = ["sys-buildtools", "sys-python"]
+DEFAULTS = ["sys-buildtools", "sys-python", "sys-node"]
 
 
 def build(wizard):

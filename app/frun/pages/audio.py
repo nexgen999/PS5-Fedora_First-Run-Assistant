@@ -25,7 +25,7 @@ ITEM_IDS = [
     "aud-tuner",
     "aud-podcasts",
 ]
-DEFAULTS = ["aud-amberol"]
+DEFAULTS = ["aud-easyeffects"]
 
 
 def build(wizard):

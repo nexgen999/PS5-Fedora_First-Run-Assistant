@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.6**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.7**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
@@ -23,34 +23,34 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 | 1 | 10 | Bienvenue | `welcome` | 0 | aucun |
 | 2 | 20 | Langue de l'interface | `language` | 0 | aucun |
 | 3 | 25 | PS5 Essentiel | `essentials` | 2 | `essential-hwcon` |
-| 4 | 27 | Applications recommandées par nexgen999 | `devapps` | 3 | aucun |
-| 5 | 30 | Dépôts RPM et Flatpak | `repos` | 9 | `repo-rpmfusion-free`, `repo-rpmfusion-nonfree`, `repo-openh264`, `repo-flatpak`, `repo-flathub`, `repo-flatpark`, `repo-refresh (interrupteur)` |
+| 4 | 27 | Applications recommandées par nexgen999 | `devapps` | 3 | `devrec-manager`, `devrec-gaming-center`, `devrec-system-manager` |
+| 5 | 30 | Dépôts RPM et Flatpak | `repos` | 9 | `repo-rpmfusion-free`, `repo-rpmfusion-nonfree`, `repo-flatpak`, `repo-flathub`, `repo-flatpark`, `repo-refresh (interrupteur)` |
 | 6 | 32 | Conteneurs Docker | `docker` | 3 | `sys-docker` |
 | 7 | 33 | Conteneurs Podman | `podman` | 3 | `sys-podman`, `sys-podman-desktop` |
 | 8 | 34 | Serveur web | `webserver` | 12 | aucun |
-| 9 | 35 | Langages et outils | `syscomponents` | 9 | `sys-buildtools`, `sys-python` |
-| 10 | 40 | Boutique d'applications Bazaar | `bazaar` | 1 | `bazaar` |
+| 9 | 35 | Langages et outils | `syscomponents` | 9 | `sys-buildtools`, `sys-python`, `sys-node` |
+| 10 | 40 | Boutique d'applications Bazaar | `bazaar` | 1 | aucun |
 | 11 | 50 | Navigateurs web | `browsers` | 8 | `browser-firefox` |
-| 12 | 55 | Email | `email` | 8 | `mail-thunderbird` |
-| 13 | 56 | Messagerie | `messaging` | 11 | `msg-signal` |
-| 14 | 57 | Mots de passe | `passwords` | 8 | `pw-keepassxc` |
+| 12 | 55 | Email | `email` | 8 | aucun |
+| 13 | 56 | Messagerie | `messaging` | 11 | aucun |
+| 14 | 57 | Mots de passe | `passwords` | 8 | aucun |
 | 15 | 58 | Réseau et VPN | `network` | 14 | aucun |
 | 16 | 59 | Téléchargements | `downloads` | 9 | `dl-qbittorrent` |
 | 17 | 60 | Bureautique | `office` | 6 | `office-libreoffice` |
-| 18 | 61 | Organisation et notes | `organization` | 7 | `org-joplin` |
+| 18 | 61 | Organisation et notes | `organization` | 7 | aucun |
 | 19 | 64 | Finances | `finance` | 2 | aucun |
-| 20 | 65 | Images | `images` | 13 | `img-gimp`, `img-loupe`, `img-flameshot` |
-| 21 | 68 | Audio | `audio` | 14 | `aud-amberol` |
-| 22 | 72 | Vidéo et films | `multimedia` | 12 | `media-vlc`, `media-codecs` |
+| 20 | 65 | Images | `images` | 13 | aucun |
+| 21 | 68 | Audio | `audio` | 14 | `aud-easyeffects` |
+| 22 | 72 | Vidéo et films | `multimedia` | 12 | `media-mpv`, `vid-kooha`, `media-codecs` |
 | 23 | 74 | Streaming et lecture | `streaming` | 7 | aucun |
 | 24 | 76 | Lecture | `reading` | 5 | aucun |
-| 25 | 80 | Jeux | `games` | 9 | `game-steam-rpm` |
-| 26 | 85 | Proton | `proton` | 2 | aucun |
-| 27 | 86 | Outils jeux vidéo | `gameextras` | 7 | `ge-mangohud`, `ge-gamemode` |
-| 28 | 88 | IA | `ai` | 8 | `ai-alpaca` |
-| 29 | 90 | Développement | `coding` | 4 | `dev-vscodium` |
+| 25 | 80 | Jeux | `games` | 9 | `game-steam-rpm`, `game-lutris`, `game-heroic`, `game-universe` |
+| 26 | 85 | Proton | `proton` | 2 | `proton-protonup` |
+| 27 | 86 | Outils jeux vidéo | `gameextras` | 7 | `ge-mangohud`, `ge-gamescope`, `ge-goverlay` |
+| 28 | 88 | IA | `ai` | 8 | aucun |
+| 29 | 90 | Développement | `coding` | 4 | `dev-vscodium`, `dev-git` |
 | 30 | 92 | Virtualisation | `virtualization` | 5 | aucun |
-| 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect` |
+| 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect`, `mob-localsend` |
 | 32 | 99 | Personnalisation GNOME | `gnome` | 20 | `gx-dock`, `gx-perfection`, `gx-tiling`, `gx-vitals`, `gx-clipboard`, `gx-btmon` |
 | 33 | 100 | Outils du bureau | `utilities` | 10 | `util-flatseal` |
 | 34 | 102 | Accessibilité | `accessibility` | 5 | aucun |
@@ -202,7 +202,7 @@ Applications PS5 Fedora créées par le développeur de l'assistant.
 Gestionnaire tout-en-un pour PS5 Fedora : paquets, Flatpak, services, mises à jour et réglages système.
 
 - **Format / type d'installation** : Script (téléchargement et installation)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `devrec-manager`
 - **Liens** : Site ou code source : <https://github.com/nexgen999/ps5-fedora-manager>
 
@@ -234,7 +234,7 @@ bash "$SCRIPT"
 Centre de jeux : émulateurs, launchers et outils gaming regroupés dans une seule application.
 
 - **Format / type d'installation** : Script (téléchargement et installation)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `devrec-gaming-center`
 - **Liens** : Site ou code source : <https://github.com/nexgen999/PS5-Fedora_Gaming-Center>
 
@@ -266,7 +266,7 @@ bash "$SCRIPT" --source "$(dirname "$SCRIPT")"
 Maintenance complète de Fedora : DNF, Flatpak, Pacman, dépôts, AppImages et système.
 
 - **Format / type d'installation** : Script (téléchargement et installation)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `devrec-system-manager`
 - **Liens** : Site ou code source : <https://github.com/nexgen999/PS5-Fedora_System-Manager>
 
@@ -356,7 +356,7 @@ icône système GNOME `video-x-generic-symbolic`
 Dépôt Fedora Cisco OpenH264 pour la lecture vidéo H.264.
 
 - **Format / type d'installation** : RPM (script d'installation)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `repo-openh264`
 - **Liens** : Site ou code source : <https://fedoraproject.org/wiki/OpenH264>
 
@@ -418,6 +418,7 @@ Ajoute le dépôt Flatpak FlatPark : applications supplémentaires, dont Claude 
 
 - **Format / type d'installation** : Flatpak (FlatPark)
 - **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `repo-flatpark`
 - **Liens** : Site ou code source : <https://flatpark.org> ; Site ou code source : <https://flatpark.org/docs/users/setup/>
 
@@ -1491,7 +1492,7 @@ Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icon
 Node.js et npm, nécessaires à de nombreux outils et applications web.
 
 - **Format / type d'installation** : RPM (dnf)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `sys-node`
 - **Liens** : Site ou code source : <https://nodejs.org>
 
@@ -1636,7 +1637,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Boutique d'applications moderne pour installer des logiciels Flatpak depuis Flathub.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `bazaar`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.kolunmi.Bazaar>
@@ -1661,6 +1662,7 @@ Navigateur Opera avec blocage des publicités et VPN intégré.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `browser-opera`
 - **Liens** : Flathub : <https://flathub.org/apps/com.opera.Opera>
 
@@ -1730,6 +1732,7 @@ Navigateur rapide axé sur la vie privée et le blocage des publicités.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `browser-brave`
 - **Liens** : Flathub : <https://flathub.org/apps/com.brave.Browser>
 
@@ -1803,7 +1806,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Client de messagerie libre de Mozilla : comptes, calendrier, tâches et chiffrement.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `mail-thunderbird`
 - **Liens** : Flathub : <https://flathub.org/apps/org.mozilla.Thunderbird>
@@ -1947,7 +1950,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Messagerie chiffrée de bout en bout, avec appels et groupes.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `msg-signal`
 - **Liens** : Flathub : <https://flathub.org/apps/org.signal.Signal>
@@ -2000,6 +2003,7 @@ Salons vocaux et textuels pour les communautés et les joueurs.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `msg-discord`
 - **Liens** : Flathub : <https://flathub.org/apps/com.discordapp.Discord>
 
@@ -2051,6 +2055,7 @@ Client IRC moderne écrit en Rust, léger et personnalisable.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `msg-halloy`
 - **Liens** : Flathub : <https://flathub.org/apps/org.squidowl.halloy>
 
@@ -2068,6 +2073,7 @@ Messagerie pair à pair chiffrée : chat, appels et partage de fichiers, sans se
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `msg-keet`
 - **Liens** : Flathub : <https://flathub.org/apps/io.keet.Keet>
 
@@ -2141,7 +2147,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Coffre-fort de mots de passe hors ligne (fichier .kdbx), avec extensions, TOTP et intégration navigateur.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `pw-keepassxc`
 - **Liens** : Flathub : <https://flathub.org/apps/org.keepassxc.KeePassXC>
@@ -2160,6 +2166,7 @@ Gestionnaire de mots de passe multiplateforme avec synchronisation optionnelle.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `pw-bitwarden`
 - **Liens** : Flathub : <https://flathub.org/apps/com.bitwarden.desktop>
 
@@ -2445,6 +2452,7 @@ Bureau à distance open source, alternative à TeamViewer.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `net-rustdesk`
 - **Liens** : Flathub : <https://flathub.org/apps/com.rustdesk.RustDesk>
 
@@ -2462,6 +2470,7 @@ Client FTP, FTPS et SFTP pour transférer des fichiers vers un serveur.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `net-filezilla`
 - **Liens** : Flathub : <https://flathub.org/apps/org.filezillaproject.Filezilla>
 
@@ -2479,6 +2488,7 @@ Client SSH moderne avec sessions, authentification et synchronisation.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `net-termius`
 - **Liens** : Flathub : <https://flathub.org/apps/com.termius.Termius>
 
@@ -2585,6 +2595,7 @@ Client BitTorrent léger et complet (interface GTK, plugins, mode serveur).
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dl-deluge`
 - **Liens** : Flathub : <https://flathub.org/apps/org.deluge_torrent.deluge>
 
@@ -2653,6 +2664,7 @@ Gestionnaire de téléchargements (hébergements, vidéos, archives) avec repris
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dl-jdownloader`
 - **Liens** : Flathub : <https://flathub.org/apps/org.jdownloader.JDownloader>
 
@@ -2670,6 +2682,7 @@ Télécharge des vidéos et de l'audio depuis YouTube et des centaines d'autres 
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dl-ytdn`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.aandrew_me.ytdn>
 
@@ -2687,6 +2700,7 @@ Gestionnaire de téléchargements moderne avec téléchargements segmentés et r
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dl-abdownload`
 - **Liens** : Flathub : <https://flathub.org/apps/com.abdownloadmanager.abdownloadmanager>
 
@@ -2817,6 +2831,7 @@ Notepad Next : éditeur de texte à onglets, alternative libre à Notepad++.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `office-notepadnext`
 - **Liens** : Flathub : <https://flathub.org/apps/com.github.dail8859.NotepadNext>
 
@@ -2834,6 +2849,7 @@ Obsidian : prise de notes en Markdown et base de connaissances personnelle.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `office-obsidian`
 - **Liens** : Flathub : <https://flathub.org/apps/md.obsidian.Obsidian>
 
@@ -2856,8 +2872,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Prise de notes Markdown et tâches avec synchronisation et chiffrement.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : Recommandé
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `org-joplin`
 - **Liens** : Flathub : <https://flathub.org/apps/net.cozic.joplin_desktop>
 
@@ -3022,7 +3037,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Retouche photo et création graphique avancée.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `img-gimp`
 - **Liens** : Flathub : <https://flathub.org/apps/org.gimp.GIMP>
@@ -3142,7 +3157,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Visionneuse d'images rapide et légère pour GNOME.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `img-loupe`
 - **Liens** : Flathub : <https://flathub.org/apps/org.gnome.Loupe>
 
@@ -3159,7 +3174,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Capture d'écran avec annotation, zones et envoi rapide.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `img-flameshot`
 - **Liens** : Flathub : <https://flathub.org/apps/org.flameshot.Flameshot>
 
@@ -3177,6 +3192,7 @@ Annoter et mettre en forme vos captures d'écran avant de les partager.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `img-gradia`
 - **Liens** : Flathub : <https://flathub.org/apps/be.alexandervanhee.gradia>
 
@@ -3194,6 +3210,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `img-pinta`
 - **Liens** : Flathub : <https://flathub.org/apps/com.github.PintaProject.Pinta>
 
@@ -3228,6 +3245,7 @@ Agrandissement d'images par IA.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `img-upscaler`
 - **Liens** : Flathub : <https://flathub.org/apps/io.gitlab.theevilskeleton.Upscaler>
 
@@ -3250,7 +3268,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Lecteur de musique simple et léger pour GNOME.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `aud-amberol`
 - **Liens** : Flathub : <https://flathub.org/apps/io.bassi.Amberol>
 
@@ -3352,7 +3370,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Effets audio avancés pour PipeWire : égaliseur, réduction de bruit, compresseur.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `aud-easyeffects`
 - **Liens** : Flathub : <https://flathub.org/apps/com.github.wwmm.easyeffects>
@@ -3422,6 +3440,7 @@ Lecteur de musique tout-en-un : dossiers locaux, partages réseau et serveurs Je
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `aud-rufin`
 - **Liens** : Flathub : <https://flathub.org/apps/app.rufin.rufin>
 
@@ -3495,7 +3514,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Lecteur multimédia VLC, lit presque tous les formats audio et vidéo.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `media-vlc`
 - **Liens** : Flathub : <https://flathub.org/apps/org.videolan.VLC>
@@ -3513,7 +3532,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Lecteur vidéo libre et léger (mpv), avec une excellente qualité de lecture.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `media-mpv`
 - **Liens** : Flathub : <https://flathub.org/apps/io.mpv.Mpv>
 
@@ -3667,7 +3687,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Enregistre l'écran ou une zone avec le son, simplement.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `vid-kooha`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.seadve.Kooha>
 
@@ -3683,7 +3704,7 @@ Installe les codecs vidéo et audio (FFmpeg, GStreamer) depuis RPM Fusion. Activ
 
 - **Format / type d'installation** : RPM (script d'installation)
 - **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : RPM Fusion requis
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `media-codecs`
 - **Liens** : Site ou code source : <https://rpmfusion.org/Howto/Multimedia>
 
@@ -3965,7 +3986,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Lutris en Flatpak : lanceur qui regroupe Steam, GOG, Epic et émulateurs.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `game-lutris`
 - **Liens** : Flathub : <https://flathub.org/apps/net.lutris.Lutris>
 
@@ -4041,7 +4062,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Heroic Games Launcher en Flatpak : jeux Epic Games, GOG et Amazon Prime Gaming.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `game-heroic`
 - **Liens** : Flathub : <https://flathub.org/apps/com.heroicgameslauncher.hgl>
 
@@ -4115,7 +4136,7 @@ update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 Lanceur de jeux piloté à la manette (styles PS5, Switch 2 ou Universe) : bibliothèque Steam, GOG, Epic, itch.io et émulateurs. Installé depuis le dépôt COPR Fedora ; lancez ensuite « universe setup » une fois.
 
 - **Format / type d'installation** : RPM (script d'installation)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
 - **Identifiant interne** : `game-universe`
 - **Liens** : Site ou code source : <https://github.com/ilyasturki/universe>
 
@@ -4183,7 +4204,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 ProtonUp-Qt : installe et gère les versions de Proton (GE, Wine-GE, Luxtorpeda…) pour Steam et Lutris.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `proton-protonup`
 - **Liens** : Flathub : <https://flathub.org/apps/net.davidotek.pupgui2>
 
@@ -4222,6 +4244,7 @@ Affichage des performances en jeu (FPS, GPU, CPU, températures).
 
 - **Format / type d'installation** : RPM (dnf)
 - **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ge-mangohud`
 - **Liens** : Site ou code source : <https://github.com/flightlessmango/MangoHud>
 
@@ -4238,7 +4261,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Interface graphique pour configurer MangoHud et vkBasalt.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ge-goverlay`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.benjamimgois.goverlay>
 
@@ -4253,7 +4277,7 @@ icône système GNOME `applications-games-symbolic`
 Priorité au jeu : optimise le processeur et le GPU pendant les parties.
 
 - **Format / type d'installation** : RPM (dnf)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `ge-gamemode`
 - **Liens** : Site ou code source : <https://github.com/FeralInteractive/gamemode>
 
@@ -4268,7 +4292,8 @@ icône système GNOME `applications-games-symbolic`
 Compositeur pour le jeu : mise à l'échelle, VRR et HDR.
 
 - **Format / type d'installation** : RPM (dnf)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ge-gamescope`
 - **Liens** : Site ou code source : <https://github.com/ValveSoftware/gamescope>
 
@@ -4340,7 +4365,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Chat local avec des modèles d'IA (Ollama ou GGUF), sans compte en ligne.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ai-alpaca`
 - **Liens** : Flathub : <https://flathub.org/apps/com.jeffser.Alpaca>
@@ -4437,6 +4462,7 @@ Installe Ollama et le service de modèles locaux en ligne de commande.
 
 - **Format / type d'installation** : Script (téléchargement et installation)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ai-ollama`
 - **Liens** : Site ou code source : <https://ollama.com>
 
@@ -4464,7 +4490,7 @@ Interface web de chat pour Ollama et les API d'IA (Docker requis, port 3000).
 
 - **Format / type d'installation** : Script + image Docker
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Docker requis
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ai-openwebui`
 - **Liens** : Site ou code source : <https://github.com/open-webui/open-webui> ; Site ou code source : <https://ghcr.io/open-webui/open-webui>
 
@@ -4496,6 +4522,7 @@ Interface web de chat pour Ollama et les API d'IA avec Podman : réseau hôte (p
 
 - **Format / type d'installation** : Script + image Podman
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ai-openwebui-podman`
 - **Liens** : Site ou code source : <https://github.com/open-webui/open-webui> ; Site ou code source : <https://ghcr.io/open-webui/open-webui> ; Site ou code source : <https://nexgen999.github.io/PS5-Fedora-Wiki/applications/developpeur/open-webui/installation/>
 
@@ -4588,7 +4615,8 @@ Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icon
 Système de contrôle de version Git en ligne de commande.
 
 - **Format / type d'installation** : RPM (dnf)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dev-git`
 - **Liens** : Site ou code source : <https://git-scm.com>
 
@@ -4695,6 +4723,7 @@ Notifications, fichiers, presse-papier et télécommande entre PC et téléphone
 
 - **Format / type d'installation** : RPM (dnf)
 - **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `mob-kdeconnect`
 - **Liens** : Site ou code source : <https://kdeconnect.kde.org>
 
@@ -4711,7 +4740,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Partage rapide de fichiers avec Android, iOS et ordinateurs sur le réseau local.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `mob-localsend`
 - **Liens** : Flathub : <https://flathub.org/apps/org.localsend.localsend_app>
 
@@ -4746,6 +4776,7 @@ Outils Android : adb et fastboot pour le débogage et la réparation.
 
 - **Format / type d'installation** : RPM (dnf)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `mob-androidtools`
 - **Liens** : Site ou code source : <https://developer.android.com/tools/releases/platform-tools>
 

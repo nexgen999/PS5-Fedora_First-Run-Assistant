@@ -19,7 +19,7 @@ ITEM_IDS = [
     "ai-openwebui",
     "ai-openwebui-podman",
 ]
-DEFAULTS = ["ai-alpaca"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

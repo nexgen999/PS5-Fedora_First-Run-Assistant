@@ -16,7 +16,7 @@ ITEM_IDS = [
     "mob-androidtools",
     "mob-waydroid",
 ]
-DEFAULTS = ["mob-kdeconnect"]
+DEFAULTS = ["mob-kdeconnect", "mob-localsend"]
 
 
 def build(wizard):

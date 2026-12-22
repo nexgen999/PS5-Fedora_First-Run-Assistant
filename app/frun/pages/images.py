@@ -24,7 +24,7 @@ ITEM_IDS = [
     "img-upscayl",
     "img-upscaler",
 ]
-DEFAULTS = ["img-gimp", "img-loupe", "img-flameshot"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.3.7 — 2026-12-22
+
+- **Preselection and “Recommended” badges revised**:
+  - **Repositories**: RPM Fusion Free, RPM Fusion Nonfree, Flatpak, Flathub and FlatPark checked by default; Fedora Cisco OpenH264 unchecked; refresh stays enabled. FlatPark gets the “Recommended” badge.
+  - **Apps recommended by nexgen999**: PS5 Fedora Manager, Gaming Center and System Manager preselected.
+  - **Languages and tools**: build tools, Python and Node.js preselected.
+  - **Bazaar, Opera, Brave, Thunderbird**: “Recommended” badge but unchecked by default (Email page with no preselection).
+  - **Messaging**: Discord, Halloy and Keet recommended, none preselected.
+  - **Passwords**: KeePassXC and Bitwarden recommended, none preselected.
+  - **Network and VPN**: RustDesk, FileZilla and Termius recommended, none preselected.
+  - **Downloads**: Deluge, JDownloader, AB Download Manager and ytDownloader recommended, not preselected.
+  - **Office**: Obsidian and Notepad Next recommended, not preselected.
+  - **Organization and notes**: no recommendation and no preselection (Joplin badge removed).
+  - **Finance, streaming, reading, virtualization**: no recommendation and no preselection.
+  - **Images**: Gradia, Pinta and Upscaler recommended, none preselected.
+  - **Audio**: EasyEffects preselected and recommended; Rufin recommended.
+  - **Video**: mpv, Kooha and the multimedia codecs preselected and recommended.
+  - **Games**: Steam (RPM), Lutris, Heroic and Universe preselected.
+  - **Proton**: ProtonUp-Qt preselected and recommended.
+  - **Game tools**: MangoHud, gamescope and Goverlay preselected and recommended; GameMode is no longer preselected.
+  - **AI**: Ollama and Open WebUI (Docker and Podman) recommended, none preselected.
+  - **Development**: VSCodium and Git preselected and recommended.
+  - **Mobile**: LocalSend and KDE Connect preselected and recommended; Android tools (adb/fastboot) recommended, not preselected.
+- **Documentation**: `all-apps.md` regenerated.
+
 ## v0.3.6 — 2026-12-22
 
 - **Icons**: 55 items that used a plain white system icon now have a real icon:

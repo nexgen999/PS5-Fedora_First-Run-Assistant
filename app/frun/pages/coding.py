@@ -10,7 +10,7 @@ TITLE_KEY = "page.coding.title"
 HIDE_NAV = False
 
 ITEM_IDS = ["dev-vscodium", "dev-vscode", "dev-github-desktop", "dev-git"]
-DEFAULTS = ["dev-vscodium"]
+DEFAULTS = ["dev-vscodium", "dev-git"]
 
 
 def build(wizard):

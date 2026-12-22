@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.6` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.7` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -55,6 +55,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 39 | Page PS5 Essentiel avant Dépôts : ps5-linux-tools obligatoire (dépendances, services fan/boost/performance on) + PS5 Hardware Control sans mot de passe ; vérification réelle à l'affichage, installation forcée si absent/inactif | Fait | `pages/essentials.py` (ORDER 25), `catalog.py` (`ESSENTIAL_TOOLS_SCRIPT`, `ESSENTIAL_HWCON_SCRIPT`), `window.py` (`on_show`) |
 | 40 | Page applications recommandées par nexgen999 juste après PS5 Essentiel (Manager + Gaming Center + System Manager avec icônes, avatar GitHub centré en bulle ronde sans cadre) | Fait | `pages/devapps.py` (ORDER 27), `catalog.py`, `icons/ps5-manager.png`, `icons/gaming-center.png`, `icons/system-manager.png`, `icons/nexgen999.jpg` |
 | 41 | Icônes PS5 Essentiel : logo PS5 (dashboardicons) sur tuile sombre + icône ps5-hwcon | Fait | `icons/playstation5.png`, `icons/ps5-hwcon.png`, `pages/essentials.py`, `theme.py` |
+| 42 | Présélection et étiquettes « Recommandé » revues page par page (dépôts, apps nexgen999, langages, Bazaar, navigateurs, email, messagerie, mots de passe, réseau, téléchargements, bureautique, organisation, images, audio, vidéo, jeux, proton, outils jeux, IA, développement, mobile) | Fait | `pages/*.py` (`DEFAULTS`), `catalog.py` (`badge_key`) |
 
 ## 3. Conventions
 
@@ -74,7 +75,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.3.6)
+  version.txt                version (0.3.7)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
                              playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
@@ -307,6 +308,7 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - v0.3.4 : 41 pages, 264 éléments, Open WebUI (Podman) selon le guide PS5 Fedora, auto-update via l'API GitHub, all-apps.md régénéré
 - v0.3.5 : 41 pages, 264 éléments, page verify (résumé, installés / non installés, mise à jour + nettoyage), détection des conflits (ports, conteneurs, Docker+Podman), reprise après crash, 491 clés × 38 langues, all-apps.md régénéré
 - v0.3.6 : 41 pages, 264 éléments, icônes réelles pour 55 éléments (Dashboard Icons, icônes locales dans app/icons, 10 extensions GNOME), 25 icônes système restantes, 491 clés × 38 langues, all-apps.md régénéré
+- v0.3.7 : 41 pages, 264 éléments, présélections (`DEFAULTS`) et étiquettes « Recommandé » revues page par page, version 0.3.7, all-apps.md régénéré
   (278 vérifications : ordre docker 32 / podman 33 / webserver 34 /
   syscomponents 35, page Podman avec Pods, Gradia/Pinta, FileZilla/Termius/
   SSH Studio/SSH Pilot, AppImage Pool/AppEditor/Ashy Terminal/Web Apps, absence

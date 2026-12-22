@@ -22,7 +22,7 @@ ITEM_IDS = [
     "msg-slack",
     "msg-protonmeet",
 ]
-DEFAULTS = ["msg-signal"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.3.7 — 2026-12-22
+
+- **Présélection et étiquettes « Recommandé » revues** :
+  - **Dépôts** : RPM Fusion Free, RPM Fusion Nonfree, Flatpak, Flathub et FlatPark cochés par défaut ; Fedora Cisco OpenH264 décoché ; actualisation toujours activée. FlatPark porte l'étiquette « Recommandé ».
+  - **Applications recommandées par nexgen999** : PS5 Fedora Manager, Gaming Center et System Manager présélectionnés.
+  - **Langages et outils** : outils de compilation, Python et Node.js présélectionnés.
+  - **Bazaar, Opera, Brave, Thunderbird** : étiquette « Recommandé » mais décochés par défaut (page Email sans présélection).
+  - **Messagerie** : Discord, Halloy et Keet recommandés, aucun présélectionné.
+  - **Mots de passe** : KeePassXC et Bitwarden recommandés, aucun présélectionné.
+  - **Réseau et VPN** : RustDesk, FileZilla et Termius recommandés, aucun présélectionné.
+  - **Téléchargements** : Deluge, JDownloader, AB Download Manager et ytDownloader recommandés, sans présélection.
+  - **Bureautique** : Obsidian et Notepad Next recommandés, sans présélection.
+  - **Organisation et notes** : plus aucune recommandation ni présélection (Joplin retiré).
+  - **Finances, streaming, lecture, virtualisation** : aucune recommandation ni présélection.
+  - **Images** : Gradia, Pinta et Upscaler recommandés, aucun présélectionné.
+  - **Audio** : EasyEffects présélectionné et recommandé ; Rufin recommandé.
+  - **Vidéo** : mpv, Kooha et les codecs multimédias présélectionnés et recommandés.
+  - **Jeux** : Steam (RPM), Lutris, Heroic et Universe présélectionnés.
+  - **Proton** : ProtonUp-Qt présélectionné et recommandé.
+  - **Outils jeux vidéo** : MangoHud, gamescope et Goverlay présélectionnés et recommandés ; GameMode n'est plus présélectionné.
+  - **IA** : Ollama et Open WebUI (Docker et Podman) recommandés, aucun présélectionné.
+  - **Développement** : VSCodium et Git présélectionnés et recommandés.
+  - **Mobile** : LocalSend et KDE Connect présélectionnés et recommandés ; outils Android (adb/fastboot) recommandés, sans présélection.
+- **Documentation** : `all-apps.md` régénéré.
+
 ## v0.3.6 — 2026-12-22
 
 - **Icônes** : 55 éléments qui utilisaient une icône système blanche ont maintenant une vraie icône :

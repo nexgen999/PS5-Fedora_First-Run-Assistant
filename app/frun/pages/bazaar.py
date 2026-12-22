@@ -10,7 +10,7 @@ TITLE_KEY = "page.bazaar.title"
 HIDE_NAV = False
 
 ITEM_IDS = ["bazaar"]
-DEFAULTS = ["bazaar"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

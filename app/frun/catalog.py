@@ -452,6 +452,7 @@ _register(
                 root=True,
             ),
         ),
+        badge_key="badge.recommended",
     )
 )
 _register(
@@ -520,13 +521,13 @@ _register(
 
 # ------------------------------------------------------------------ navigateurs
 
-_register(_flatpak_item("browser-opera", "Opera", "com.opera.Opera"))
+_register(_flatpak_item("browser-opera", "Opera", "com.opera.Opera", badge_key="badge.recommended"))
 _register(_flatpak_item("browser-operagx", "Opera GX", "com.opera.opera-gx"))
 _register(
     _flatpak_item("browser-firefox", "Firefox", "org.mozilla.firefox", badge_key="badge.recommended")
 )
 _register(_flatpak_item("browser-librewolf", "LibreWolf", "io.gitlab.librewolf-community"))
-_register(_flatpak_item("browser-brave", "Brave", "com.brave.Browser"))
+_register(_flatpak_item("browser-brave", "Brave", "com.brave.Browser", badge_key="badge.recommended"))
 _register(_flatpak_item("browser-chrome", "Google Chrome", "com.google.Chrome"))
 _register(_flatpak_item("browser-chromium", "Chromium", "org.chromium.Chromium"))
 _register(_flatpak_item("browser-vivaldi", "Vivaldi", "com.vivaldi.Vivaldi"))
@@ -570,6 +571,7 @@ _register(
         "office-notepadnext",
         "Notepad Next",
         "com.github.dail8859.NotepadNext",
+        badge_key="badge.recommended",
     )
 )
 _register(
@@ -577,6 +579,7 @@ _register(
         "office-obsidian",
         "Obsidian",
         "md.obsidian.Obsidian",
+        badge_key="badge.recommended",
     )
 )
 
@@ -587,6 +590,7 @@ _register(
         "media-mpv",
         "mpv",
         "io.mpv.Mpv",
+        badge_key="badge.recommended",
     )
 )
 _register(
@@ -608,7 +612,7 @@ _register(
         "audio-x-generic-symbolic",
         (Step(shell=CODECS_SCRIPT, root=True),),
         title_key="item.media-codecs.title",
-        badge_key="badge.needs_rpmfusion",
+        badge_key="badge.recommended",
     )
 )
 
@@ -668,7 +672,11 @@ _register(_flatpak_item("game-retroarch", "RetroArch", "org.libretro.RetroArch")
 
 # ------------------------------------------------------------------ proton
 
-_register(_flatpak_item("proton-protonup", "ProtonUp-Qt", "net.davidotek.pupgui2"))
+_register(
+    _flatpak_item(
+        "proton-protonup", "ProtonUp-Qt", "net.davidotek.pupgui2", badge_key="badge.recommended"
+    )
+)
 _register(_flatpak_item("proton-protonplus", "ProtonPlus", "com.vysp3r.ProtonPlus"))
 
 # ------------------------------------------------------------------ développement
@@ -701,6 +709,7 @@ _register(
         "Git",
         "dash:git",
         (_dnf("git"),),
+        badge_key="badge.recommended",
     )
 )
 
@@ -1307,17 +1316,17 @@ _register_flatpaks(
         ("msg-signal", "Signal", "org.signal.Signal", "badge.recommended"),
         ("msg-telegram", "Telegram", "org.telegram.desktop", ""),
         ("msg-element", "Element", "im.riot.Riot", ""),
-        ("msg-discord", "Discord", "com.discordapp.Discord", ""),
+        ("msg-discord", "Discord", "com.discordapp.Discord", "badge.recommended"),
         ("msg-fractal", "Fractal", "org.gnome.Fractal", ""),
         ("msg-dino", "Dino", "im.dino.Dino", ""),
-        ("msg-halloy", "Halloy", "org.squidowl.halloy", ""),
-        ("msg-keet", "Keet", "io.keet.Keet", ""),
+        ("msg-halloy", "Halloy", "org.squidowl.halloy", "badge.recommended"),
+        ("msg-keet", "Keet", "io.keet.Keet", "badge.recommended"),
         ("msg-zoom", "Zoom", "us.zoom.Zoom", ""),
         ("msg-slack", "Slack", "com.slack.Slack", ""),
         ("msg-protonmeet", "Proton Meet", "me.proton.Meet", ""),
         # Mots de passe
         ("pw-keepassxc", "KeePassXC", "org.keepassxc.KeePassXC", "badge.recommended"),
-        ("pw-bitwarden", "Bitwarden", "com.bitwarden.desktop", ""),
+        ("pw-bitwarden", "Bitwarden", "com.bitwarden.desktop", "badge.recommended"),
         ("pw-protonpass", "Proton Pass", "me.proton.Pass", ""),
         ("pw-secrets", "Secrets", "org.gnome.World.Secrets", ""),
         ("pw-onepassword", "1Password", "com.onepassword.OnePassword", ""),
@@ -1327,9 +1336,9 @@ _register_flatpaks(
         # Réseau et VPN
         ("net-protonvpn-flatpak", "Proton VPN (Flatpak)", "com.protonvpn.www", ""),
         ("net-remmina", "Remmina", "org.remmina.Remmina", ""),
-        ("net-rustdesk", "RustDesk", "com.rustdesk.RustDesk", ""),
-        ("net-filezilla", "FileZilla", "org.filezillaproject.Filezilla", ""),
-        ("net-termius", "Termius", "com.termius.Termius", ""),
+        ("net-rustdesk", "RustDesk", "com.rustdesk.RustDesk", "badge.recommended"),
+        ("net-filezilla", "FileZilla", "org.filezillaproject.Filezilla", "badge.recommended"),
+        ("net-termius", "Termius", "com.termius.Termius", "badge.recommended"),
         ("net-sshstudio", "SSH Studio", "io.github.BuddySirJava.SSH-Studio", ""),
         ("net-sshpilot", "SSH Pilot", "io.github.mfat.sshpilot", ""),
         ("net-wireshark", "Wireshark", "org.wireshark.Wireshark", ""),
@@ -1338,12 +1347,12 @@ _register_flatpaks(
         ("dl-transmission", "Transmission", "com.transmissionbt.Transmission", ""),
         ("dl-motrix", "Motrix", "net.agalwood.Motrix", ""),
         ("dl-fdm", "Free Download Manager", "org.freedownloadmanager.Manager", ""),
-        ("dl-jdownloader", "JDownloader", "org.jdownloader.JDownloader", ""),
-        ("dl-ytdn", "ytDownloader", "io.github.aandrew_me.ytdn", ""),
-        ("dl-abdownload", "AB Download Manager", "com.abdownloadmanager.abdownloadmanager", ""),
-        ("dl-deluge", "Deluge", "org.deluge_torrent.deluge", ""),
+        ("dl-jdownloader", "JDownloader", "org.jdownloader.JDownloader", "badge.recommended"),
+        ("dl-ytdn", "ytDownloader", "io.github.aandrew_me.ytdn", "badge.recommended"),
+        ("dl-abdownload", "AB Download Manager", "com.abdownloadmanager.abdownloadmanager", "badge.recommended"),
+        ("dl-deluge", "Deluge", "org.deluge_torrent.deluge", "badge.recommended"),
         # Organisation
-        ("org-joplin", "Joplin", "net.cozic.joplin_desktop", "badge.recommended"),
+        ("org-joplin", "Joplin", "net.cozic.joplin_desktop", ""),
         ("org-logseq", "Logseq", "com.logseq.Logseq", ""),
         ("org-superproductivity", "Super Productivity", "com.super_productivity.SuperProductivity", ""),
         ("org-notes", "Notes", "org.gnome.Notes", ""),
@@ -1363,10 +1372,10 @@ _register_flatpaks(
         ("img-shotwell", "Shotwell", "org.gnome.Shotwell", ""),
         ("img-loupe", "Loupe", "org.gnome.Loupe", ""),
         ("img-flameshot", "Flameshot", "org.flameshot.Flameshot", ""),
-        ("img-gradia", "Gradia", "be.alexandervanhee.gradia", ""),
-        ("img-pinta", "Pinta", "com.github.PintaProject.Pinta", ""),
+        ("img-gradia", "Gradia", "be.alexandervanhee.gradia", "badge.recommended"),
+        ("img-pinta", "Pinta", "com.github.PintaProject.Pinta", "badge.recommended"),
         ("img-upscayl", "Upscayl", "org.upscayl.Upscayl", ""),
-        ("img-upscaler", "Upscaler", "io.gitlab.theevilskeleton.Upscaler", ""),
+        ("img-upscaler", "Upscaler", "io.gitlab.theevilskeleton.Upscaler", "badge.recommended"),
         # Audio
         ("aud-amberol", "Amberol", "io.bassi.Amberol", ""),
         ("aud-elisa", "Elisa", "org.kde.elisa", ""),
@@ -1377,7 +1386,7 @@ _register_flatpaks(
         ("aud-audacity", "Audacity", "org.audacityteam.Audacity", ""),
         ("aud-ardour", "Ardour", "org.ardour.Ardour", ""),
         ("aud-lmms", "LMMS", "io.lmms.LMMS", ""),
-        ("aud-rufin", "Rufin", "app.rufin.rufin", ""),
+        ("aud-rufin", "Rufin", "app.rufin.rufin", "badge.recommended"),
         ("aud-shortwave", "Shortwave", "de.haeckerfelix.Shortwave", ""),
         ("aud-tuner", "Tuner", "io.github.tuner_labs.tuner", ""),
         ("aud-podcasts", "Podcasts", "org.gnome.Podcasts", ""),
@@ -1388,7 +1397,7 @@ _register_flatpaks(
         ("vid-shotcut", "Shotcut", "org.shotcut.Shotcut", ""),
         ("vid-losslesscut", "LosslessCut", "no.mifi.losslesscut", ""),
         ("vid-obs", "OBS Studio", "com.obsproject.Studio", "badge.recommended"),
-        ("vid-kooha", "Kooha", "io.github.seadve.Kooha", ""),
+        ("vid-kooha", "Kooha", "io.github.seadve.Kooha", "badge.recommended"),
         # Streaming et lecture
         ("str-jellyfin", "Jellyfin Media Player", "com.github.iwalton3.jellyfin-media-player", ""),
         ("str-plex", "Plex", "tv.plex.PlexDesktop", ""),
@@ -1402,7 +1411,7 @@ _register_flatpaks(
         ("read-foliate", "Foliate", "com.github.johnfactotum.Foliate", ""),
         ("read-okular", "Okular", "org.kde.okular", ""),
         # Outils jeux vidéo
-        ("ge-goverlay", "Goverlay", "io.github.benjamimgois.goverlay", ""),
+        ("ge-goverlay", "Goverlay", "io.github.benjamimgois.goverlay", "badge.recommended"),
         ("ge-antimicrox", "AntiMicroX", "io.github.antimicrox.antimicrox", ""),
         ("ge-adwsteam", "AdwSteamGtk", "io.github.Foldex.AdwSteamGtk", ""),
         # IA
@@ -1412,7 +1421,7 @@ _register_flatpaks(
         # Virtualisation
         ("virt-boxes", "GNOME Boxes", "org.gnome.Boxes", ""),
         # Mobile
-        ("mob-localsend", "LocalSend", "org.localsend.localsend_app", ""),
+        ("mob-localsend", "LocalSend", "org.localsend.localsend_app", "badge.recommended"),
         # Outils du bureau
         ("util-appimagepool", "AppImage Pool", "io.github.prateekmedia.appimagepool", ""),
         ("util-appeditor", "AppEditor", "com.github.donadigo.appeditor", ""),
@@ -1466,9 +1475,25 @@ _register(_item("net-nmap", "Nmap", "file:nmap", (_dnf("nmap"),)))
 _register(_item("dl-aria2", "aria2", "folder-download-symbolic", (_dnf("aria2"),)))
 
 # Jeux vidéo (outils)
-_register(_item("ge-mangohud", "MangoHud", "applications-games-symbolic", (_dnf("mangohud"),)))
+_register(
+    _item(
+        "ge-mangohud",
+        "MangoHud",
+        "applications-games-symbolic",
+        (_dnf("mangohud"),),
+        badge_key="badge.recommended",
+    )
+)
 _register(_item("ge-gamemode", "GameMode", "applications-games-symbolic", (_dnf("gamemode"),)))
-_register(_item("ge-gamescope", "gamescope", "applications-games-symbolic", (_dnf("gamescope"),)))
+_register(
+    _item(
+        "ge-gamescope",
+        "gamescope",
+        "applications-games-symbolic",
+        (_dnf("gamescope"),),
+        badge_key="badge.recommended",
+    )
+)
 _register(_item("ge-vkbasalt", "vkBasalt", "applications-games-symbolic", (_dnf("vkBasalt"),)))
 
 # IA
@@ -1486,14 +1511,22 @@ npm install -g freebuff
 """
 _register(_flatpark_item("ai-claude", "Claude Desktop", "com.anthropic.ClaudeDesktop"))
 _register(_item("ai-freebuff", "Freebuff", "file:freebuff", (Step(shell=FREEBUFF_SCRIPT, root=True),)))
-_register(_item("ai-ollama", "Ollama", "dash:ollama", (Step(shell=OLLAMA_SCRIPT, root=True),)))
+_register(
+    _item(
+        "ai-ollama",
+        "Ollama",
+        "dash:ollama",
+        (Step(shell=OLLAMA_SCRIPT, root=True),),
+        badge_key="badge.recommended",
+    )
+)
 _register(
     _item(
         "ai-openwebui",
         "Open WebUI",
         "dash:open-webui",
         (Step(shell=OPENWEBUI_SCRIPT, root=True),),
-        badge_key="badge.needs_docker",
+        badge_key="badge.recommended",
     )
 )
 # Open WebUI avec Podman : installation du guide PS5 Fedora (réseau hôte pour
@@ -1514,6 +1547,7 @@ _register(
         "Open WebUI (Podman)",
         "dash:open-webui",
         (Step(shell=OPENWEBUI_PODMAN_SCRIPT, root=True),),
+        badge_key="badge.recommended",
         ports=(8080,),
     )
 )
@@ -1534,9 +1568,25 @@ dnf copr enable -y aleasto/waydroid
 dnf install -y waydroid
 systemctl enable --now waydroid-container.service
 """
-_register(_item("mob-kdeconnect", "KDE Connect", "file:kdeconnect", (_dnf("kde-connect"),)))
+_register(
+    _item(
+        "mob-kdeconnect",
+        "KDE Connect",
+        "file:kdeconnect",
+        (_dnf("kde-connect"),),
+        badge_key="badge.recommended",
+    )
+)
 _register(_item("mob-scrcpy", "scrcpy", "dash:scrcpy", (_dnf("scrcpy"),)))
-_register(_item("mob-androidtools", "Outils Android (adb/fastboot)", "dash:android", (_dnf("android-tools"),)))
+_register(
+    _item(
+        "mob-androidtools",
+        "Outils Android (adb/fastboot)",
+        "dash:android",
+        (_dnf("android-tools"),),
+        badge_key="badge.recommended",
+    )
+)
 _register(_item("mob-waydroid", "Waydroid", "file:waydroid", (Step(shell=WAYDROID_SCRIPT, root=True),), badge_key="badge.optional"))
 
 # ------------------------------------------------------------------ personnalisation GNOME

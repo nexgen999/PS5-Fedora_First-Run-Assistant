@@ -18,7 +18,7 @@ ITEM_IDS = [
     "ge-antimicrox",
     "ge-adwsteam",
 ]
-DEFAULTS = ["ge-mangohud", "ge-gamemode"]
+DEFAULTS = ["ge-mangohud", "ge-gamescope", "ge-goverlay"]
 
 
 def build(wizard):

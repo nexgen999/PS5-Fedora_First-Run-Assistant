@@ -19,7 +19,7 @@ ITEM_IDS = [
     "pw-keyguard",
     "pw-protonauthenticator",
 ]
-DEFAULTS = ["pw-keepassxc"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

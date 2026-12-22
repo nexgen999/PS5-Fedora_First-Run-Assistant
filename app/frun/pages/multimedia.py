@@ -23,7 +23,7 @@ ITEM_IDS = [
     "vid-kooha",
     "media-codecs",
 ]
-DEFAULTS = ["media-vlc", "media-codecs"]
+DEFAULTS = ["media-mpv", "vid-kooha", "media-codecs"]
 
 
 def build(wizard):

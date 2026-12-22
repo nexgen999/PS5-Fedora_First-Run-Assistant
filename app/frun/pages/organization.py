@@ -18,7 +18,7 @@ ITEM_IDS = [
     "org-calendar",
     "org-planify",
 ]
-DEFAULTS = ["org-joplin"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

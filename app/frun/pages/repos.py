@@ -32,7 +32,6 @@ REFRESH_ID = "repo-refresh"
 DEFAULTS = [
     "repo-rpmfusion-free",
     "repo-rpmfusion-nonfree",
-    "repo-openh264",
     "repo-flatpak",
     "repo-flathub",
     "repo-flatpark",

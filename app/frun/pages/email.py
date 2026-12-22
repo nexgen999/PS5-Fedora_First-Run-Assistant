@@ -19,7 +19,7 @@ ITEM_IDS = [
     "mail-protonmail",
     "mail-protonbridge",
 ]
-DEFAULTS = ["mail-thunderbird"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

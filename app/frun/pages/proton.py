@@ -10,7 +10,7 @@ TITLE_KEY = "page.proton.title"
 HIDE_NAV = False
 
 ITEM_IDS = ["proton-protonup", "proton-protonplus"]
-DEFAULTS: list[str] = []
+DEFAULTS = ["proton-protonup"]
 
 
 def build(wizard):

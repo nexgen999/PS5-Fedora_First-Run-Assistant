@@ -20,7 +20,7 @@ ITEM_IDS = [
     "game-bottles",
     "game-retroarch",
 ]
-DEFAULTS = ["game-steam-rpm"]
+DEFAULTS = ["game-steam-rpm", "game-lutris", "game-heroic", "game-universe"]
 
 
 def build(wizard):

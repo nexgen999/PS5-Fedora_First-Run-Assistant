@@ -19,7 +19,7 @@ TITLE_KEY = "page.devapps.title"
 HIDE_NAV = False
 
 ITEM_IDS = ["devrec-manager", "devrec-gaming-center", "devrec-system-manager"]
-DEFAULTS: list[str] = []
+DEFAULTS = list(ITEM_IDS)
 
 
 def _avatar() -> Adw.Avatar:
