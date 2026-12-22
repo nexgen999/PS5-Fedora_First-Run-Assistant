@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "پروٹون میٹ انکرپٹڈ ویڈیو کانفرنسز (پروٹون اکاؤنٹ درکار ہے)۔",
   "item.pw-protonauthenticator.desc": "پروٹون کا دو فیکٹر کوڈ جنریٹر (TOTP)، انکرپٹڈ اور سنکرونائز۔",
   "item.net-protonvpn-flatpak.desc": "Flathub سے Flatpak میں Proton VPN: RPM ورژن کا متبادل۔",
-  "item.dl-deluge.desc": "ہلکا اور مکمل BitTorrent کلائنٹ (GTK انٹرفیس، پلگ ان، سرور موڈ)۔"
+  "item.dl-deluge.desc": "ہلکا اور مکمل BitTorrent کلائنٹ (GTK انٹرفیس، پلگ ان، سرور موڈ)۔",
+  "item.ai-openwebui-podman.desc": "Podman کے ساتھ Ollama اور AI APIs کے لیے ویب چیٹ انٹرفیس: میزبان نیٹ ورک (پورٹ 8080)، اوپن ویبوئی والیوم اور آٹو ری اسٹارٹ۔"
 }

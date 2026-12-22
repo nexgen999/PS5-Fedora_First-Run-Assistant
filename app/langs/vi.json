@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Hội nghị video được mã hóa của Proton Meet (Yêu cầu tài khoản Proton).",
   "item.pw-protonauthenticator.desc": "Trình tạo mã hai yếu tố của Proton (TOTP), được mã hóa và đồng bộ hóa.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN trong Flatpak từ Flathub: thay thế cho phiên bản RPM.",
-  "item.dl-deluge.desc": "Ứng dụng khách BitTorrent nhẹ và đầy đủ (giao diện GTK, plugin, chế độ máy chủ)."
+  "item.dl-deluge.desc": "Ứng dụng khách BitTorrent nhẹ và đầy đủ (giao diện GTK, plugin, chế độ máy chủ).",
+  "item.ai-openwebui-podman.desc": "Giao diện trò chuyện trên web dành cho API Ollama và AI với Podman: mạng máy chủ (cổng 8080), âm lượng webui mở và tự động khởi động lại."
 }

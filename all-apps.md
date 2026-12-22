@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.3**) : **41 pages**, **263 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.4**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
@@ -47,7 +47,7 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 | 25 | 80 | Jeux | `games` | 9 | `game-steam-rpm` |
 | 26 | 85 | Proton | `proton` | 2 | aucun |
 | 27 | 86 | Outils jeux vidéo | `gameextras` | 7 | `ge-mangohud`, `ge-gamemode` |
-| 28 | 88 | IA | `ai` | 7 | `ai-alpaca` |
+| 28 | 88 | IA | `ai` | 8 | `ai-alpaca` |
 | 29 | 90 | Développement | `coding` | 4 | `dev-vscodium` |
 | 30 | 92 | Virtualisation | `virtualization` | 5 | aucun |
 | 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect` |
@@ -4448,6 +4448,39 @@ set -e
 systemctl enable --now docker 2>/dev/null || true
 docker run -d --name open-webui --restart=always -p 3000:8080 \
     -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main >/dev/null
+```
+
+</details>
+
+#### 28.8. Open WebUI (Podman) (`ai-openwebui-podman`)
+
+icône système GNOME `applications-science-symbolic`
+
+Interface web de chat pour Ollama et les API d'IA avec Podman : réseau hôte (port 8080), volume open-webui et redémarrage automatique.
+
+- **Format / type d'installation** : Script + image Podman
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `ai-openwebui-podman`
+- **Liens** : Site ou code source : <https://github.com/open-webui/open-webui> ; Site ou code source : <https://ghcr.io/open-webui/open-webui> ; Site ou code source : <https://nexgen999.github.io/PS5-Fedora-Wiki/applications/developpeur/open-webui/installation/>
+
+**Installation exécutée par le setup :**
+
+1. Script shell (droits administrateur)
+   - Paquets RPM (dnf) : `podman`
+   - Conteneur Podman : image `ghcr.io/open-webui/open-webui:main`, réseau `host`, volumes `open-webui:/app/backend/data`
+
+<details>
+<summary>Script complet</summary>
+
+```bash
+set -e
+command -v podman >/dev/null 2>&1 || dnf install -y podman
+podman pull ghcr.io/open-webui/open-webui:main
+podman rm -f open-webui >/dev/null 2>&1 || true
+podman run -d --name open-webui --network=host \
+    -v open-webui:/app/backend/data --restart always \
+    ghcr.io/open-webui/open-webui:main >/dev/null
+systemctl enable podman-restart.service 2>/dev/null || true
 ```
 
 </details>

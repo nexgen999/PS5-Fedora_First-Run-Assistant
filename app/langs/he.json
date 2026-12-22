@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "ועידות וידאו מוצפנות של Proton Meet (נדרש חשבון פרוטון).",
   "item.pw-protonauthenticator.desc": "מחולל קוד דו-גורמי (TOTP) של פרוטון, מוצפן ומסונכרן.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN ב-Flatpak מ-Flathub: חלופה לגרסת RPM.",
-  "item.dl-deluge.desc": "לקוח BitTorrent קל ושלם (ממשק GTK, תוספים, מצב שרת)."
+  "item.dl-deluge.desc": "לקוח BitTorrent קל ושלם (ממשק GTK, תוספים, מצב שרת).",
+  "item.ai-openwebui-podman.desc": "ממשק צ'אט אינטרנט עבור ממשקי API של Ollama ו-AI עם Podman: רשת מארח (יציאה 8080), נפח פתוח של webui והפעלה מחדש אוטומטית."
 }

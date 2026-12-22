@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "مؤتمرات الفيديو المشفرة من Proton Meet (يتطلب حساب Proton).",
   "item.pw-protonauthenticator.desc": "مولد الكود الثنائي لبروتون (TOTP)، مشفر ومتزامن.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN في Flatpak من Flathub: بديل لإصدار RPM.",
-  "item.dl-deluge.desc": "عميل BitTorrent خفيف وكامل (واجهة GTK، والمكونات الإضافية، ووضع الخادم)."
+  "item.dl-deluge.desc": "عميل BitTorrent خفيف وكامل (واجهة GTK، والمكونات الإضافية، ووضع الخادم).",
+  "item.ai-openwebui-podman.desc": "واجهة دردشة الويب لـ Ollama وAI APIs مع Podman: الشبكة المضيفة (المنفذ 8080)، وحدة تخزين webui المفتوحة، وإعادة التشغيل التلقائي."
 }

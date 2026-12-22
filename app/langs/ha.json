@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet rufaffen taron bidiyo (ana buƙatar asusun Proton).",
   "item.pw-protonauthenticator.desc": "Proton's Two-Factor Code Generator (TOTP), rufaffen rufaffen aiki da aiki tare.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN a cikin Flatpak daga Flathub: madadin sigar RPM.",
-  "item.dl-deluge.desc": "Haske da cikakken abokin ciniki na BitTorrent (GTK dubawa, plugins, yanayin uwar garken)."
+  "item.dl-deluge.desc": "Haske da cikakken abokin ciniki na BitTorrent (GTK dubawa, plugins, yanayin uwar garken).",
+  "item.ai-openwebui-podman.desc": "Tattaunawar taɗi ta yanar gizo don Ollama da AI APIs tare da Podman: cibiyar sadarwa mai watsa shiri (tashar jiragen ruwa 8080), ƙarar buɗe-webui da sake farawa ta atomatik."
 }

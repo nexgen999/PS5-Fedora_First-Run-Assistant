@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Persidangan video yang disulitkan Proton Meet (akaun Proton diperlukan).",
   "item.pw-protonauthenticator.desc": "Penjana Kod Dua Faktor (TOTP) Proton, disulitkan dan disegerakkan.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN dalam Flatpak dari Flathub: alternatif kepada versi RPM.",
-  "item.dl-deluge.desc": "Pelanggan BitTorrent yang ringan dan lengkap (antara muka GTK, pemalam, mod pelayan)."
+  "item.dl-deluge.desc": "Pelanggan BitTorrent yang ringan dan lengkap (antara muka GTK, pemalam, mod pelayan).",
+  "item.ai-openwebui-podman.desc": "Antara muka sembang web untuk Ollama dan API AI dengan Podman: rangkaian hos (port 8080), volum buka-webui dan mula semula automatik."
 }

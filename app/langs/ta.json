@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet என்க்ரிப்ட் செய்யப்பட்ட வீடியோ மாநாடுகள் (Proton கணக்கு தேவை).",
   "item.pw-protonauthenticator.desc": "புரோட்டானின் இரு-காரணி குறியீடு ஜெனரேட்டர் (TOTP), மறைகுறியாக்கப்பட்ட மற்றும் ஒத்திசைக்கப்பட்டது.",
   "item.net-protonvpn-flatpak.desc": "Flathub இலிருந்து Flatpak இல் புரோட்டான் VPN: RPM பதிப்பிற்கு மாற்றாக.",
-  "item.dl-deluge.desc": "ஒளி மற்றும் முழுமையான BitTorrent கிளையன்ட் (GTK இடைமுகம், செருகுநிரல்கள், சர்வர் முறை)."
+  "item.dl-deluge.desc": "ஒளி மற்றும் முழுமையான BitTorrent கிளையன்ட் (GTK இடைமுகம், செருகுநிரல்கள், சர்வர் முறை).",
+  "item.ai-openwebui-podman.desc": "Podman உடன் Ollama மற்றும் AI APIகளுக்கான இணைய அரட்டை இடைமுகம்: ஹோஸ்ட் நெட்வொர்க் (போர்ட் 8080), ஓபன்-வெபுய் தொகுதி மற்றும் தானாக மறுதொடக்கம்."
 }

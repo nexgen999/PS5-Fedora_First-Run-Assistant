@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet የተመሰጠረ የቪዲዮ ኮንፈረንስ (የፕሮቶን መለያ ያስፈልጋል)።",
   "item.pw-protonauthenticator.desc": "የፕሮቶን ባለ ሁለት ፋክተር ኮድ ጀነሬተር (TOTP)፣ የተመሰጠረ እና የተመሳሰለ።",
   "item.net-protonvpn-flatpak.desc": "ፕሮቶን ቪፒኤን በ Flatpak ከ Flathub፡ ከ RPM ስሪት ጋር ተለዋጭ።",
-  "item.dl-deluge.desc": "ቀላል እና የተሟላ የ BitTorrent ደንበኛ (GTK በይነገጽ ፣ ተሰኪዎች ፣ የአገልጋይ ሁኔታ)።"
+  "item.dl-deluge.desc": "ቀላል እና የተሟላ የ BitTorrent ደንበኛ (GTK በይነገጽ ፣ ተሰኪዎች ፣ የአገልጋይ ሁኔታ)።",
+  "item.ai-openwebui-podman.desc": "የድር ውይይት በይነገጽ ለኦላማ እና AI ኤ ፒ አይዎች ከፖድማን ጋር፡ አስተናጋጅ አውታረ መረብ (ፖርት 8080)፣ ክፍት-webui ድምጽ እና በራስ-ሰር ዳግም መጀመር።"
 }

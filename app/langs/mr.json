@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "प्रोटॉन मीट एनक्रिप्टेड व्हिडिओ कॉन्फरन्स (प्रोटॉन खाते आवश्यक).",
   "item.pw-protonauthenticator.desc": "प्रोटॉनचे टू-फॅक्टर कोड जनरेटर (TOTP), एनक्रिप्ट केलेले आणि सिंक्रोनाइझ केलेले.",
   "item.net-protonvpn-flatpak.desc": "Flathub वरून Flatpak मध्ये Proton VPN: RPM आवृत्तीचा पर्याय.",
-  "item.dl-deluge.desc": "हलका आणि पूर्ण BitTorrent क्लायंट (GTK इंटरफेस, प्लगइन, सर्व्हर मोड)."
+  "item.dl-deluge.desc": "हलका आणि पूर्ण BitTorrent क्लायंट (GTK इंटरफेस, प्लगइन, सर्व्हर मोड).",
+  "item.ai-openwebui-podman.desc": "Podman सह Ollama आणि AI API साठी वेब चॅट इंटरफेस: होस्ट नेटवर्क (पोर्ट 8080), ओपन-वेबुई व्हॉल्यूम आणि ऑटो-रीस्टार्ट."
 }

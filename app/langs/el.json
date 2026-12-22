@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Κρυπτογραφημένες βιντεοδιασκέψεις Proton Meet (απαιτείται λογαριασμός Proton).",
   "item.pw-protonauthenticator.desc": "Η Proton's Two-Factor Code Generator (TOTP), κρυπτογραφημένη και συγχρονισμένη.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN στο Flatpak από το Flathub: εναλλακτική στην έκδοση RPM.",
-  "item.dl-deluge.desc": "Ελαφρύ και πλήρες πρόγραμμα-πελάτη BitTorrent (διεπαφή GTK, πρόσθετα, λειτουργία διακομιστή)."
+  "item.dl-deluge.desc": "Ελαφρύ και πλήρες πρόγραμμα-πελάτη BitTorrent (διεπαφή GTK, πρόσθετα, λειτουργία διακομιστή).",
+  "item.ai-openwebui-podman.desc": "Διεπαφή διαδικτυακής συνομιλίας για Ollama και API AI με το Podman: δίκτυο κεντρικού υπολογιστή (θύρα 8080), τόμος ανοιχτού webui και αυτόματη επανεκκίνηση."
 }

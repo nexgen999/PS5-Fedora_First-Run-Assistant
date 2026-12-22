@@ -1493,6 +1493,26 @@ _register(
         badge_key="badge.needs_docker",
     )
 )
+# Open WebUI avec Podman : installation du guide PS5 Fedora (réseau hôte pour
+# joindre Ollama sur 127.0.0.1:11434, volume open-webui, redémarrage auto).
+OPENWEBUI_PODMAN_SCRIPT = r"""
+set -e
+command -v podman >/dev/null 2>&1 || dnf install -y podman
+podman pull ghcr.io/open-webui/open-webui:main
+podman rm -f open-webui >/dev/null 2>&1 || true
+podman run -d --name open-webui --network=host \
+    -v open-webui:/app/backend/data --restart always \
+    ghcr.io/open-webui/open-webui:main >/dev/null
+systemctl enable podman-restart.service 2>/dev/null || true
+"""
+_register(
+    _item(
+        "ai-openwebui-podman",
+        "Open WebUI (Podman)",
+        "applications-science-symbolic",
+        (Step(shell=OPENWEBUI_PODMAN_SCRIPT, root=True),),
+    )
+)
 
 # Streaming et lecture
 _register(_item("str-streamlink", "Streamlink", "video-x-generic-symbolic", (_dnf("streamlink"),)))

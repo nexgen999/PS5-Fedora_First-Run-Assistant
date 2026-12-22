@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "การประชุมทางวิดีโอที่เข้ารหัสของ Proton Meet (ต้องมีบัญชี Proton)",
   "item.pw-protonauthenticator.desc": "เครื่องสร้างโค้ดสองปัจจัยของโปรตอน (TOTP) ได้รับการเข้ารหัสและซิงโครไนซ์",
   "item.net-protonvpn-flatpak.desc": "Proton VPN ใน Flatpak จาก Flathub: ทางเลือกแทนเวอร์ชัน RPM",
-  "item.dl-deluge.desc": "ไคลเอนต์ BitTorrent ที่เบาและสมบูรณ์ (อินเทอร์เฟซ GTK, ปลั๊กอิน, โหมดเซิร์ฟเวอร์)"
+  "item.dl-deluge.desc": "ไคลเอนต์ BitTorrent ที่เบาและสมบูรณ์ (อินเทอร์เฟซ GTK, ปลั๊กอิน, โหมดเซิร์ฟเวอร์)",
+  "item.ai-openwebui-podman.desc": "อินเทอร์เฟซการแชทบนเว็บสำหรับ Ollama และ AI API พร้อม Podman: เครือข่ายโฮสต์ (พอร์ต 8080), วอลุ่ม open-webui และการรีสตาร์ทอัตโนมัติ"
 }

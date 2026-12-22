@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Mga naka-encrypt na video conference ng Proton Meet (kinakailangan ang Proton account).",
   "item.pw-protonauthenticator.desc": "Two-Factor Code Generator (TOTP) ng Proton, naka-encrypt at naka-synchronize.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN sa Flatpak mula sa Flathub: alternatibo sa bersyon ng RPM.",
-  "item.dl-deluge.desc": "Banayad at kumpletong BitTorrent client (GTK interface, mga plugin, server mode)."
+  "item.dl-deluge.desc": "Banayad at kumpletong BitTorrent client (GTK interface, mga plugin, server mode).",
+  "item.ai-openwebui-podman.desc": "Web chat interface para sa Ollama at AI API na may Podman: host network (port 8080), open-webui volume at auto-restart."
 }

@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet şifreli video konferansları (Proton hesabı gereklidir).",
   "item.pw-protonauthenticator.desc": "Proton'un İki Faktörlü Kod Oluşturucusu (TOTP), şifrelenmiş ve senkronize edilmiştir.",
   "item.net-protonvpn-flatpak.desc": "Flathub'dan Flatpak'ta Proton VPN: RPM sürümüne alternatif.",
-  "item.dl-deluge.desc": "Hafif ve eksiksiz BitTorrent istemcisi (GTK arayüzü, eklentiler, sunucu modu)."
+  "item.dl-deluge.desc": "Hafif ve eksiksiz BitTorrent istemcisi (GTK arayüzü, eklentiler, sunucu modu).",
+  "item.ai-openwebui-podman.desc": "Podman'lı Ollama ve AI API'leri için web sohbet arayüzü: ana bilgisayar ağı (bağlantı noktası 8080), açık webui birimi ve otomatik yeniden başlatma."
 }

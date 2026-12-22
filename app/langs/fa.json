@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "کنفرانس های ویدیویی رمزگذاری شده Proton Meet (حساب پروتون لازم است).",
   "item.pw-protonauthenticator.desc": "مولد کد دو عاملی پروتون (TOTP)، رمزگذاری شده و همگام شده است.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN در Flatpak از Flathub: جایگزین نسخه RPM.",
-  "item.dl-deluge.desc": "کلاینت سبک و کامل BitTorrent (رابط GTK، پلاگین ها، حالت سرور)."
+  "item.dl-deluge.desc": "کلاینت سبک و کامل BitTorrent (رابط GTK، پلاگین ها، حالت سرور).",
+  "item.ai-openwebui-podman.desc": "رابط چت وب برای Ollama و APIهای هوش مصنوعی با Podman: شبکه میزبان (پورت 8080)، حجم باز وبوی و راه اندازی مجدد خودکار."
 }

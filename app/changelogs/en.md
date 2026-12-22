@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.4 — 2026-12-22
+
+- **Open WebUI (Podman)** added to the AI page, next to the Docker version: installation from the PS5 Fedora guide (`podman pull ghcr.io/open-webui/open-webui:main`, `open-webui` container with `--network=host`, `open-webui` volume, `--restart always`, `podman-restart.service` enabled). Interface at `http://localhost:8080`.
+- **Automatic update**: the `main` version is also read through the GitHub API, so it does not wait for the 5-minute cache of `raw.githubusercontent.com`.
+- **Translations**: new key `item.ai-openwebui-podman.desc` in the 38 languages (461 keys per file). Automatic translation, not reviewed by native speakers.
+- **Documentation**: `all-apps.md` regenerated (41 pages, 264 items).
+
 ## v0.3.3 — 2026-12-22
 
 - **FlatPark repository** added to the Repositories page (checked by default): `flatpak remote-add --if-not-exists --system flatpark https://dl.flatpark.org/flatpark.flatpakrepo`.

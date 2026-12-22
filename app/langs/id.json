@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Konferensi video terenkripsi Proton Meet (diperlukan akun Proton).",
   "item.pw-protonauthenticator.desc": "Generator Kode Dua Faktor (TOTP) Proton, dienkripsi dan disinkronkan.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN di Flatpak dari Flathub: alternatif untuk versi RPM.",
-  "item.dl-deluge.desc": "Klien BitTorrent yang ringan dan lengkap (antarmuka GTK, plugin, mode server)."
+  "item.dl-deluge.desc": "Klien BitTorrent yang ringan dan lengkap (antarmuka GTK, plugin, mode server).",
+  "item.ai-openwebui-podman.desc": "Antarmuka obrolan web untuk Ollama dan AI API dengan Podman: jaringan host (port 8080), volume webui terbuka, dan mulai ulang otomatis."
 }

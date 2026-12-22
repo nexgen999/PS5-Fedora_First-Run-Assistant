@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Conferințe video criptate Proton Meet (este necesar un cont Proton).",
   "item.pw-protonauthenticator.desc": "Generatorul de coduri cu doi factori al Proton (TOTP), criptat și sincronizat.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN în Flatpak de la Flathub: alternativă la versiunea RPM.",
-  "item.dl-deluge.desc": "Client BitTorrent ușor și complet (interfață GTK, pluginuri, mod server)."
+  "item.dl-deluge.desc": "Client BitTorrent ușor și complet (interfață GTK, pluginuri, mod server).",
+  "item.ai-openwebui-podman.desc": "Interfață de chat web pentru Ollama și API-uri AI cu Podman: rețea gazdă (port 8080), volum open-webui și repornire automată."
 }

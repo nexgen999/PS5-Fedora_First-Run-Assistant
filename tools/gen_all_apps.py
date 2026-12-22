@@ -79,6 +79,11 @@ URLS = {
     "ge-vkbasalt": ["https://github.com/ntcompatible/vkBasalt"],
     "ai-ollama": ["https://ollama.com"],
     "ai-openwebui": ["https://github.com/open-webui/open-webui", "https://ghcr.io/open-webui/open-webui"],
+    "ai-openwebui-podman": [
+        "https://github.com/open-webui/open-webui",
+        "https://ghcr.io/open-webui/open-webui",
+        "https://nexgen999.github.io/PS5-Fedora-Wiki/applications/developpeur/open-webui/installation/",
+    ],
     "ai-freebuff": [
         "https://freebuff.com",
         "https://github.com/CodebuffAI/freebuff",
@@ -195,6 +200,8 @@ def classify(it: catalog.Item) -> str:
         return "AppImage (dernière release GitHub)"
     if "setup.runtipi.io" in joined:
         return "Script officiel + Docker"
+    if "podman run" in joined:
+        return "Script + image Podman"
     if "docker run" in joined or "docker volume" in joined:
         if any(c[:1] == ("flatpak",) for c in cmds):
             return "Flatpak (Flathub) + script"
@@ -250,15 +257,22 @@ def summarize_shell(script: str) -> list[str]:
                 svc.append(tok)
     if svc:
         out.append("Services activés : " + ", ".join(f"`{s}`" for s in svc))
-    dock = re.search(r"docker run [^\n]+", norm)
+    dock = re.search(r"(docker|podman) run [^\n]+", norm)
     if dock:
+        engine = dock.group(1).capitalize()
         d = re.sub(r"(?:2?>)[^\s]+", "", dock.group(0))
-        img = d.split()[-1]
+        img = ""
+        for tok in reversed(d.split()):
+            if not tok.startswith("-") and '/' in tok:
+                img = tok
+                break
         ports = re.findall(r"-p\s+([0-9:]+)", d)
         vols = re.findall(r"-v\s+(\S+:\S+)", d)
+        net = re.findall(r"--network[= ](\w+)", d)
         out.append(
-            f"Conteneur Docker : image `{img}`"
+            f"Conteneur {engine} : image `{img}`"
             + (f", ports `{', '.join(ports)}`" if ports else "")
+            + (f", réseau `{', '.join(net)}`" if net else "")
             + (f", volumes `{', '.join(vols)}`" if vols else "")
         )
     seen: list[str] = []

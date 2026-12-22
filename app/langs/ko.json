@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet 암호화된 화상회의(Proton 계정 필요)",
   "item.pw-protonauthenticator.desc": "암호화 및 동기화된 Proton의 TOTP(2단계 코드 생성기).",
   "item.net-protonvpn-flatpak.desc": "Flathub의 Flatpak에 있는 Proton VPN: RPM 버전의 대안입니다.",
-  "item.dl-deluge.desc": "가볍고 완전한 BitTorrent 클라이언트(GTK 인터페이스, 플러그인, 서버 모드)."
+  "item.dl-deluge.desc": "가볍고 완전한 BitTorrent 클라이언트(GTK 인터페이스, 플러그인, 서버 모드).",
+  "item.ai-openwebui-podman.desc": "Podman을 사용한 Ollama 및 AI API용 웹 채팅 인터페이스: 호스트 네트워크(포트 8080), open-webui 볼륨 및 자동 재시작."
 }

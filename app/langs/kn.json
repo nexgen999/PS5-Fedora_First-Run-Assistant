@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ವೀಡಿಯೊ ಕಾನ್ಫರೆನ್ಸ್‌ಗಳು (ಪ್ರೋಟಾನ್ ಖಾತೆಯ ಅಗತ್ಯವಿದೆ).",
   "item.pw-protonauthenticator.desc": "ಪ್ರೋಟಾನ್ನ ಎರಡು ಅಂಶಗಳ ಕೋಡ್ ಜನರೇಟರ್ (TOTP), ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮತ್ತು ಸಿಂಕ್ರೊನೈಸ್ ಮಾಡಲಾಗಿದೆ.",
   "item.net-protonvpn-flatpak.desc": "Flathub ನಿಂದ Flatpak ನಲ್ಲಿ ಪ್ರೋಟಾನ್ VPN: RPM ಆವೃತ್ತಿಗೆ ಪರ್ಯಾಯ.",
-  "item.dl-deluge.desc": "ಬೆಳಕು ಮತ್ತು ಸಂಪೂರ್ಣ BitTorrent ಕ್ಲೈಂಟ್ (GTK ಇಂಟರ್ಫೇಸ್, ಪ್ಲಗಿನ್ಗಳು, ಸರ್ವರ್ ಮೋಡ್)."
+  "item.dl-deluge.desc": "ಬೆಳಕು ಮತ್ತು ಸಂಪೂರ್ಣ BitTorrent ಕ್ಲೈಂಟ್ (GTK ಇಂಟರ್ಫೇಸ್, ಪ್ಲಗಿನ್ಗಳು, ಸರ್ವರ್ ಮೋಡ್).",
+  "item.ai-openwebui-podman.desc": "Podman ಜೊತೆ Ollama ಮತ್ತು AI APIಗಳಿಗಾಗಿ ವೆಬ್ ಚಾಟ್ ಇಂಟರ್ಫೇಸ್: ಹೋಸ್ಟ್ ನೆಟ್‌ವರ್ಕ್ (ಪೋರ್ಟ್ 8080), ಓಪನ್-ವೆಬುಯಿ ವಾಲ್ಯೂಮ್ ಮತ್ತು ಸ್ವಯಂ-ರೀಸ್ಟಾರ್ಟ್."
 }

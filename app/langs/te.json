@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet గుప్తీకరించిన వీడియో సమావేశాలు (ప్రోటాన్ ఖాతా అవసరం).",
   "item.pw-protonauthenticator.desc": "ప్రోటాన్ యొక్క టూ-ఫాక్టర్ కోడ్ జనరేటర్ (TOTP), గుప్తీకరించబడింది మరియు సమకాలీకరించబడింది.",
   "item.net-protonvpn-flatpak.desc": "Flathub నుండి Flatpakలో ప్రోటాన్ VPN: RPM సంస్కరణకు ప్రత్యామ్నాయం.",
-  "item.dl-deluge.desc": "కాంతి మరియు పూర్తి BitTorrent క్లయింట్ (GTK ఇంటర్‌ఫేస్, ప్లగిన్‌లు, సర్వర్ మోడ్)."
+  "item.dl-deluge.desc": "కాంతి మరియు పూర్తి BitTorrent క్లయింట్ (GTK ఇంటర్‌ఫేస్, ప్లగిన్‌లు, సర్వర్ మోడ్).",
+  "item.ai-openwebui-podman.desc": "Podmanతో Ollama మరియు AI APIల కోసం వెబ్ చాట్ ఇంటర్‌ఫేస్: హోస్ట్ నెట్‌వర్క్ (పోర్ట్ 8080), ఓపెన్-వెబుయి వాల్యూమ్ మరియు ఆటో-రీస్టార్ట్."
 }

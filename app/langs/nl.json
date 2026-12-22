@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Maak kennis met gecodeerde videoconferenties (Proton-account vereist).",
   "item.pw-protonauthenticator.desc": "Proton's Two-Factor Code Generator (TOTP), gecodeerd en gesynchroniseerd.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN in Flatpak van Flathub: alternatief voor de RPM-versie.",
-  "item.dl-deluge.desc": "Lichte en complete BitTorrent-client (GTK-interface, plug-ins, servermodus)."
+  "item.dl-deluge.desc": "Lichte en complete BitTorrent-client (GTK-interface, plug-ins, servermodus).",
+  "item.ai-openwebui-podman.desc": "Webchatinterface voor Ollama en AI API's met Podman: hostnetwerk (poort 8080), open-webui-volume en automatisch opnieuw opstarten."
 }

@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Videoconferências criptografadas do Proton Meet (é necessária uma conta Proton).",
   "item.pw-protonauthenticator.desc": "Gerador de código de dois fatores (TOTP) do Proton, criptografado e sincronizado.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN em Flatpak da Flathub: alternativa à versão RPM.",
-  "item.dl-deluge.desc": "Cliente BitTorrent leve e completo (interface GTK, plugins, modo servidor)."
+  "item.dl-deluge.desc": "Cliente BitTorrent leve e completo (interface GTK, plugins, modo servidor).",
+  "item.ai-openwebui-podman.desc": "Interface de chat web para APIs Ollama e AI com Podman: rede host (porta 8080), volume open-webui e reinicialização automática."
 }

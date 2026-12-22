@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.3-3C6EB4" alt="Version 0.3.3">
+  <img src="https://img.shields.io/badge/version-0.3.4-3C6EB4" alt="Version 0.3.4">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -133,7 +133,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 80 | Jeux | Steam (RPM ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe, Bottles, RetroArch |
 | 85 | Proton | ProtonUp-Qt, ProtonPlus |
 | 86 | Outils jeux vidéo | MangoHud, Goverlay, GameMode, gamescope, vkBasalt, AntiMicroX, AdwSteamGtk |
-| 88 | IA | Alpaca, Claude Desktop, OpenCode, Jan, Freebuff, Ollama, Open WebUI |
+| 88 | IA | Alpaca, Claude Desktop, OpenCode, Jan, Freebuff, Ollama, Open WebUI, Open WebUI (Podman) |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 92 | Virtualisation | GNOME Boxes, virt-manager, VirtualBox, Distrobox, Toolbox |
 | 95 | Mobile | KDE Connect, LocalSend, scrcpy, outils Android (adb/fastboot), Waydroid |

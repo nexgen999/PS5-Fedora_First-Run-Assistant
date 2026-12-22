@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Mikutano ya video iliyosimbwa kwa njia fiche ya Proton Meet (Akaunti ya Protoni inahitajika).",
   "item.pw-protonauthenticator.desc": "Jenereta ya Msimbo wa Mambo Mbili ya Protoni (TOTP), imesimbwa kwa njia fiche na kusawazishwa.",
   "item.net-protonvpn-flatpak.desc": "Proton VPN katika Flatpak kutoka Flathub: mbadala kwa toleo la RPM.",
-  "item.dl-deluge.desc": "Mteja mwepesi na kamili wa BitTorrent (kiolesura cha GTK, programu-jalizi, hali ya seva)."
+  "item.dl-deluge.desc": "Mteja mwepesi na kamili wa BitTorrent (kiolesura cha GTK, programu-jalizi, hali ya seva).",
+  "item.ai-openwebui-podman.desc": "Kiolesura cha gumzo la wavuti kwa Ollama na API za AI na Podman: mtandao mwenyeji (bandari 8080), sauti ya mtandao wazi na kuwasha upya kiotomatiki."
 }

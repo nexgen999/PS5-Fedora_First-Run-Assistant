@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet の暗号化されたビデオ会議 (Proton アカウントが必要)。",
   "item.pw-protonauthenticator.desc": "Proton の Two-Factor Code Generator (TOTP)、暗号化され同期されています。",
   "item.net-protonvpn-flatpak.desc": "Flathub の Flatpak の Proton VPN: RPM バージョンの代替。",
-  "item.dl-deluge.desc": "軽量で完全な BitTorrent クライアント (GTK インターフェイス、プラグイン、サーバー モード)。"
+  "item.dl-deluge.desc": "軽量で完全な BitTorrent クライアント (GTK インターフェイス、プラグイン、サーバー モード)。",
+  "item.ai-openwebui-podman.desc": "Podman を使用した Ollama および AI API 用の Web チャット インターフェイス: ホスト ネットワーク (ポート 8080)、オープン WebUI ボリューム、および自動再起動。"
 }

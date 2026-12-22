@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "પ્રોટોન મીટ એન્ક્રિપ્ટેડ વિડિયો કોન્ફરન્સ (પ્રોટોન એકાઉન્ટ જરૂરી).",
   "item.pw-protonauthenticator.desc": "પ્રોટોનનું ટુ-ફેક્ટર કોડ જનરેટર (TOTP), એન્ક્રિપ્ટેડ અને સિંક્રનાઇઝ.",
   "item.net-protonvpn-flatpak.desc": "Flathub થી Flatpak માં Proton VPN: RPM સંસ્કરણનો વિકલ્પ.",
-  "item.dl-deluge.desc": "લાઇટ અને સંપૂર્ણ BitTorrent ક્લાયંટ (GTK ઇન્ટરફેસ, પ્લગઇન્સ, સર્વર મોડ)."
+  "item.dl-deluge.desc": "લાઇટ અને સંપૂર્ણ BitTorrent ક્લાયંટ (GTK ઇન્ટરફેસ, પ્લગઇન્સ, સર્વર મોડ).",
+  "item.ai-openwebui-podman.desc": "પોડમેન સાથે ઓલામા અને AI API માટે વેબ ચેટ ઈન્ટરફેસ: હોસ્ટ નેટવર્ક (પોર્ટ 8080), ઓપન-વેબુઈ વોલ્યુમ અને ઓટો-રીસ્ટાર્ટ."
 }

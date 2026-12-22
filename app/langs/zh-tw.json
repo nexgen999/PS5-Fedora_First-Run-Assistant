@@ -458,5 +458,6 @@
   "item.msg-protonmeet.desc": "Proton Meet 加密視訊會議（需要 Proton 帳號）。",
   "item.pw-protonauthenticator.desc": "Proton 的雙因素代碼產生器 (TOTP)，經過加密和同步。",
   "item.net-protonvpn-flatpak.desc": "來自 Flathub 的 Flatpak 中的 Proton VPN：RPM 版本的替代方案。",
-  "item.dl-deluge.desc": "輕量且完整的 BitTorrent 用戶端（GTK 介面、外掛程式、伺服器模式）。"
+  "item.dl-deluge.desc": "輕量且完整的 BitTorrent 用戶端（GTK 介面、外掛程式、伺服器模式）。",
+  "item.ai-openwebui-podman.desc": "Ollama 和 AI API 與 Podman 的網路聊天介面：主機網路（連接埠 8080）、open-webui 音量和自動重新啟動。"
 }
