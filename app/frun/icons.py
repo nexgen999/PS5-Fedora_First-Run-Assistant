@@ -14,6 +14,8 @@ from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 from . import net, paths  # noqa: E402
 
 FLATHUB_ICON = "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/{app_id}.png"
+# Icônes des applications du dépôt FlatPark (https://flatpark.org).
+FLATPARK_ICON = "https://flatpark.org/icons/{app_id}.png"
 # Icônes homarr-labs/dashboard-icons (https://dashboardicons.com), en PNG.
 DASHBOARD_ICON = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/{name}.png"
 DEFAULT_FALLBACK = "application-x-executable-symbolic"
@@ -72,11 +74,16 @@ def _remote_item_image(cache_name: str, url: str, size: int, fallback: str) -> G
 
 
 def item_image(spec: str, size: int = 48, fallback: str = DEFAULT_FALLBACK) -> Gtk.Image:
-    """Icône d'un élément : ``flathub:<app-id>``, ``dash:<nom>``, ``file:<icône>`` ou nom d'icône."""
+    """Icône d'un élément : ``flathub:<app-id>``, ``flatpark:<app-id>``, ``dash:<nom>``, ``file:<icône>`` ou nom d'icône."""
     if spec.startswith("flathub:"):
         app_id = spec.split(":", 1)[1].strip()
         return _remote_item_image(
             f"{app_id}.png", FLATHUB_ICON.format(app_id=app_id), size, fallback
+        )
+    if spec.startswith("flatpark:"):
+        app_id = spec.split(":", 1)[1].strip()
+        return _remote_item_image(
+            f"{app_id}.png", FLATPARK_ICON.format(app_id=app_id), size, fallback
         )
     if spec.startswith("dash:"):
         name = spec.split(":", 1)[1].strip().lower()

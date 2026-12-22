@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Modern private RSS and Atom feed reader: no ads, offline reading and full-text search.",
   "item.aud-podcasts.desc": "Listen to and manage podcasts (subscriptions, downloads) for GNOME.",
   "item.msg-keet.desc": "Encrypted peer-to-peer messaging: chat, calls and file sharing, without a central server.",
-  "item.ai-freebuff.desc": "Free AI coding agent in the terminal (installed with npm): reads code, edits files and runs commands. Also available at freebuff.com (desktop, browser and mobile)."
+  "item.ai-freebuff.desc": "Free AI coding agent in the terminal (installed with npm): reads code, edits files and runs commands. Also available at freebuff.com (desktop, browser and mobile).",
+  "item.repo-flatpark.desc": "Adds the FlatPark Flatpak repository: extra applications, including Claude Desktop.",
+  "item.ai-claude.desc": "Claude desktop app (Anthropic) to chat with AI and follow coding workflows. Installed from the FlatPark repository.",
+  "item.mail-protonmail.desc": "End-to-end encrypted Proton Mail email client (Proton account required).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: use Proton Mail in Thunderbird or any IMAP/SMTP client.",
+  "item.msg-protonmeet.desc": "Encrypted Proton Meet video meetings (Proton account required).",
+  "item.pw-protonauthenticator.desc": "Proton two-factor code generator (TOTP), encrypted and synced.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN as a Flatpak from Flathub: alternative to the RPM version.",
+  "item.dl-deluge.desc": "Lightweight, feature-rich BitTorrent client (GTK interface, plugins, server mode)."
 }

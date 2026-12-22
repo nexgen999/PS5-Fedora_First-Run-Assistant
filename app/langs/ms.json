@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Pembaca suapan RSS dan Atom moden dan peribadi: tiada iklan, bacaan luar talian dan carian teks penuh.",
   "item.aud-podcasts.desc": "Dengar dan urus podcast (langganan, muat turun) untuk GNOME.",
   "item.msg-keet.desc": "Pemesejan rakan ke rakan yang disulitkan: sembang, panggilan dan perkongsian fail, tanpa pelayan pusat.",
-  "item.ai-freebuff.desc": "Ejen pengekodan AI percuma di terminal (dipasang oleh npm): membaca kod, mengubah suai fail dan melaksanakan arahan. Juga tersedia di freebuff.com (desktop, penyemak imbas dan mudah alih)."
+  "item.ai-freebuff.desc": "Ejen pengekodan AI percuma di terminal (dipasang oleh npm): membaca kod, mengubah suai fail dan melaksanakan arahan. Juga tersedia di freebuff.com (desktop, penyemak imbas dan mudah alih).",
+  "item.repo-flatpark.desc": "Menambah repositori Flatpak FlatPark: aplikasi tambahan, termasuk Claude Desktop.",
+  "item.ai-claude.desc": "Apl desktop Claude (Anthropic) untuk bersembang dengan AI dan mengikuti aliran pengekodan. Dipasang dari repositori FlatPark.",
+  "item.mail-protonmail.desc": "Pelanggan e-mel Proton Mail yang disulitkan hujung ke hujung (akaun Proton diperlukan).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Gunakan Proton Mail dalam Thunderbird atau mana-mana pelanggan IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "Persidangan video yang disulitkan Proton Meet (akaun Proton diperlukan).",
+  "item.pw-protonauthenticator.desc": "Penjana Kod Dua Faktor (TOTP) Proton, disulitkan dan disegerakkan.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN dalam Flatpak dari Flathub: alternatif kepada versi RPM.",
+  "item.dl-deluge.desc": "Pelanggan BitTorrent yang ringan dan lengkap (antara muka GTK, pemalam, mod pelayan)."
 }

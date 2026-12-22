@@ -54,14 +54,9 @@ def build(wizard) -> Gtk.Widget:
     body.set_max_width_chars(56)
     content.append(body)
 
-    chips = base.label(T("welcome.chips"), "frun-badge", xalign=0.5, wrap=True)
-    chips.set_halign(Gtk.Align.CENTER)
-    chips.set_margin_top(6)
-    content.append(chips)
-
     version = base.label(T("welcome.version", version=paths.APP_VERSION), "frun-step-label", xalign=0.5, wrap=False)
     version.set_halign(Gtk.Align.CENTER)
-    version.set_margin_top(10)
+    version.set_margin_top(6)
     content.append(version)
 
     clamp = Adw.Clamp(maximum_size=660, tightening_threshold=100, vexpand=True, child=content)

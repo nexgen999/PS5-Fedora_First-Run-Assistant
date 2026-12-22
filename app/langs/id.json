@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Pembaca umpan RSS dan Atom yang modern dan pribadi: tanpa iklan, membaca offline, dan pencarian teks lengkap.",
   "item.aud-podcasts.desc": "Dengarkan dan kelola podcast (langganan, unduh) untuk GNOME.",
   "item.msg-keet.desc": "Pesan peer-to-peer terenkripsi: obrolan, panggilan, dan berbagi file, tanpa server pusat.",
-  "item.ai-freebuff.desc": "Agen pengkodean AI gratis di terminal (diinstal oleh npm): membaca kode, memodifikasi file, dan menjalankan perintah. Juga tersedia di freebuff.com (desktop, browser, dan seluler)."
+  "item.ai-freebuff.desc": "Agen pengkodean AI gratis di terminal (diinstal oleh npm): membaca kode, memodifikasi file, dan menjalankan perintah. Juga tersedia di freebuff.com (desktop, browser, dan seluler).",
+  "item.repo-flatpark.desc": "Menambahkan repositori Flatpak FlatPark: aplikasi tambahan, termasuk Claude Desktop.",
+  "item.ai-claude.desc": "Aplikasi desktop Claude (Anthropic) untuk mengobrol dengan AI dan mengikuti alur pengkodean. Diinstal dari repositori FlatPark.",
+  "item.mail-protonmail.desc": "Klien email Proton Mail terenkripsi ujung ke ujung (diperlukan akun Proton).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Gunakan Proton Mail di Thunderbird atau klien IMAP/SMTP apa pun.",
+  "item.msg-protonmeet.desc": "Konferensi video terenkripsi Proton Meet (diperlukan akun Proton).",
+  "item.pw-protonauthenticator.desc": "Generator Kode Dua Faktor (TOTP) Proton, dienkripsi dan disinkronkan.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN di Flatpak dari Flathub: alternatif untuk versi RPM.",
+  "item.dl-deluge.desc": "Klien BitTorrent yang ringan dan lengkap (antarmuka GTK, plugin, mode server)."
 }

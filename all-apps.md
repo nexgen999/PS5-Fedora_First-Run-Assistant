@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.2**) : **41 pages**, **255 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.2**) : **41 pages**, **263 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
@@ -8,11 +8,12 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 
 - **RPM (dnf)** : paquet installé par `dnf` depuis les dépôts Fedora, RPM Fusion, Terra, negativo17, COPR ou un dépôt tiers ajouté par le script.
 - **Flatpak (Flathub)** : application installée par `flatpak install -y --system --noninteractive --or-update flathub <app-id>`. Le lien Flathub et l'icône Flathub sont donnés pour chaque application.
+- **Flatpak (FlatPark)** : application installée depuis le dépôt FlatPark (`https://dl.flatpark.org/flatpark.flatpakrepo`) par `flatpak install -y --system --noninteractive --or-update flatpark <app-id>`. Le dépôt FlatPark doit être ajouté à la page Dépôts.
 - **AppImage (dernière release GitHub)** : le script interroge l'API GitHub, télécharge l'AppImage `x86_64`, l'installe dans `/opt/appimages/<nom>.AppImage`, crée le lien `/usr/local/bin/<nom>` et l'entrée de menu `.desktop` avec l'icône Flathub.
 - **Docker** : image de conteneur lancée avec `docker run` (l'élément Docker CE est requis).
 - **Extension GNOME Shell** : téléchargement de la version compatible avec le shell depuis `extensions.gnome.org`, installation dans `/usr/share/gnome-shell/extensions/<uuid>` et activation via `dconf` (base système `/etc/dconf/db/local.d/00-ps5-extensions`).
 - **Script shell** : suite de commandes exécutées avec les droits administrateur (dépôts, téléchargements, services systemd, fichiers de configuration). Le script complet est fourni quand il est utile.
-- **Icônes** : `flathub:<app-id>` = icône téléchargée depuis Flathub (`dl.flathub.org`) ; `dash:<nom>` = icône Dashboard Icons (`dashboardicons.com`) ; `file:<nom>` = icône locale de `app/icons` ; un nom symbolic = icône du thème GNOME.
+- **Icônes** : `flathub:<app-id>` = icône téléchargée depuis Flathub (`dl.flathub.org`) ; `flatpark:<app-id>` = icône FlatPark (`flatpark.org/icons`) ; `dash:<nom>` = icône Dashboard Icons (`dashboardicons.com`) ; `file:<nom>` = icône locale de `app/icons` ; un nom symbolic = icône du thème GNOME.
 - **Badges** : « Recommandé », « Obligatoire », « Optionnel », « Docker requis », « RPM Fusion requis », « Terra requis », « Codecs », « Actif par défaut ».
 
 ## Sommaire des pages
@@ -23,18 +24,18 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 | 2 | 20 | Langue de l'interface | `language` | 0 | aucun |
 | 3 | 25 | PS5 Essentiel | `essentials` | 2 | `essential-hwcon` |
 | 4 | 27 | Applications recommandées par nexgen999 | `devapps` | 3 | aucun |
-| 5 | 30 | Dépôts RPM et Flatpak | `repos` | 8 | `repo-rpmfusion-free`, `repo-rpmfusion-nonfree`, `repo-openh264`, `repo-flatpak`, `repo-flathub`, `repo-refresh (interrupteur)` |
+| 5 | 30 | Dépôts RPM et Flatpak | `repos` | 9 | `repo-rpmfusion-free`, `repo-rpmfusion-nonfree`, `repo-openh264`, `repo-flatpak`, `repo-flathub`, `repo-flatpark`, `repo-refresh (interrupteur)` |
 | 6 | 32 | Conteneurs Docker | `docker` | 3 | `sys-docker` |
 | 7 | 33 | Conteneurs Podman | `podman` | 3 | `sys-podman`, `sys-podman-desktop` |
 | 8 | 34 | Serveur web | `webserver` | 12 | aucun |
 | 9 | 35 | Langages et outils | `syscomponents` | 9 | `sys-buildtools`, `sys-python` |
 | 10 | 40 | Boutique d'applications Bazaar | `bazaar` | 1 | `bazaar` |
 | 11 | 50 | Navigateurs web | `browsers` | 8 | `browser-firefox` |
-| 12 | 55 | Email | `email` | 6 | `mail-thunderbird` |
-| 13 | 56 | Messagerie | `messaging` | 10 | `msg-signal` |
-| 14 | 57 | Mots de passe | `passwords` | 7 | `pw-keepassxc` |
-| 15 | 58 | Réseau et VPN | `network` | 13 | aucun |
-| 16 | 59 | Téléchargements | `downloads` | 8 | `dl-qbittorrent` |
+| 12 | 55 | Email | `email` | 8 | `mail-thunderbird` |
+| 13 | 56 | Messagerie | `messaging` | 11 | `msg-signal` |
+| 14 | 57 | Mots de passe | `passwords` | 8 | `pw-keepassxc` |
+| 15 | 58 | Réseau et VPN | `network` | 14 | aucun |
+| 16 | 59 | Téléchargements | `downloads` | 9 | `dl-qbittorrent` |
 | 17 | 60 | Bureautique | `office` | 6 | `office-libreoffice` |
 | 18 | 61 | Organisation et notes | `organization` | 7 | `org-joplin` |
 | 19 | 64 | Finances | `finance` | 2 | aucun |
@@ -46,7 +47,7 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 | 25 | 80 | Jeux | `games` | 9 | `game-steam-rpm` |
 | 26 | 85 | Proton | `proton` | 2 | aucun |
 | 27 | 86 | Outils jeux vidéo | `gameextras` | 7 | `ge-mangohud`, `ge-gamemode` |
-| 28 | 88 | IA | `ai` | 6 | `ai-alpaca` |
+| 28 | 88 | IA | `ai` | 7 | `ai-alpaca` |
 | 29 | 90 | Développement | `coding` | 4 | `dev-vscodium` |
 | 30 | 92 | Virtualisation | `virtualization` | 5 | aucun |
 | 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect` |
@@ -405,7 +406,22 @@ Ajoute le magasin Flathub, source de la plupart des applications.
 
 1. Commande : `flatpak remote-add --if-not-exists --system flathub https://flathub.org/repo/flathub.flatpakrepo` (droits administrateur)
 
-#### 5.6. Terra (`repo-terra`)
+#### 5.6. FlatPark (`repo-flatpark`)
+
+icône système GNOME `folder-download-symbolic`
+
+Ajoute le dépôt Flatpak FlatPark : applications supplémentaires, dont Claude Desktop.
+
+- **Format / type d'installation** : Flatpak (FlatPark)
+- **Sélection par défaut** : oui, coché par défaut
+- **Identifiant interne** : `repo-flatpark`
+- **Liens** : Site ou code source : <https://flatpark.org> ; Site ou code source : <https://flatpark.org/docs/users/setup/>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak remote-add --if-not-exists --system flatpark https://dl.flatpark.org/flatpark.flatpakrepo` (droits administrateur)
+
+#### 5.7. Terra (`repo-terra`)
 
 icône système GNOME `network-server-symbolic`
 
@@ -431,7 +447,7 @@ dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/ter
 
 </details>
 
-#### 5.7. negativo17 Multimedia (`repo-negativo17`)
+#### 5.8. negativo17 Multimedia (`repo-negativo17`)
 
 icône système GNOME `video-x-generic-symbolic`
 
@@ -459,7 +475,7 @@ dnf install -y dnf-plugins-core && dnf config-manager addrepo --from-repofile=ht
 
 </details>
 
-#### 5.8. Actualiser les dépôts après l'ajout (`repo-refresh`)
+#### 5.9. Actualiser les dépôts après l'ajout (`repo-refresh`)
 
 icône système GNOME `view-refresh-symbolic`
 
@@ -1864,6 +1880,40 @@ Client de messagerie moderne avec comptes unifiés et suivi des lectures.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.getmailspring.Mailspring` (droits administrateur)
 
+#### 12.7. Proton Mail (`mail-protonmail`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Mail.png" width="32" height="32" alt="Icône Proton Mail"> icône Flathub (`flathub:me.proton.Mail`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Mail.png
+
+Client de messagerie Proton Mail chiffré de bout en bout (compte Proton requis).
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `mail-protonmail`
+- **Liens** : Flathub : <https://flathub.org/apps/me.proton.Mail>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub me.proton.Mail` (droits administrateur)
+
+#### 12.8. Proton Mail Bridge (`mail-protonbridge`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/ch.protonmail.protonmail-bridge.png" width="32" height="32" alt="Icône Proton Mail Bridge"> icône Flathub (`flathub:ch.protonmail.protonmail-bridge`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/ch.protonmail.protonmail-bridge.png
+
+Passerelle Proton Mail Bridge : utilisez Proton Mail dans Thunderbird ou tout client IMAP/SMTP.
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `mail-protonbridge`
+- **Liens** : Flathub : <https://flathub.org/apps/ch.protonmail.protonmail-bridge>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub ch.protonmail.protonmail-bridge` (droits administrateur)
+
 ---
 
 ### 13. Messagerie (`messaging`, ordre 56)
@@ -2041,6 +2091,23 @@ Messagerie d'équipe Slack.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.slack.Slack` (droits administrateur)
 
+#### 13.11. Proton Meet (`msg-protonmeet`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Meet.png" width="32" height="32" alt="Icône Proton Meet"> icône Flathub (`flathub:me.proton.Meet`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Meet.png
+
+Visioconférences chiffrées Proton Meet (compte Proton requis).
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `msg-protonmeet`
+- **Liens** : Flathub : <https://flathub.org/apps/me.proton.Meet>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub me.proton.Meet` (droits administrateur)
+
 ---
 
 ### 14. Mots de passe (`passwords`, ordre 57)
@@ -2167,6 +2234,23 @@ Gestionnaire de mots de passe sécurisé, avec application pour ordinateur et mo
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.artemchep.keyguard` (droits administrateur)
 
+#### 14.8. Proton Authenticator (`pw-protonauthenticator`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Authenticator.png" width="32" height="32" alt="Icône Proton Authenticator"> icône Flathub (`flathub:me.proton.Authenticator`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/me.proton.Authenticator.png
+
+Générateur de codes à deux facteurs (TOTP) de Proton, chiffré et synchronisé.
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `pw-protonauthenticator`
+- **Liens** : Flathub : <https://flathub.org/apps/me.proton.Authenticator>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub me.proton.Authenticator` (droits administrateur)
+
 ---
 
 ### 15. Réseau et VPN (`network`, ordre 58)
@@ -2200,7 +2284,24 @@ dnf install -y proton-vpn-gnome-desktop
 
 </details>
 
-#### 15.2. Mullvad VPN (`net-mullvad`)
+#### 15.2. Proton VPN (Flatpak) (`net-protonvpn-flatpak`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.protonvpn.www.png" width="32" height="32" alt="Icône Proton VPN (Flatpak)"> icône Flathub (`flathub:com.protonvpn.www`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.protonvpn.www.png
+
+Proton VPN en Flatpak depuis Flathub : alternative à la version RPM.
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `net-protonvpn-flatpak`
+- **Liens** : Flathub : <https://flathub.org/apps/com.protonvpn.www>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.protonvpn.www` (droits administrateur)
+
+#### 15.3. Mullvad VPN (`net-mullvad`)
 
 icône système GNOME `network-vpn-symbolic`
 
@@ -2227,7 +2328,7 @@ dnf install -y mullvad-vpn
 
 </details>
 
-#### 15.3. WireGuard (`net-wireguard`)
+#### 15.4. WireGuard (`net-wireguard`)
 
 icône système GNOME `network-vpn-symbolic`
 
@@ -2241,7 +2342,7 @@ Outils WireGuard (wg, wg-quick) pour configurer vos propres VPN.
 
 1. Commande : `dnf install -y --skip-unavailable wireguard-tools` (droits administrateur)
 
-#### 15.4. Tailscale (`net-tailscale`)
+#### 15.5. Tailscale (`net-tailscale`)
 
 icône système GNOME `network-vpn-symbolic`
 
@@ -2265,7 +2366,7 @@ curl -fsSL https://tailscale.com/install.sh | sh
 
 </details>
 
-#### 15.5. ZeroTier (`net-zerotier`)
+#### 15.6. ZeroTier (`net-zerotier`)
 
 icône système GNOME `network-vpn-symbolic`
 
@@ -2289,7 +2390,7 @@ curl -fsSL https://install.zerotier.com | bash
 
 </details>
 
-#### 15.6. Remmina (`net-remmina`)
+#### 15.7. Remmina (`net-remmina`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.remmina.Remmina.png" width="32" height="32" alt="Icône Remmina"> icône Flathub (`flathub:org.remmina.Remmina`)
 
@@ -2306,7 +2407,7 @@ Client de bureau à distance (RDP, VNC, SSH) pour dépanner ou piloter un autre 
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.remmina.Remmina` (droits administrateur)
 
-#### 15.7. RustDesk (`net-rustdesk`)
+#### 15.8. RustDesk (`net-rustdesk`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.rustdesk.RustDesk.png" width="32" height="32" alt="Icône RustDesk"> icône Flathub (`flathub:com.rustdesk.RustDesk`)
 
@@ -2323,7 +2424,7 @@ Bureau à distance open source, alternative à TeamViewer.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.rustdesk.RustDesk` (droits administrateur)
 
-#### 15.8. FileZilla (`net-filezilla`)
+#### 15.9. FileZilla (`net-filezilla`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.filezillaproject.Filezilla.png" width="32" height="32" alt="Icône FileZilla"> icône Flathub (`flathub:org.filezillaproject.Filezilla`)
 
@@ -2340,7 +2441,7 @@ Client FTP, FTPS et SFTP pour transférer des fichiers vers un serveur.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.filezillaproject.Filezilla` (droits administrateur)
 
-#### 15.9. Termius (`net-termius`)
+#### 15.10. Termius (`net-termius`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.termius.Termius.png" width="32" height="32" alt="Icône Termius"> icône Flathub (`flathub:com.termius.Termius`)
 
@@ -2357,7 +2458,7 @@ Client SSH moderne avec sessions, authentification et synchronisation.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.termius.Termius` (droits administrateur)
 
-#### 15.10. SSH Studio (`net-sshstudio`)
+#### 15.11. SSH Studio (`net-sshstudio`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.BuddySirJava.SSH-Studio.png" width="32" height="32" alt="Icône SSH Studio"> icône Flathub (`flathub:io.github.BuddySirJava.SSH-Studio`)
 
@@ -2374,7 +2475,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.BuddySirJava.SSH-Studio` (droits administrateur)
 
-#### 15.11. SSH Pilot (`net-sshpilot`)
+#### 15.12. SSH Pilot (`net-sshpilot`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.mfat.sshpilot.png" width="32" height="32" alt="Icône SSH Pilot"> icône Flathub (`flathub:io.github.mfat.sshpilot`)
 
@@ -2391,7 +2492,7 @@ Gestionnaire simple de serveurs et de connexions SSH.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.mfat.sshpilot` (droits administrateur)
 
-#### 15.12. Wireshark (`net-wireshark`)
+#### 15.13. Wireshark (`net-wireshark`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.wireshark.Wireshark.png" width="32" height="32" alt="Icône Wireshark"> icône Flathub (`flathub:org.wireshark.Wireshark`)
 
@@ -2408,7 +2509,7 @@ Analyseur de trafic réseau pour diagnostiquer les connexions.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.wireshark.Wireshark` (droits administrateur)
 
-#### 15.13. Nmap (`net-nmap`)
+#### 15.14. Nmap (`net-nmap`)
 
 icône système GNOME `network-workgroup-symbolic`
 
@@ -2446,7 +2547,24 @@ Client BitTorrent libre, rapide et complet (recherche, RSS, filtres).
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.qbittorrent.qBittorrent` (droits administrateur)
 
-#### 16.2. Transmission (`dl-transmission`)
+#### 16.2. Deluge (`dl-deluge`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.deluge_torrent.deluge.png" width="32" height="32" alt="Icône Deluge"> icône Flathub (`flathub:org.deluge_torrent.deluge`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.deluge_torrent.deluge.png
+
+Client BitTorrent léger et complet (interface GTK, plugins, mode serveur).
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `dl-deluge`
+- **Liens** : Flathub : <https://flathub.org/apps/org.deluge_torrent.deluge>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.deluge_torrent.deluge` (droits administrateur)
+
+#### 16.3. Transmission (`dl-transmission`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.transmissionbt.Transmission.png" width="32" height="32" alt="Icône Transmission"> icône Flathub (`flathub:com.transmissionbt.Transmission`)
 
@@ -2463,7 +2581,7 @@ Client BitTorrent léger et simple.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.transmissionbt.Transmission` (droits administrateur)
 
-#### 16.3. Motrix (`dl-motrix`)
+#### 16.4. Motrix (`dl-motrix`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/net.agalwood.Motrix.png" width="32" height="32" alt="Icône Motrix"> icône Flathub (`flathub:net.agalwood.Motrix`)
 
@@ -2480,7 +2598,7 @@ Gestionnaire de téléchargements moderne (HTTP, BitTorrent, Metalink).
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub net.agalwood.Motrix` (droits administrateur)
 
-#### 16.4. Free Download Manager (`dl-fdm`)
+#### 16.5. Free Download Manager (`dl-fdm`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.freedownloadmanager.Manager.png" width="32" height="32" alt="Icône Free Download Manager"> icône Flathub (`flathub:org.freedownloadmanager.Manager`)
 
@@ -2497,7 +2615,7 @@ Free Download Manager : téléchargements accélérés et reprise de fichiers.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.freedownloadmanager.Manager` (droits administrateur)
 
-#### 16.5. JDownloader (`dl-jdownloader`)
+#### 16.6. JDownloader (`dl-jdownloader`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.jdownloader.JDownloader.png" width="32" height="32" alt="Icône JDownloader"> icône Flathub (`flathub:org.jdownloader.JDownloader`)
 
@@ -2514,7 +2632,7 @@ Gestionnaire de téléchargements (hébergements, vidéos, archives) avec repris
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.jdownloader.JDownloader` (droits administrateur)
 
-#### 16.6. ytDownloader (`dl-ytdn`)
+#### 16.7. ytDownloader (`dl-ytdn`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.aandrew_me.ytdn.png" width="32" height="32" alt="Icône ytDownloader"> icône Flathub (`flathub:io.github.aandrew_me.ytdn`)
 
@@ -2531,7 +2649,7 @@ Télécharge des vidéos et de l'audio depuis YouTube et des centaines d'autres 
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.aandrew_me.ytdn` (droits administrateur)
 
-#### 16.7. AB Download Manager (`dl-abdownload`)
+#### 16.8. AB Download Manager (`dl-abdownload`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.abdownloadmanager.abdownloadmanager.png" width="32" height="32" alt="Icône AB Download Manager"> icône Flathub (`flathub:com.abdownloadmanager.abdownloadmanager`)
 
@@ -2548,7 +2666,7 @@ Gestionnaire de téléchargements moderne avec téléchargements segmentés et r
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.abdownloadmanager.abdownloadmanager` (droits administrateur)
 
-#### 16.8. aria2 (`dl-aria2`)
+#### 16.9. aria2 (`dl-aria2`)
 
 icône système GNOME `folder-download-symbolic`
 
@@ -4201,7 +4319,24 @@ Chat local avec des modèles d'IA (Ollama ou GGUF), sans compte en ligne.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.jeffser.Alpaca` (droits administrateur)
 
-#### 28.2. OpenCode (`ai-opencode`)
+#### 28.2. Claude Desktop (`ai-claude`)
+
+<img src="https://flatpark.org/icons/com.anthropic.ClaudeDesktop.png" width="32" height="32" alt="Icône Claude Desktop"> icône FlatPark (`flatpark:com.anthropic.ClaudeDesktop`)
+
+Lien direct de l'icône : https://flatpark.org/icons/com.anthropic.ClaudeDesktop.png
+
+Application de bureau Claude (Anthropic) pour discuter avec l'IA et suivre les flux de codage. Installée depuis le dépôt FlatPark.
+
+- **Format / type d'installation** : Flatpak (FlatPark)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `ai-claude`
+- **Liens** : Site ou code source : <https://flatpark.org/apps/com.anthropic.ClaudeDesktop/>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flatpark com.anthropic.ClaudeDesktop` (droits administrateur)
+
+#### 28.3. OpenCode (`ai-opencode`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/ai.opencode.opencode.png" width="32" height="32" alt="Icône OpenCode"> icône Flathub (`flathub:ai.opencode.opencode`)
 
@@ -4218,7 +4353,7 @@ Agent de programmation IA dans le terminal.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub ai.opencode.opencode` (droits administrateur)
 
-#### 28.3. Jan (`ai-jan`)
+#### 28.4. Jan (`ai-jan`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/ai.jan.Jan.png" width="32" height="32" alt="Icône Jan"> icône Flathub (`flathub:ai.jan.Jan`)
 
@@ -4235,7 +4370,7 @@ Assistant IA local (modèles sur l'ordinateur), sans compte en ligne.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub ai.jan.Jan` (droits administrateur)
 
-#### 28.4. Freebuff (`ai-freebuff`)
+#### 28.5. Freebuff (`ai-freebuff`)
 
 icône système GNOME `applications-science-symbolic`
 
@@ -4262,7 +4397,7 @@ npm install -g freebuff
 
 </details>
 
-#### 28.5. Ollama (`ai-ollama`)
+#### 28.6. Ollama (`ai-ollama`)
 
 icône système GNOME `applications-science-symbolic`
 
@@ -4287,7 +4422,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 </details>
 
-#### 28.6. Open WebUI (`ai-openwebui`)
+#### 28.7. Open WebUI (`ai-openwebui`)
 
 icône système GNOME `applications-science-symbolic`
 

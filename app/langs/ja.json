@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "最新のプライベート RSS および Atom フィード リーダー: 広告なし、オフラインでの閲覧、全文検索が可能です。",
   "item.aud-podcasts.desc": "GNOME のポッドキャスト (サブスクリプション、ダウンロード) を聞いて管理します。",
   "item.msg-keet.desc": "暗号化されたピアツーピア メッセージング: 中央サーバーを使用しないチャット、通話、ファイル共有。",
-  "item.ai-freebuff.desc": "ターミナル内の無料 AI コーディング エージェント (npm によってインストール): コードを読み取り、ファイルを変更し、コマンドを実行します。 freebuff.com (デスクトップ、ブラウザ、モバイル) でも利用できます。"
+  "item.ai-freebuff.desc": "ターミナル内の無料 AI コーディング エージェント (npm によってインストール): コードを読み取り、ファイルを変更し、コマンドを実行します。 freebuff.com (デスクトップ、ブラウザ、モバイル) でも利用できます。",
+  "item.repo-flatpark.desc": "Flatpak FlatPark リポジトリを追加します: Claude Desktop を含む追加のアプリケーション。",
+  "item.ai-claude.desc": "AI とチャットし、コーディング フローに従うための Claude (Anthropic) デスクトップ アプリ。 FlatPark リポジトリからインストールされます。",
+  "item.mail-protonmail.desc": "エンドツーエンドで暗号化された Proton Mail 電子メール クライアント (Proton アカウントが必要)。",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Thunderbird または任意の IMAP/SMTP クライアントで Proton Mail を使用します。",
+  "item.msg-protonmeet.desc": "Proton Meet の暗号化されたビデオ会議 (Proton アカウントが必要)。",
+  "item.pw-protonauthenticator.desc": "Proton の Two-Factor Code Generator (TOTP)、暗号化され同期されています。",
+  "item.net-protonvpn-flatpak.desc": "Flathub の Flatpak の Proton VPN: RPM バージョンの代替。",
+  "item.dl-deluge.desc": "軽量で完全な BitTorrent クライアント (GTK インターフェイス、プラグイン、サーバー モード)。"
 }

@@ -9,7 +9,7 @@ ORDER = 88
 TITLE_KEY = "page.ai.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["ai-alpaca", "ai-opencode", "ai-jan", "ai-freebuff", "ai-ollama", "ai-openwebui"]
+ITEM_IDS = ["ai-alpaca", "ai-claude", "ai-opencode", "ai-jan", "ai-freebuff", "ai-ollama", "ai-openwebui"]
 DEFAULTS = ["ai-alpaca"]
 
 

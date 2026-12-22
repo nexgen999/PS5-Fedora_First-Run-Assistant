@@ -11,6 +11,7 @@ HIDE_NAV = False
 
 ITEM_IDS = [
     "dl-qbittorrent",
+    "dl-deluge",
     "dl-transmission",
     "dl-motrix",
     "dl-fdm",

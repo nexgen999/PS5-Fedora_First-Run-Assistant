@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Moderner und privater RSS- und Atom-Feed-Reader: keine Werbung, Offline-Lesen und Volltextsuche.",
   "item.aud-podcasts.desc": "Hören und verwalten Sie Podcasts (Abonnements, Downloads) für GNOME.",
   "item.msg-keet.desc": "Verschlüsselte Peer-to-Peer-Nachrichtenübermittlung: Chat, Anrufe und Dateifreigabe, ohne einen zentralen Server.",
-  "item.ai-freebuff.desc": "Kostenloser KI-Coding-Agent im Terminal (installiert von npm): liest Code, ändert Dateien und führt Befehle aus. Auch auf freebuff.com verfügbar (Desktop, Browser und Mobilgerät)."
+  "item.ai-freebuff.desc": "Kostenloser KI-Coding-Agent im Terminal (installiert von npm): liest Code, ändert Dateien und führt Befehle aus. Auch auf freebuff.com verfügbar (Desktop, Browser und Mobilgerät).",
+  "item.repo-flatpark.desc": "Fügt das Flatpak FlatPark-Repository hinzu: zusätzliche Anwendungen, einschließlich Claude Desktop.",
+  "item.ai-claude.desc": "Claude (Anthropic) Desktop-App zum Chatten mit KI und Verfolgen von Programmierabläufen. Wird aus dem FlatPark-Repository installiert.",
+  "item.mail-protonmail.desc": "Ende-zu-Ende-verschlüsselter Proton Mail-E-Mail-Client (Proton-Konto erforderlich).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Verwenden Sie Proton Mail in Thunderbird oder einem beliebigen IMAP/SMTP-Client.",
+  "item.msg-protonmeet.desc": "Verschlüsselte Proton Meet-Videokonferenzen (Proton-Konto erforderlich).",
+  "item.pw-protonauthenticator.desc": "Protons Zwei-Faktor-Code-Generator (TOTP), verschlüsselt und synchronisiert.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN im Flatpak von Flathub: Alternative zur RPM-Version.",
+  "item.dl-deluge.desc": "Leichter und vollständiger BitTorrent-Client (GTK-Schnittstelle, Plugins, Servermodus)."
 }

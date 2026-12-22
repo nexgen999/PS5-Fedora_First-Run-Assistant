@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Kisomaji cha kisasa na cha faragha cha RSS na Atom: hakuna matangazo, usomaji wa nje ya mtandao na utafutaji wa maandishi kamili.",
   "item.aud-podcasts.desc": "Sikiliza na udhibiti podikasti (usajili, vipakuliwa) vya GNOME.",
   "item.msg-keet.desc": "Ujumbe uliosimbwa wa rika-kwa-rika: gumzo, simu na kushiriki faili, bila seva kuu.",
-  "item.ai-freebuff.desc": "Wakala wa uandishi wa bure wa AI kwenye terminal (imewekwa na npm): inasoma nambari, kurekebisha faili na kutekeleza maagizo. Inapatikana pia kwenye freebuff.com (desktop, kivinjari na rununu)."
+  "item.ai-freebuff.desc": "Wakala wa uandishi wa bure wa AI kwenye terminal (imewekwa na npm): inasoma nambari, kurekebisha faili na kutekeleza maagizo. Inapatikana pia kwenye freebuff.com (desktop, kivinjari na rununu).",
+  "item.repo-flatpark.desc": "Inaongeza hazina ya Flatpak FlatPark: programu za ziada, ikijumuisha Claude Desktop.",
+  "item.ai-claude.desc": "Programu ya eneo-kazi ya Claude (Anthropic) ili kupiga gumzo na AI na kufuata mtiririko wa usimbaji. Imewekwa kutoka kwa hazina ya FlatPark.",
+  "item.mail-protonmail.desc": "Kiteja cha barua pepe cha Proton Mail kilichosimbwa kutoka mwisho hadi mwisho (Akaunti ya Protoni inahitajika).",
+  "item.mail-protonbridge.desc": "Daraja la Barua la Proton: Tumia Barua pepe ya Proton katika Thunderbird au mteja wowote wa IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "Mikutano ya video iliyosimbwa kwa njia fiche ya Proton Meet (Akaunti ya Protoni inahitajika).",
+  "item.pw-protonauthenticator.desc": "Jenereta ya Msimbo wa Mambo Mbili ya Protoni (TOTP), imesimbwa kwa njia fiche na kusawazishwa.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN katika Flatpak kutoka Flathub: mbadala kwa toleo la RPM.",
+  "item.dl-deluge.desc": "Mteja mwepesi na kamili wa BitTorrent (kiolesura cha GTK, programu-jalizi, hali ya seva)."
 }

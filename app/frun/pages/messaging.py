@@ -20,6 +20,7 @@ ITEM_IDS = [
     "msg-keet",
     "msg-zoom",
     "msg-slack",
+    "msg-protonmeet",
 ]
 DEFAULTS = ["msg-signal"]
 

@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from .i18n import T
 
 FLATHUB_URL = "https://flathub.org/repo/flathub.flatpakrepo"
+FLATPARK_URL = "https://dl.flatpark.org/flatpark.flatpakrepo"
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ class Item:
         return T(self.desc_key) if self.desc_key else ""
 
 
-def _flatpak(app_id: str) -> Step:
+def _flatpak(app_id: str, remote: str = "flathub") -> Step:
     return Step(
         cmd=(
             "flatpak",
@@ -53,7 +54,7 @@ def _flatpak(app_id: str) -> Step:
             "--system",
             "--noninteractive",
             "--or-update",
-            "flathub",
+            remote,
             app_id,
         ),
         root=True,
@@ -103,6 +104,25 @@ def _flatpak_item(
         desc_key=desc_key,
         badge_key=badge_key,
         flathub=app_id,
+    )
+
+
+def _flatpark_item(
+    item_id: str,
+    title: str,
+    app_id: str,
+    *,
+    desc_key: str = "",
+    badge_key: str = "",
+) -> Item:
+    """Application Flatpak du dépôt FlatPark (icône https://flatpark.org/icons)."""
+    return _item(
+        item_id,
+        title,
+        f"flatpark:{app_id}",
+        (_flatpak(app_id, "flatpark"),),
+        desc_key=desc_key,
+        badge_key=badge_key,
     )
 
 
@@ -409,6 +429,26 @@ _register(
             ),
         ),
         badge_key="badge.recommended",
+    )
+)
+_register(
+    _item(
+        "repo-flatpark",
+        "FlatPark",
+        "folder-download-symbolic",
+        (
+            Step(
+                cmd=(
+                    "flatpak",
+                    "remote-add",
+                    "--if-not-exists",
+                    "--system",
+                    "flatpark",
+                    FLATPARK_URL,
+                ),
+                root=True,
+            ),
+        ),
     )
 )
 _register(
@@ -1258,6 +1298,8 @@ _register_flatpaks(
         ("mail-geary", "Geary", "org.gnome.Geary", ""),
         ("mail-stamp", "Stamp", "org.tabos.stamp", ""),
         ("mail-mailspring", "Mailspring", "com.getmailspring.Mailspring", ""),
+        ("mail-protonmail", "Proton Mail", "me.proton.Mail", ""),
+        ("mail-protonbridge", "Proton Mail Bridge", "ch.protonmail.protonmail-bridge", ""),
         # Messagerie
         ("msg-signal", "Signal", "org.signal.Signal", "badge.recommended"),
         ("msg-telegram", "Telegram", "org.telegram.desktop", ""),
@@ -1269,6 +1311,7 @@ _register_flatpaks(
         ("msg-keet", "Keet", "io.keet.Keet", ""),
         ("msg-zoom", "Zoom", "us.zoom.Zoom", ""),
         ("msg-slack", "Slack", "com.slack.Slack", ""),
+        ("msg-protonmeet", "Proton Meet", "me.proton.Meet", ""),
         # Mots de passe
         ("pw-keepassxc", "KeePassXC", "org.keepassxc.KeePassXC", "badge.recommended"),
         ("pw-bitwarden", "Bitwarden", "com.bitwarden.desktop", ""),
@@ -1277,7 +1320,9 @@ _register_flatpaks(
         ("pw-onepassword", "1Password", "com.onepassword.OnePassword", ""),
         ("pw-authenticator", "Authenticator", "com.belmoussaoui.Authenticator", ""),
         ("pw-keyguard", "Keyguard", "com.artemchep.keyguard", ""),
+        ("pw-protonauthenticator", "Proton Authenticator", "me.proton.Authenticator", ""),
         # Réseau et VPN
+        ("net-protonvpn-flatpak", "Proton VPN (Flatpak)", "com.protonvpn.www", ""),
         ("net-remmina", "Remmina", "org.remmina.Remmina", ""),
         ("net-rustdesk", "RustDesk", "com.rustdesk.RustDesk", ""),
         ("net-filezilla", "FileZilla", "org.filezillaproject.Filezilla", ""),
@@ -1293,6 +1338,7 @@ _register_flatpaks(
         ("dl-jdownloader", "JDownloader", "org.jdownloader.JDownloader", ""),
         ("dl-ytdn", "ytDownloader", "io.github.aandrew_me.ytdn", ""),
         ("dl-abdownload", "AB Download Manager", "com.abdownloadmanager.abdownloadmanager", ""),
+        ("dl-deluge", "Deluge", "org.deluge_torrent.deluge", ""),
         # Organisation
         ("org-joplin", "Joplin", "net.cozic.joplin_desktop", "badge.recommended"),
         ("org-logseq", "Logseq", "com.logseq.Logseq", ""),
@@ -1435,6 +1481,7 @@ set -e
 dnf install -y nodejs npm
 npm install -g freebuff
 """
+_register(_flatpark_item("ai-claude", "Claude Desktop", "com.anthropic.ClaudeDesktop"))
 _register(_item("ai-freebuff", "Freebuff", "applications-science-symbolic", (Step(shell=FREEBUFF_SCRIPT, root=True),)))
 _register(_item("ai-ollama", "Ollama", "applications-science-symbolic", (Step(shell=OLLAMA_SCRIPT, root=True),)))
 _register(

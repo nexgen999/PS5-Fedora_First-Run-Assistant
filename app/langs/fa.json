@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "RSS مدرن و خصوصی و فیدخوان Atom: بدون تبلیغات، خواندن آفلاین و جستجوی متن کامل.",
   "item.aud-podcasts.desc": "به پادکست ها (اشتراک ها، دانلودها) برای GNOME گوش دهید و مدیریت کنید.",
   "item.msg-keet.desc": "پیام‌های همتا به همتا رمزگذاری شده: چت، تماس و اشتراک‌گذاری فایل، بدون سرور مرکزی.",
-  "item.ai-freebuff.desc": "عامل کدنویسی رایگان هوش مصنوعی در ترمینال (نصب شده توسط npm): کد را می خواند، فایل ها را تغییر می دهد و دستورات را اجرا می کند. همچنین در freebuff.com (رومیزی، مرورگر و موبایل) موجود است."
+  "item.ai-freebuff.desc": "عامل کدنویسی رایگان هوش مصنوعی در ترمینال (نصب شده توسط npm): کد را می خواند، فایل ها را تغییر می دهد و دستورات را اجرا می کند. همچنین در freebuff.com (رومیزی، مرورگر و موبایل) موجود است.",
+  "item.repo-flatpark.desc": "مخزن Flatpak FlatPark را اضافه می کند: برنامه های کاربردی اضافی، از جمله Claude Desktop.",
+  "item.ai-claude.desc": "برنامه دسکتاپ Claude (Anthropic) برای چت با هوش مصنوعی و دنبال کردن جریان های کدگذاری. از مخزن FlatPark نصب شده است.",
+  "item.mail-protonmail.desc": "سرویس گیرنده ایمیل Proton Mail رمزگذاری شده سرتاسر (حساب پروتون لازم است).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: از Proton Mail در Thunderbird یا هر کلاینت IMAP/SMTP استفاده کنید.",
+  "item.msg-protonmeet.desc": "کنفرانس های ویدیویی رمزگذاری شده Proton Meet (حساب پروتون لازم است).",
+  "item.pw-protonauthenticator.desc": "مولد کد دو عاملی پروتون (TOTP)، رمزگذاری شده و همگام شده است.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN در Flatpak از Flathub: جایگزین نسخه RPM.",
+  "item.dl-deluge.desc": "کلاینت سبک و کامل BitTorrent (رابط GTK، پلاگین ها، حالت سرور)."
 }

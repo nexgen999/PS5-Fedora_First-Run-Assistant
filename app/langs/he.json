@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "קורא הזנות RSS ו-Atom מודרני ופרטי: ללא פרסומות, קריאה לא מקוונת וחיפוש בטקסט מלא.",
   "item.aud-podcasts.desc": "האזן לפודקאסטים (מנויים, הורדות) עבור GNOME ונהל אותם.",
   "item.msg-keet.desc": "הודעות עמית לעמית מוצפנות: צ'אט, שיחות ושיתוף קבצים, ללא שרת מרכזי.",
-  "item.ai-freebuff.desc": "סוכן קידוד AI בחינם בטרמינל (מותקן על ידי npm): קורא קוד, משנה קבצים ומבצע פקודות. זמין גם ב-freebuff.com (שולחן עבודה, דפדפן ונייד)."
+  "item.ai-freebuff.desc": "סוכן קידוד AI בחינם בטרמינל (מותקן על ידי npm): קורא קוד, משנה קבצים ומבצע פקודות. זמין גם ב-freebuff.com (שולחן עבודה, דפדפן ונייד).",
+  "item.repo-flatpark.desc": "מוסיף את מאגר Flatpak FlatPark: יישומים נוספים, כולל Claude Desktop.",
+  "item.ai-claude.desc": "אפליקציית שולחן העבודה של קלוד (אנתרופית) לצ'אט עם AI ולעקוב אחר זרימות קידוד. מותקן ממאגר FlatPark.",
+  "item.mail-protonmail.desc": "לקוח דואר אלקטרוני מוצפן מקצה לקצה (נדרש חשבון פרוטון).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: השתמש ב-Proton Mail ב-Thunderbird או בכל לקוח IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "ועידות וידאו מוצפנות של Proton Meet (נדרש חשבון פרוטון).",
+  "item.pw-protonauthenticator.desc": "מחולל קוד דו-גורמי (TOTP) של פרוטון, מוצפן ומסונכרן.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN ב-Flatpak מ-Flathub: חלופה לגרסת RPM.",
+  "item.dl-deluge.desc": "לקוח BitTorrent קל ושלם (ממשק GTK, תוספים, מצב שרת)."
 }

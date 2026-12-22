@@ -11,6 +11,7 @@ HIDE_NAV = False
 
 ITEM_IDS = [
     "net-protonvpn",
+    "net-protonvpn-flatpak",
     "net-mullvad",
     "net-wireguard",
     "net-tailscale",

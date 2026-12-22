@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Cititor de flux RSS și Atom modern și privat: fără anunțuri, citire offline și căutare full-text.",
   "item.aud-podcasts.desc": "Ascultați și gestionați podcasturi (abonamente, descărcări) pentru GNOME.",
   "item.msg-keet.desc": "Mesagerie criptată peer-to-peer: chat, apeluri și partajare de fișiere, fără un server central.",
-  "item.ai-freebuff.desc": "Agent de codare AI gratuit în terminal (instalat de npm): citește codul, modifică fișierele și execută comenzi. Disponibil și pe freebuff.com (desktop, browser și mobil)."
+  "item.ai-freebuff.desc": "Agent de codare AI gratuit în terminal (instalat de npm): citește codul, modifică fișierele și execută comenzi. Disponibil și pe freebuff.com (desktop, browser și mobil).",
+  "item.repo-flatpark.desc": "Adaugă depozitul Flatpak FlatPark: aplicații suplimentare, inclusiv Claude Desktop.",
+  "item.ai-claude.desc": "Aplicația desktop Claude (antropică) pentru a discuta cu AI și a urmări fluxurile de codare. Instalat din depozitul FlatPark.",
+  "item.mail-protonmail.desc": "Client de e-mail Proton Mail criptat end-to-end (este necesar un cont Proton).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Utilizați Proton Mail în Thunderbird sau orice client IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "Conferințe video criptate Proton Meet (este necesar un cont Proton).",
+  "item.pw-protonauthenticator.desc": "Generatorul de coduri cu doi factori al Proton (TOTP), criptat și sincronizat.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN în Flatpak de la Flathub: alternativă la versiunea RPM.",
+  "item.dl-deluge.desc": "Client BitTorrent ușor și complet (interfață GTK, pluginuri, mod server)."
 }

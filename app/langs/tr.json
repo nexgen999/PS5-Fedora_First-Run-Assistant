@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Modern ve özel RSS ve Atom beslemesi okuyucusu: reklam yok, çevrimdışı okuma ve tam metin araması.",
   "item.aud-podcasts.desc": "GNOME için podcast'leri (abonelikler, indirmeler) dinleyin ve yönetin.",
   "item.msg-keet.desc": "Şifreli eşler arası mesajlaşma: merkezi bir sunucu olmadan sohbet, aramalar ve dosya paylaşımı.",
-  "item.ai-freebuff.desc": "Terminaldeki ücretsiz AI kodlama aracısı (npm tarafından kurulur): kodu okur, dosyaları değiştirir ve komutları yürütür. Ayrıca freebuff.com'da da mevcuttur (masaüstü, tarayıcı ve mobil)."
+  "item.ai-freebuff.desc": "Terminaldeki ücretsiz AI kodlama aracısı (npm tarafından kurulur): kodu okur, dosyaları değiştirir ve komutları yürütür. Ayrıca freebuff.com'da da mevcuttur (masaüstü, tarayıcı ve mobil).",
+  "item.repo-flatpark.desc": "Flatpak FlatPark deposunu ekler: Claude Masaüstü dahil ek uygulamalar.",
+  "item.ai-claude.desc": "Yapay zeka ile sohbet etmek ve kodlama akışlarını takip etmek için Claude (Antropik) masaüstü uygulaması. FlatPark deposundan yüklenir.",
+  "item.mail-protonmail.desc": "Uçtan uca şifrelenmiş Proton Mail e-posta istemcisi (Proton hesabı gereklidir).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Thunderbird'de veya herhangi bir IMAP/SMTP istemcisinde Proton Mail'i kullanın.",
+  "item.msg-protonmeet.desc": "Proton Meet şifreli video konferansları (Proton hesabı gereklidir).",
+  "item.pw-protonauthenticator.desc": "Proton'un İki Faktörlü Kod Oluşturucusu (TOTP), şifrelenmiş ve senkronize edilmiştir.",
+  "item.net-protonvpn-flatpak.desc": "Flathub'dan Flatpak'ta Proton VPN: RPM sürümüne alternatif.",
+  "item.dl-deluge.desc": "Hafif ve eksiksiz BitTorrent istemcisi (GTK arayüzü, eklentiler, sunucu modu)."
 }

@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Trình đọc nguồn cấp dữ liệu RSS và Atom hiện đại và riêng tư: không có quảng cáo, đọc ngoại tuyến và tìm kiếm toàn văn bản.",
   "item.aud-podcasts.desc": "Nghe và quản lý podcast (đăng ký, tải xuống) cho Gnome.",
   "item.msg-keet.desc": "Nhắn tin ngang hàng được mã hóa: trò chuyện, gọi điện và chia sẻ tệp mà không cần máy chủ trung tâm.",
-  "item.ai-freebuff.desc": "Tác nhân mã hóa AI miễn phí trong thiết bị đầu cuối (được cài đặt bởi npm): đọc mã, sửa đổi tệp và thực thi các lệnh. Cũng có sẵn trên freebuff.com (máy tính để bàn, trình duyệt và thiết bị di động)."
+  "item.ai-freebuff.desc": "Tác nhân mã hóa AI miễn phí trong thiết bị đầu cuối (được cài đặt bởi npm): đọc mã, sửa đổi tệp và thực thi các lệnh. Cũng có sẵn trên freebuff.com (máy tính để bàn, trình duyệt và thiết bị di động).",
+  "item.repo-flatpark.desc": "Thêm kho lưu trữ Flatpak FlatPark: các ứng dụng bổ sung, bao gồm Claude Desktop.",
+  "item.ai-claude.desc": "Ứng dụng máy tính để bàn Claude (Anthropic) để trò chuyện với AI và theo dõi các luồng mã hóa. Được cài đặt từ kho FlatPark.",
+  "item.mail-protonmail.desc": "Ứng dụng email Proton Mail được mã hóa hai đầu (Yêu cầu tài khoản Proton).",
+  "item.mail-protonbridge.desc": "Cầu nối thư Proton: Sử dụng Thư Proton trong Thunderbird hoặc bất kỳ ứng dụng khách IMAP/SMTP nào.",
+  "item.msg-protonmeet.desc": "Hội nghị video được mã hóa của Proton Meet (Yêu cầu tài khoản Proton).",
+  "item.pw-protonauthenticator.desc": "Trình tạo mã hai yếu tố của Proton (TOTP), được mã hóa và đồng bộ hóa.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN trong Flatpak từ Flathub: thay thế cho phiên bản RPM.",
+  "item.dl-deluge.desc": "Ứng dụng khách BitTorrent nhẹ và đầy đủ (giao diện GTK, plugin, chế độ máy chủ)."
 }

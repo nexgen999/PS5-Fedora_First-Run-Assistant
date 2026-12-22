@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "RSS na zamani da masu zaman kansu da mai karanta ciyarwar Atom: babu talla, karatun layi da neman cikakken rubutu.",
   "item.aud-podcasts.desc": "Saurari da sarrafa kwasfan fayiloli (biyan kuɗi, zazzagewa) don GNOME.",
   "item.msg-keet.desc": "Rufaffen saƙon ɗan-ɗan-tsara: taɗi, kira da raba fayil, ba tare da sabar tsakiya ba.",
-  "item.ai-freebuff.desc": "Wakilin lambar AI kyauta a cikin tasha (wanda npm ya shigar): yana karanta lamba, yana gyara fayiloli da aiwatar da umarni. Hakanan ana samunsu akan freebuff.com (tebur, mai lilo da wayar hannu)."
+  "item.ai-freebuff.desc": "Wakilin lambar AI kyauta a cikin tasha (wanda npm ya shigar): yana karanta lamba, yana gyara fayiloli da aiwatar da umarni. Hakanan ana samunsu akan freebuff.com (tebur, mai lilo da wayar hannu).",
+  "item.repo-flatpark.desc": "Yana ƙara ma'ajiyar Flatpak FlatPark: ƙarin aikace-aikace, gami da Claude Desktop.",
+  "item.ai-claude.desc": "Claude (Anthropic) app na tebur don yin magana da AI kuma bi kwararar coding. An shigar daga ma'ajiyar FlatPark.",
+  "item.mail-protonmail.desc": "Ƙarshe-zuwa-ƙarshe ɓoyayyen abokin ciniki na Proton Mail (ana buƙatar asusun Proton).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Yi amfani da Proton Mail a Thunderbird ko kowane abokin ciniki na IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "Proton Meet rufaffen taron bidiyo (ana buƙatar asusun Proton).",
+  "item.pw-protonauthenticator.desc": "Proton's Two-Factor Code Generator (TOTP), rufaffen rufaffen aiki da aiki tare.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN a cikin Flatpak daga Flathub: madadin sigar RPM.",
+  "item.dl-deluge.desc": "Haske da cikakken abokin ciniki na BitTorrent (GTK dubawa, plugins, yanayin uwar garken)."
 }

@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Σύγχρονο και ιδιωτικό πρόγραμμα ανάγνωσης ροών RSS και Atom: χωρίς διαφημίσεις, ανάγνωση εκτός σύνδεσης και αναζήτηση πλήρους κειμένου.",
   "item.aud-podcasts.desc": "Ακούστε και διαχειριστείτε podcast (συνδρομές, λήψεις) για το GNOME.",
   "item.msg-keet.desc": "Κρυπτογραφημένα μηνύματα peer-to-peer: συνομιλία, κλήσεις και κοινή χρήση αρχείων, χωρίς κεντρικό διακομιστή.",
-  "item.ai-freebuff.desc": "Δωρεάν παράγοντας κωδικοποίησης AI στο τερματικό (εγκατεστημένο από npm): διαβάζει κώδικα, τροποποιεί αρχεία και εκτελεί εντολές. Διατίθεται επίσης στο freebuff.com (επιτραπέζιος υπολογιστής, πρόγραμμα περιήγησης και κινητό)."
+  "item.ai-freebuff.desc": "Δωρεάν παράγοντας κωδικοποίησης AI στο τερματικό (εγκατεστημένο από npm): διαβάζει κώδικα, τροποποιεί αρχεία και εκτελεί εντολές. Διατίθεται επίσης στο freebuff.com (επιτραπέζιος υπολογιστής, πρόγραμμα περιήγησης και κινητό).",
+  "item.repo-flatpark.desc": "Προσθέτει το αποθετήριο Flatpak FlatPark: πρόσθετες εφαρμογές, συμπεριλαμβανομένου του Claude Desktop.",
+  "item.ai-claude.desc": "Claude (Anthropic) εφαρμογή επιτραπέζιου υπολογιστή για συνομιλία με AI και παρακολούθηση ροών κωδικοποίησης. Εγκαταστάθηκε από το αποθετήριο FlatPark.",
+  "item.mail-protonmail.desc": "Κρυπτογραφημένο πρόγραμμα-πελάτη email Proton Mail (απαιτείται λογαριασμός Proton).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Χρησιμοποιήστε το Proton Mail στο Thunderbird ή σε οποιοδήποτε πρόγραμμα-πελάτη IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "Κρυπτογραφημένες βιντεοδιασκέψεις Proton Meet (απαιτείται λογαριασμός Proton).",
+  "item.pw-protonauthenticator.desc": "Η Proton's Two-Factor Code Generator (TOTP), κρυπτογραφημένη και συγχρονισμένη.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN στο Flatpak από το Flathub: εναλλακτική στην έκδοση RPM.",
+  "item.dl-deluge.desc": "Ελαφρύ και πλήρες πρόγραμμα-πελάτη BitTorrent (διεπαφή GTK, πρόσθετα, λειτουργία διακομιστή)."
 }

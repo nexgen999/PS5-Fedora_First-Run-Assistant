@@ -106,22 +106,22 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 
 | Ordre | Page | Éléments proposés |
 | --- | --- | --- |
-| 10 | Accueil | Logo Fedora, message de bienvenue, version |
+| 10 | Accueil | Logo Fedora, message de bienvenue, version (sans liste de catégories) |
 | 20 | Langue | 38 langues : français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa et amharique |
 | 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire), **PS5 Hardware Control** ; état vérifié à l'affichage |
 | 27 | Applications recommandées par nexgen999 | PS5 Fedora Manager, Gaming Center, System Manager |
-| 30 | Dépôts RPM et Flatpak | RPM Fusion Free / Nonfree, OpenH264, Flatpak, Flathub, Terra, negativo17, actualisation |
+| 30 | Dépôts RPM et Flatpak | RPM Fusion Free / Nonfree, OpenH264, Flatpak, Flathub, FlatPark, Terra, negativo17, actualisation |
 | 32 | Conteneurs Docker | Docker CE, Portainer, Runtipi |
 | 33 | Conteneurs Podman | Podman, Podman Desktop, Pods |
 | 34 | Serveur web | Micro-assistant (domaine, email, racine, reverse proxy optionnel), Apache (configuration complète), Nginx (configuration complète), LAMP, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager (reverse proxy), Caddy, Cockpit, Webmin, Forgejo |
 | 35 | Langages et outils | Outils de compilation, Python, Node.js, pnpm, Bun, Java, Go, Rust, Ruby |
 | 40 | Bazaar | Bazaar |
 | 50 | Navigateurs | Opera, Opera GX, Firefox, LibreWolf, Brave, Chrome, Chromium, Vivaldi |
-| 55 | Email | Thunderbird, Betterbird, Evolution, Geary, Stamp, Mailspring |
-| 56 | Messagerie | Signal, Telegram, Element, Discord, Fractal, Dino, Halloy, Keet, Zoom, Slack |
-| 57 | Mots de passe | KeePassXC, Bitwarden, Proton Pass, Secrets, 1Password |
-| 58 | Réseau et VPN | Proton VPN, Mullvad, WireGuard, Tailscale, ZeroTier, Remmina, RustDesk, FileZilla, Termius, SSH Studio, SSH Pilot, Wireshark, Nmap |
-| 59 | Téléchargements | qBittorrent, Transmission, Motrix, Free Download Manager, JDownloader, aria2 |
+| 55 | Email | Thunderbird, Betterbird, Evolution, Geary, Stamp, Mailspring, Proton Mail, Proton Mail Bridge |
+| 56 | Messagerie | Signal, Telegram, Element, Discord, Fractal, Dino, Halloy, Keet, Zoom, Slack, Proton Meet |
+| 57 | Mots de passe | KeePassXC, Bitwarden, Proton Pass, Secrets, 1Password, Proton Authenticator |
+| 58 | Réseau et VPN | Proton VPN (RPM ou Flatpak), Mullvad, WireGuard, Tailscale, ZeroTier, Remmina, RustDesk, FileZilla, Termius, SSH Studio, SSH Pilot, Wireshark, Nmap |
+| 59 | Téléchargements | qBittorrent, Deluge, Transmission, Motrix, Free Download Manager, JDownloader, aria2 |
 | 60 | Bureautique | LibreOffice, ONLYOFFICE, OpenOffice, Notepadqq, Notepad Next, Obsidian |
 | 61 | Organisation et notes | Joplin, Logseq, Super Productivity, Notes, Endeavour, Calendrier GNOME, Planify |
 | 64 | Finances | GnuCash, KMyMoney |
@@ -133,7 +133,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 80 | Jeux | Steam (RPM ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe, Bottles, RetroArch |
 | 85 | Proton | ProtonUp-Qt, ProtonPlus |
 | 86 | Outils jeux vidéo | MangoHud, Goverlay, GameMode, gamescope, vkBasalt, AntiMicroX, AdwSteamGtk |
-| 88 | IA | Alpaca, OpenCode, Jan, Freebuff, Ollama, Open WebUI |
+| 88 | IA | Alpaca, Claude Desktop, OpenCode, Jan, Freebuff, Ollama, Open WebUI |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 92 | Virtualisation | GNOME Boxes, virt-manager, VirtualBox, Distrobox, Toolbox |
 | 95 | Mobile | KDE Connect, LocalSend, scrcpy, outils Android (adb/fastboot), Waydroid |
@@ -152,7 +152,7 @@ Les AppImage de Lutris et Heroic sont téléchargées depuis la dernière releas
 
 Sur la page **PS5 Essentiel**, l'assistant vérifie `/usr/local/sbin/ps5_control`, les services `ps5fan.service`, `ps5boost.service` et `ps5-performance.service` (actifs et activés) ainsi que `/usr/local/bin/ps5-hwcon-gui` (règle sans mot de passe `/opt/ps5-hwcon-gui/passwordless`). Si `ps5-linux-tools` manque ou n'est pas actif, il est installé obligatoirement (guide fan-boost du wiki) ; PS5 Hardware Control utilise le script officiel avec `--passwordless` (guide hardware-control du wiki).
 
-Les applications passent par Flathub, ce qui garantit les codecs audio et vidéo et des mises à jour suivies. Les dépôts RPM sont installés avec `dnf`.
+Les applications passent par Flathub, ce qui garantit les codecs audio et vidéo et des mises à jour suivies. Claude Desktop vient du dépôt FlatPark (`https://dl.flatpark.org/flatpark.flatpakrepo`), ajouté par défaut à la page Dépôts. Les dépôts RPM sont installés avec `dnf`.
 
 ## Modifier l'ordre, masquer ou ajouter une page
 

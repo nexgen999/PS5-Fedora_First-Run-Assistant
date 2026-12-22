@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "現代且私密的 RSS 和 Atom 提要閱讀器：無廣告、離線閱讀和全文搜尋。",
   "item.aud-podcasts.desc": "收聽和管理 GNOME 播客（訂閱、下載）。",
   "item.msg-keet.desc": "加密的點對點訊息傳遞：聊天、通話和文件共享，無需中央伺服器。",
-  "item.ai-freebuff.desc": "終端機中的免費 AI 編碼代理程式（由 npm 安裝）：讀取代碼、修改檔案和執行命令。也可在 freebuff.com（桌面版、瀏覽器版和行動版）上使用。"
+  "item.ai-freebuff.desc": "終端機中的免費 AI 編碼代理程式（由 npm 安裝）：讀取代碼、修改檔案和執行命令。也可在 freebuff.com（桌面版、瀏覽器版和行動版）上使用。",
+  "item.repo-flatpark.desc": "新增 Flatpak FlatPark 儲存庫：其他應用程序，包括 Claude Desktop。",
+  "item.ai-claude.desc": "Claude（Anthropic）桌面應用程式可與 AI 聊天並遵循編碼流程。從 FlatPark 儲存庫安裝。",
+  "item.mail-protonmail.desc": "端對端加密的 Proton Mail 電子郵件用戶端（需要 Proton 帳戶）。",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge：在 Thunderbird 或任何 IMAP/SMTP 用戶端中使用 Proton Mail。",
+  "item.msg-protonmeet.desc": "Proton Meet 加密視訊會議（需要 Proton 帳號）。",
+  "item.pw-protonauthenticator.desc": "Proton 的雙因素代碼產生器 (TOTP)，經過加密和同步。",
+  "item.net-protonvpn-flatpak.desc": "來自 Flathub 的 Flatpak 中的 Proton VPN：RPM 版本的替代方案。",
+  "item.dl-deluge.desc": "輕量且完整的 BitTorrent 用戶端（GTK 介面、外掛程式、伺服器模式）。"
 }

@@ -17,6 +17,7 @@ ITEM_IDS = [
     "pw-onepassword",
     "pw-authenticator",
     "pw-keyguard",
+    "pw-protonauthenticator",
 ]
 DEFAULTS = ["pw-keepassxc"]
 

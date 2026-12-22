@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "ዘመናዊ እና የግል አርኤስኤስ እና አቶም ምግብ አንባቢ፡ ምንም ማስታወቂያ የለም፣ ከመስመር ውጭ ማንበብ እና የሙሉ ፅሁፍ ፍለጋ።",
   "item.aud-podcasts.desc": "ለ GNOME ፖድካስቶች (የደንበኝነት ምዝገባዎች፣ ማውረዶች) ያዳምጡ እና ያቀናብሩ።",
   "item.msg-keet.desc": "የተመሰጠረ የአቻ ለአቻ መልእክት፡ ውይይት፣ ጥሪ እና የፋይል መጋራት ያለማዕከላዊ አገልጋይ።",
-  "item.ai-freebuff.desc": "ነፃ የ AI ኮድ ማድረጊያ ወኪል በተርሚናል (በ npm የተጫነ)፡ ኮድ ያነባል፣ ፋይሎችን ያስተካክላል እና ትዕዛዞችን ያስፈጽማል። በ freebuff.com (ዴስክቶፕ፣ አሳሽ እና ሞባይል) ላይም ይገኛል።"
+  "item.ai-freebuff.desc": "ነፃ የ AI ኮድ ማድረጊያ ወኪል በተርሚናል (በ npm የተጫነ)፡ ኮድ ያነባል፣ ፋይሎችን ያስተካክላል እና ትዕዛዞችን ያስፈጽማል። በ freebuff.com (ዴስክቶፕ፣ አሳሽ እና ሞባይል) ላይም ይገኛል።",
+  "item.repo-flatpark.desc": "የFlatpak FlatPark ማከማቻ ያክላል፡ ተጨማሪ መተግበሪያዎች፣ ክላውድ ዴስክቶፕን ጨምሮ።",
+  "item.ai-claude.desc": "ክላውድ (አንትሮፒክ) ዴስክቶፕ መተግበሪያ ከ AI ጋር ለመወያየት እና የኮድ ፍሰቶችን ለመከተል። ከFlatPark ማከማቻ ተጭኗል።",
+  "item.mail-protonmail.desc": "ከጫፍ እስከ ጫፍ የተመሰጠረ የፕሮቶን ደብዳቤ ኢሜይል ደንበኛ (የፕሮቶን መለያ ያስፈልጋል)።",
+  "item.mail-protonbridge.desc": "የፕሮቶን ደብዳቤ ድልድይ፡ በተንደርበርድ ውስጥ ፕሮቶን ሜይልን ወይም ማንኛውንም IMAP/SMTP ደንበኛን ይጠቀሙ።",
+  "item.msg-protonmeet.desc": "Proton Meet የተመሰጠረ የቪዲዮ ኮንፈረንስ (የፕሮቶን መለያ ያስፈልጋል)።",
+  "item.pw-protonauthenticator.desc": "የፕሮቶን ባለ ሁለት ፋክተር ኮድ ጀነሬተር (TOTP)፣ የተመሰጠረ እና የተመሳሰለ።",
+  "item.net-protonvpn-flatpak.desc": "ፕሮቶን ቪፒኤን በ Flatpak ከ Flathub፡ ከ RPM ስሪት ጋር ተለዋጭ።",
+  "item.dl-deluge.desc": "ቀላል እና የተሟላ የ BitTorrent ደንበኛ (GTK በይነገጽ ፣ ተሰኪዎች ፣ የአገልጋይ ሁኔታ)።"
 }

@@ -24,6 +24,7 @@ ITEM_IDS = [
     "repo-openh264",
     "repo-flatpak",
     "repo-flathub",
+    "repo-flatpark",
     "repo-terra",
     "repo-negativo17",
 ]
@@ -34,6 +35,7 @@ DEFAULTS = [
     "repo-openh264",
     "repo-flatpak",
     "repo-flathub",
+    "repo-flatpark",
     REFRESH_ID,
 ]
 REFRESH_DEFAULT = True

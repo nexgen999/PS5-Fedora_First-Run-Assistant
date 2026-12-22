@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Moderno at pribadong RSS at Atom feed reader: walang mga ad, offline na pagbabasa at full-text na paghahanap.",
   "item.aud-podcasts.desc": "Makinig at pamahalaan ang mga podcast (mga subscription, pag-download) para sa GNOME.",
   "item.msg-keet.desc": "Naka-encrypt na peer-to-peer na pagmemensahe: chat, mga tawag at pagbabahagi ng file, nang walang gitnang server.",
-  "item.ai-freebuff.desc": "Libreng AI coding agent sa terminal (na-install ng npm): nagbabasa ng code, nagbabago ng mga file at nagpapatupad ng mga command. Available din sa freebuff.com (desktop, browser at mobile)."
+  "item.ai-freebuff.desc": "Libreng AI coding agent sa terminal (na-install ng npm): nagbabasa ng code, nagbabago ng mga file at nagpapatupad ng mga command. Available din sa freebuff.com (desktop, browser at mobile).",
+  "item.repo-flatpark.desc": "Nagdaragdag ng repositoryo ng Flatpak FlatPark: karagdagang mga application, kasama ang Claude Desktop.",
+  "item.ai-claude.desc": "Claude (Anthropic) desktop app para makipag-chat sa AI at sundin ang mga daloy ng coding. Naka-install mula sa imbakan ng FlatPark.",
+  "item.mail-protonmail.desc": "End-to-end na naka-encrypt na Proton Mail email client (kinakailangan ang Proton account).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Gumamit ng Proton Mail sa Thunderbird o anumang IMAP/SMTP client.",
+  "item.msg-protonmeet.desc": "Mga naka-encrypt na video conference ng Proton Meet (kinakailangan ang Proton account).",
+  "item.pw-protonauthenticator.desc": "Two-Factor Code Generator (TOTP) ng Proton, naka-encrypt at naka-synchronize.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN sa Flatpak mula sa Flathub: alternatibo sa bersyon ng RPM.",
+  "item.dl-deluge.desc": "Banayad at kumpletong BitTorrent client (GTK interface, mga plugin, server mode)."
 }

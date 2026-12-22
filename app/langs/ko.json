@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "최신 비공개 RSS 및 Atom 피드 리더: 광고 없음, 오프라인 읽기 및 전체 텍스트 검색.",
   "item.aud-podcasts.desc": "GNOME용 팟캐스트(구독, 다운로드)를 듣고 관리하세요.",
   "item.msg-keet.desc": "암호화된 P2P 메시징: 중앙 서버 없이 채팅, 통화 및 파일 공유.",
-  "item.ai-freebuff.desc": "터미널의 무료 AI 코딩 에이전트(npm으로 설치): 코드를 읽고, 파일을 수정하고, 명령을 실행합니다. freebuff.com(데스크톱, 브라우저 및 모바일)에서도 이용 가능합니다."
+  "item.ai-freebuff.desc": "터미널의 무료 AI 코딩 에이전트(npm으로 설치): 코드를 읽고, 파일을 수정하고, 명령을 실행합니다. freebuff.com(데스크톱, 브라우저 및 모바일)에서도 이용 가능합니다.",
+  "item.repo-flatpark.desc": "Flatpak FlatPark 저장소를 추가합니다: Claude Desktop을 포함한 추가 응용 프로그램.",
+  "item.ai-claude.desc": "AI와 채팅하고 코딩 흐름을 따라갈 수 있는 Claude(Anthropic) 데스크톱 앱입니다. FlatPark 저장소에서 설치됩니다.",
+  "item.mail-protonmail.desc": "엔드투엔드 암호화된 Proton Mail 이메일 클라이언트(Proton 계정 필요)",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Thunderbird 또는 IMAP/SMTP 클라이언트에서 Proton Mail을 사용하세요.",
+  "item.msg-protonmeet.desc": "Proton Meet 암호화된 화상회의(Proton 계정 필요)",
+  "item.pw-protonauthenticator.desc": "암호화 및 동기화된 Proton의 TOTP(2단계 코드 생성기).",
+  "item.net-protonvpn-flatpak.desc": "Flathub의 Flatpak에 있는 Proton VPN: RPM 버전의 대안입니다.",
+  "item.dl-deluge.desc": "가볍고 완전한 BitTorrent 클라이언트(GTK 인터페이스, 플러그인, 서버 모드)."
 }

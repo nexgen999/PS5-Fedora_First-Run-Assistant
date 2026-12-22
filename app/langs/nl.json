@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "Moderne en privé RSS- en Atom-feedlezer: geen advertenties, offline lezen en zoeken in volledige tekst.",
   "item.aud-podcasts.desc": "Luister naar en beheer podcasts (abonnementen, downloads) voor GNOME.",
   "item.msg-keet.desc": "Versleutelde peer-to-peer-berichten: chatten, bellen en bestanden delen, zonder een centrale server.",
-  "item.ai-freebuff.desc": "Gratis AI-coderingsagent in terminal (geïnstalleerd door npm): leest code, wijzigt bestanden en voert opdrachten uit. Ook beschikbaar op freebuff.com (desktop, browser en mobiel)."
+  "item.ai-freebuff.desc": "Gratis AI-coderingsagent in terminal (geïnstalleerd door npm): leest code, wijzigt bestanden en voert opdrachten uit. Ook beschikbaar op freebuff.com (desktop, browser en mobiel).",
+  "item.repo-flatpark.desc": "Voegt de Flatpak FlatPark-repository toe: extra applicaties, waaronder Claude Desktop.",
+  "item.ai-claude.desc": "Claude (Anthropic) desktop-app om met AI te chatten en codeerstromen te volgen. Geïnstalleerd vanuit de FlatPark-repository.",
+  "item.mail-protonmail.desc": "End-to-end gecodeerde Proton Mail-e-mailclient (Proton-account vereist).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: Gebruik Proton Mail in Thunderbird of een andere IMAP/SMTP-client.",
+  "item.msg-protonmeet.desc": "Proton Maak kennis met gecodeerde videoconferenties (Proton-account vereist).",
+  "item.pw-protonauthenticator.desc": "Proton's Two-Factor Code Generator (TOTP), gecodeerd en gesynchroniseerd.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN in Flatpak van Flathub: alternatief voor de RPM-versie.",
+  "item.dl-deluge.desc": "Lichte en complete BitTorrent-client (GTK-interface, plug-ins, servermodus)."
 }

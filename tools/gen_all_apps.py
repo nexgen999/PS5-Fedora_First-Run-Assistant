@@ -34,6 +34,8 @@ URLS = {
     "repo-openh264": ["https://fedoraproject.org/wiki/OpenH264"],
     "repo-flatpak": ["https://flatpak.org", "https://docs.flatpak.org"],
     "repo-flathub": ["https://flathub.org"],
+    "repo-flatpark": ["https://flatpark.org", "https://flatpark.org/docs/users/setup/"],
+    "ai-claude": ["https://flatpark.org/apps/com.anthropic.ClaudeDesktop/"],
     "repo-terra": ["https://developer.fyralabs.com/terra"],
     "repo-negativo17": ["https://negativo17.org", "https://negativo17.org/repos/fedora-multimedia.repo"],
     "office-openoffice": ["https://www.openoffice.org/download/"],
@@ -141,6 +143,14 @@ def icon_md(it: catalog.Item) -> str:
             f'alt="Icône {item_title(it)}"> icône Flathub (`flathub:{aid}`)\n\n'
             f"Lien direct de l'icône : {FLATHUB_ICON.format(aid)}"
         )
+    if spec.startswith("flatpark:"):
+        aid = spec.split(":", 1)[1]
+        url = f"https://flatpark.org/icons/{aid}.png"
+        return (
+            f'<img src="{url}" width="32" height="32" '
+            f'alt="Icône {item_title(it)}"> icône FlatPark (`flatpark:{aid}`)\n\n'
+            f"Lien direct de l'icône : {url}"
+        )
     if spec.startswith("dash:"):
         name = spec.split(":", 1)[1]
         return (
@@ -175,6 +185,8 @@ def classify(it: catalog.Item) -> str:
             base += " + paquet RPM"
         return base
     if cmds and all(c[:1] == ("flatpak",) for c in cmds) and not shells:
+        if any("flatpark" in c for c in cmds):
+            return "Flatpak (FlatPark)"
         return "Flatpak (Flathub)"
     if cmds and all(c[:1] == ("dnf",) for c in cmds) and not shells:
         return "RPM (dnf)"
@@ -551,11 +563,12 @@ def main() -> None:
     out.append("")
     out.append("- **RPM (dnf)** : paquet installé par `dnf` depuis les dépôts Fedora, RPM Fusion, Terra, negativo17, COPR ou un dépôt tiers ajouté par le script.")
     out.append("- **Flatpak (Flathub)** : application installée par `flatpak install -y --system --noninteractive --or-update flathub <app-id>`. Le lien Flathub et l'icône Flathub sont donnés pour chaque application.")
+    out.append("- **Flatpak (FlatPark)** : application installée depuis le dépôt FlatPark (`https://dl.flatpark.org/flatpark.flatpakrepo`) par `flatpak install -y --system --noninteractive --or-update flatpark <app-id>`. Le dépôt FlatPark doit être ajouté à la page Dépôts.")
     out.append("- **AppImage (dernière release GitHub)** : le script interroge l'API GitHub, télécharge l'AppImage `x86_64`, l'installe dans `/opt/appimages/<nom>.AppImage`, crée le lien `/usr/local/bin/<nom>` et l'entrée de menu `.desktop` avec l'icône Flathub.")
     out.append("- **Docker** : image de conteneur lancée avec `docker run` (l'élément Docker CE est requis).")
     out.append("- **Extension GNOME Shell** : téléchargement de la version compatible avec le shell depuis `extensions.gnome.org`, installation dans `/usr/share/gnome-shell/extensions/<uuid>` et activation via `dconf` (base système `/etc/dconf/db/local.d/00-ps5-extensions`).")
     out.append("- **Script shell** : suite de commandes exécutées avec les droits administrateur (dépôts, téléchargements, services systemd, fichiers de configuration). Le script complet est fourni quand il est utile.")
-    out.append("- **Icônes** : `flathub:<app-id>` = icône téléchargée depuis Flathub (`dl.flathub.org`) ; `dash:<nom>` = icône Dashboard Icons (`dashboardicons.com`) ; `file:<nom>` = icône locale de `app/icons` ; un nom symbolic = icône du thème GNOME.")
+    out.append("- **Icônes** : `flathub:<app-id>` = icône téléchargée depuis Flathub (`dl.flathub.org`) ; `flatpark:<app-id>` = icône FlatPark (`flatpark.org/icons`) ; `dash:<nom>` = icône Dashboard Icons (`dashboardicons.com`) ; `file:<nom>` = icône locale de `app/icons` ; un nom symbolic = icône du thème GNOME.")
     out.append("- **Badges** : « Recommandé », « Obligatoire », « Optionnel », « Docker requis », « RPM Fusion requis », « Terra requis », « Codecs », « Actif par défaut ».")
     out.append("")
     out.append("## Sommaire des pages")

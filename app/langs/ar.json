@@ -450,5 +450,13 @@
   "item.read-chaski.desc": "قارئ موجز RSS وAtom حديث وخاص: لا توجد إعلانات، والقراءة في وضع عدم الاتصال والبحث عن النص الكامل.",
   "item.aud-podcasts.desc": "الاستماع إلى ملفات podcast وإدارتها (الاشتراكات والتنزيلات) لـ GNOME.",
   "item.msg-keet.desc": "مراسلة مشفرة من نظير إلى نظير: الدردشة والمكالمات ومشاركة الملفات، بدون خادم مركزي.",
-  "item.ai-freebuff.desc": "وكيل برمجة AI مجاني في الوحدة الطرفية (مثبت بواسطة npm): يقرأ التعليمات البرمجية ويعدل الملفات وينفذ الأوامر. متاح أيضًا على freebuff.com (سطح المكتب والمتصفح والهاتف المحمول)."
+  "item.ai-freebuff.desc": "وكيل برمجة AI مجاني في الوحدة الطرفية (مثبت بواسطة npm): يقرأ التعليمات البرمجية ويعدل الملفات وينفذ الأوامر. متاح أيضًا على freebuff.com (سطح المكتب والمتصفح والهاتف المحمول).",
+  "item.repo-flatpark.desc": "إضافة مستودع Flatpak FlatPark: تطبيقات إضافية، بما في ذلك Claude Desktop.",
+  "item.ai-claude.desc": "تطبيق سطح المكتب Claude (Anthropic) للدردشة مع الذكاء الاصطناعي ومتابعة تدفقات البرمجة. تم التثبيت من مستودع FlatPark.",
+  "item.mail-protonmail.desc": "عميل البريد الإلكتروني Proton Mail المشفر من طرف إلى طرف (يتطلب حساب Proton).",
+  "item.mail-protonbridge.desc": "Proton Mail Bridge: استخدم Proton Mail في Thunderbird أو أي عميل IMAP/SMTP.",
+  "item.msg-protonmeet.desc": "مؤتمرات الفيديو المشفرة من Proton Meet (يتطلب حساب Proton).",
+  "item.pw-protonauthenticator.desc": "مولد الكود الثنائي لبروتون (TOTP)، مشفر ومتزامن.",
+  "item.net-protonvpn-flatpak.desc": "Proton VPN في Flatpak من Flathub: بديل لإصدار RPM.",
+  "item.dl-deluge.desc": "عميل BitTorrent خفيف وكامل (واجهة GTK، والمكونات الإضافية، ووضع الخادم)."
 }
