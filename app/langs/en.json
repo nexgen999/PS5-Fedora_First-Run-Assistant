@@ -449,5 +449,6 @@
   "item.read-rssguardlite.desc": "Lightweight RSS and Atom feed reader compatible with many sync services.",
   "item.read-chaski.desc": "Modern private RSS and Atom feed reader: no ads, offline reading and full-text search.",
   "item.aud-podcasts.desc": "Listen to and manage podcasts (subscriptions, downloads) for GNOME.",
-  "item.msg-keet.desc": "Encrypted peer-to-peer messaging: chat, calls and file sharing, without a central server."
+  "item.msg-keet.desc": "Encrypted peer-to-peer messaging: chat, calls and file sharing, without a central server.",
+  "item.ai-freebuff.desc": "Free AI coding agent in the terminal (installed with npm): reads code, edits files and runs commands. Also available at freebuff.com (desktop, browser and mobile)."
 }

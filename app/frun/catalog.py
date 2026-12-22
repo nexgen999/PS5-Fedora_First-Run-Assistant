@@ -1430,6 +1430,12 @@ systemctl enable --now docker 2>/dev/null || true
 docker run -d --name open-webui --restart=always -p 3000:8080 \
     -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main >/dev/null
 """
+FREEBUFF_SCRIPT = r"""
+set -e
+dnf install -y nodejs npm
+npm install -g freebuff
+"""
+_register(_item("ai-freebuff", "Freebuff", "applications-science-symbolic", (Step(shell=FREEBUFF_SCRIPT, root=True),)))
 _register(_item("ai-ollama", "Ollama", "applications-science-symbolic", (Step(shell=OLLAMA_SCRIPT, root=True),)))
 _register(
     _item(

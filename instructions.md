@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.1` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.2` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -58,7 +58,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 
 ## 3. Conventions
 
-- Langue du code et des commentaires : français. Interface : FR et EN via `T("clé")`.
+- Langue du code et des commentaires : français. Interface multilingue (38 langues, repli anglais) via `T("clé")`.
 - Aucune dépendance hors Fedora : Python 3, PyGObject, GTK4, Libadwaita, `dnf`,
   `flatpak`, `pkexec`, `curl`. Pas de pip.
 - Chaque commande d'installation est visible dans le terminal (`$ …`).
@@ -74,12 +74,12 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.3.1)
+  version.txt                version (0.3.2)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
                              playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
                              system-manager.png (icônes des dépôts), nexgen999.jpg (avatar GitHub)
-  langs/fr.json, en.json     traductions (clé → texte)
+  langs/*.json               traductions (38 langues, clé → texte)
   frun/
     __main__.py              entrée « python3 -m frun »
     app.py                   Adw.Application, options --version/--autostart/--page/--no-update,
@@ -302,6 +302,7 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 ## 8. Vérifications faites
 
 - v0.3.1 : 41 pages, 235 éléments ; test GTK Broadway → `RESULT PASS`
+- v0.3.2 : 41 pages, 255 éléments, Freebuff, 38 langues, all-apps.md
   (278 vérifications : ordre docker 32 / podman 33 / webserver 34 /
   syscomponents 35, page Podman avec Pods, Gradia/Pinta, FileZilla/Termius/
   SSH Studio/SSH Pilot, AppImage Pool/AppEditor/Ashy Terminal/Web Apps, absence

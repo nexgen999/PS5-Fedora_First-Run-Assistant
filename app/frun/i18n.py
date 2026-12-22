@@ -1,4 +1,4 @@
-"""Traductions FR/EN avec repli automatique sur l'anglais.
+"""Traductions multilingues avec repli automatique sur l'anglais.
 
 Les textes sont dans ``app/langs/<code>.json``. Ajouter une langue revient à
 créer un fichier ``<code>.json`` et à l'inscrire dans ``LANG_NAMES``.
@@ -12,7 +12,46 @@ from typing import Any
 from . import paths
 
 LANG = "fr"
-LANG_NAMES = {"fr": "Français", "en": "English"}
+LANG_NAMES = {
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português",
+    "ru": "Русский",
+    "uk": "Українська",
+    "pl": "Polski",
+    "nl": "Nederlands",
+    "ro": "Română",
+    "el": "Ελληνικά",
+    "tr": "Türkçe",
+    "ar": "العربية",
+    "ar-ma": "العربية المغربية",
+    "he": "עברית",
+    "fa": "فارسی",
+    "ur": "اردو",
+    "hi": "हिन्दी",
+    "bn": "বাংলা",
+    "mr": "मराठी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "gu": "ગુજરાતી",
+    "kn": "ಕನ್ನಡ",
+    "pa": "ਪੰਜਾਬੀ",
+    "zh-cn": "简体中文",
+    "zh-tw": "繁體中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "vi": "Tiếng Việt",
+    "th": "ไทย",
+    "id": "Bahasa Indonesia",
+    "ms": "Bahasa Melayu",
+    "tl": "Filipino",
+    "sw": "Kiswahili",
+    "ha": "Hausa",
+    "am": "አማርኛ",
+}
 _CACHE: dict[str, dict[str, str]] = {}
 
 

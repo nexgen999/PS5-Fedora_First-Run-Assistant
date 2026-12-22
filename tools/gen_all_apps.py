@@ -77,6 +77,11 @@ URLS = {
     "ge-vkbasalt": ["https://github.com/ntcompatible/vkBasalt"],
     "ai-ollama": ["https://ollama.com"],
     "ai-openwebui": ["https://github.com/open-webui/open-webui", "https://ghcr.io/open-webui/open-webui"],
+    "ai-freebuff": [
+        "https://freebuff.com",
+        "https://github.com/CodebuffAI/freebuff",
+        "https://docs.freebuff.page/install",
+    ],
     "str-streamlink": ["https://streamlink.github.io"],
     "virt-virtmanager": ["https://virt-manager.org"],
     "virt-virtualbox": ["https://www.virtualbox.org"],
@@ -532,6 +537,14 @@ def main() -> None:
         f"**{len(pages)} pages**, **{total_items} éléments sélectionnables** (dont `repo-refresh`, "
         "interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format "
         "(RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe."
+    )
+    out.append("")
+    out.append(
+        "L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, "
+        "polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, "
+        "tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, "
+        "thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : "
+        "`app/langs/<code>.json` et `app/frun/i18n.py`."
     )
     out.append("")
     out.append("## Légende")

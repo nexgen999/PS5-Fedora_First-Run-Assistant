@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.1-3C6EB4" alt="Version 0.3.1">
+  <img src="https://img.shields.io/badge/version-0.3.2-3C6EB4" alt="Version 0.3.2">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -32,6 +32,7 @@
 - Deux petites icônes dans la barre de titre : **vérifier les mises à jour** et **lire le changelog** (dans la fenêtre principale, avec un bouton **Retour** ; en français ou en anglais selon la langue de l'interface).
 - Dernière page : récapitulatif, case **« Ne plus afficher au démarrage »**, bouton **« Relancer le setup »** et bouton **« Désinstaller l'application »**.
 - **Pages modulaires** : chaque page est un fichier avec son numéro d'ordre (`ORDER`), facile à réordonner, masquer ou compléter.
+- **38 langues** dans l'interface (repli automatique sur l'anglais) et documentation complète de toutes les pages et applications dans [`all-apps.md`](all-apps.md).
 
 ## Aperçu
 
@@ -106,7 +107,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | Ordre | Page | Éléments proposés |
 | --- | --- | --- |
 | 10 | Accueil | Logo Fedora, message de bienvenue, version |
-| 20 | Langue | Français, English (appliquée immédiatement) |
+| 20 | Langue | 38 langues : français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa et amharique |
 | 25 | PS5 Essentiel | **ps5-linux-tools** (obligatoire), **PS5 Hardware Control** ; état vérifié à l'affichage |
 | 27 | Applications recommandées par nexgen999 | PS5 Fedora Manager, Gaming Center, System Manager |
 | 30 | Dépôts RPM et Flatpak | RPM Fusion Free / Nonfree, OpenH264, Flatpak, Flathub, Terra, negativo17, actualisation |
@@ -115,9 +116,9 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 34 | Serveur web | Micro-assistant (domaine, email, racine, reverse proxy optionnel), Apache (configuration complète), Nginx (configuration complète), LAMP, MariaDB, MySQL, PHP, phpMyAdmin, Nginx Proxy Manager (reverse proxy), Caddy, Cockpit, Webmin, Forgejo |
 | 35 | Langages et outils | Outils de compilation, Python, Node.js, pnpm, Bun, Java, Go, Rust, Ruby |
 | 40 | Bazaar | Bazaar |
-| 50 | Navigateurs | Opera, Opera GX, Firefox, Brave, Chrome, Chromium, Vivaldi |
-| 55 | Email | Thunderbird, Betterbird, Evolution, Geary, Mailspring |
-| 56 | Messagerie | Signal, Telegram, Element, Discord, Fractal, Dino, Halloy, Zoom, Slack |
+| 50 | Navigateurs | Opera, Opera GX, Firefox, LibreWolf, Brave, Chrome, Chromium, Vivaldi |
+| 55 | Email | Thunderbird, Betterbird, Evolution, Geary, Stamp, Mailspring |
+| 56 | Messagerie | Signal, Telegram, Element, Discord, Fractal, Dino, Halloy, Keet, Zoom, Slack |
 | 57 | Mots de passe | KeePassXC, Bitwarden, Proton Pass, Secrets, 1Password |
 | 58 | Réseau et VPN | Proton VPN, Mullvad, WireGuard, Tailscale, ZeroTier, Remmina, RustDesk, FileZilla, Termius, SSH Studio, SSH Pilot, Wireshark, Nmap |
 | 59 | Téléchargements | qBittorrent, Transmission, Motrix, Free Download Manager, JDownloader, aria2 |
@@ -125,14 +126,14 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 61 | Organisation et notes | Joplin, Logseq, Super Productivity, Notes, Endeavour, Calendrier GNOME, Planify |
 | 64 | Finances | GnuCash, KMyMoney |
 | 65 | Images | GIMP, Krita, Inkscape, Darktable, RawTherapee, digiKam, Shotwell, Loupe, Flameshot, Gradia, Pinta, Upscayl |
-| 68 | Audio | Amberol, Elisa, Audacious, Strawberry, Lollypop, Spotify, EasyEffects, Audacity, Ardour, LMMS |
+| 68 | Audio | Amberol, Elisa, Audacious, Strawberry, Lollypop, Spotify, EasyEffects, Audacity, Ardour, LMMS, Rufin, Shortwave, Tuner, Podcasts |
 | 72 | Vidéo | VLC, mpv, Cine, Kodi, Celluloid, HandBrake, Kdenlive, Shotcut, LosslessCut, OBS Studio, Kooha, codecs |
 | 74 | Streaming et lecture | Jellyfin Media Player, Plex, Stremio, FreeTube, Streamlink |
-| 76 | Lecture | Calibre, Foliate, Okular |
+| 76 | Lecture | RSS Guard Lite, Chaski, Calibre, Foliate, Okular |
 | 80 | Jeux | Steam (RPM ou Flatpak), Lutris (Flatpak ou AppImage), Heroic (Flatpak ou AppImage), Universe, Bottles, RetroArch |
 | 85 | Proton | ProtonUp-Qt, ProtonPlus |
 | 86 | Outils jeux vidéo | MangoHud, Goverlay, GameMode, gamescope, vkBasalt, AntiMicroX, AdwSteamGtk |
-| 88 | IA | Alpaca, Ollama, Open WebUI |
+| 88 | IA | Alpaca, OpenCode, Jan, Freebuff, Ollama, Open WebUI |
 | 90 | Développement | VSCodium, Visual Studio Code, GitHub Desktop, Git |
 | 92 | Virtualisation | GNOME Boxes, virt-manager, VirtualBox, Distrobox, Toolbox |
 | 95 | Mobile | KDE Connect, LocalSend, scrcpy, outils Android (adb/fastboot), Waydroid |
@@ -169,7 +170,7 @@ DEFAULTS = [...]
 - **Masquer** : ajouter l'identifiant dans `HIDDEN_PAGES` (`app/frun/pages/registry.py`).
 - **Sans toucher au code** : dans `~/.config/ps5-first-run/config.json` :
   `"pages": {"order": {"browsers": 45}, "hidden": ["utilities"]}`
-- **Ajouter une application** : ajouter un `Item` dans `app/frun/catalog.py` (titre, icône, étapes `Step`), puis l'inscrire dans `ITEM_IDS` de la page. Ajouter sa description dans `app/langs/fr.json` et `app/langs/en.json`.
+- **Ajouter une application** : ajouter un `Item` dans `app/frun/catalog.py` (titre, icône, étapes `Step`), puis l'inscrire dans `ITEM_IDS` de la page. Ajouter sa description dans `app/langs/fr.json` et `app/langs/en.json`, puis relancer `python3 tools/gen_all_apps.py` pour mettre à jour `all-apps.md`.
 
 ## Mise à jour automatique
 
@@ -202,7 +203,7 @@ app/
   version.txt                version affichée, comparée par l'updater
   icons/                     logo officiel Fedora, icône de l'application, icône Universe, icône PS5, icône hwcon,
                              icônes Manager / Gaming Center / System Manager, avatar nexgen999
-  langs/fr.json, en.json     traductions
+  langs/*.json               traductions (38 langues)
   changelogs/fr.md, en.md    changelog affiché dans l'application (FR / EN)
   frun/
     __main__.py              entrée « python3 -m frun »

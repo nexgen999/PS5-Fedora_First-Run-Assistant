@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.2 — 2026-12-22
+
+- **Freebuff ajouté sur la page IA** : agent de codage IA gratuit dans le terminal, installé avec `npm install -g freebuff` (Node.js et npm installés si besoin). Aussi disponible sur freebuff.com (bureau, navigateur, mobile).
+- **38 langues** dans le sélecteur de langue : français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa et amharique. Repli automatique sur l'anglais si une clé manque.
+- **Documentation complète `all-apps.md`** à la racine : toutes les pages et tous les éléments avec icône, format (RPM, Flatpak, AppImage, Docker, extension GNOME, script), liens et détail de Docker, Podman, Serveur web et Langages. Générée par `tools/gen_all_apps.py`.
+- **Applications ajoutées depuis la v0.3.1** : Stamp (Email), LibreWolf (Navigateurs), Rufin, Shortwave et Tuner (Audio), GNOME Podcasts (Audio), Authenticator et Keyguard (Mots de passe), ytDownloader et AB Download Manager (Téléchargements), Moonfin et Jellyfin Server (Streaming), OpenCode, Jan et Freebuff (IA), Upscaler (Images), Mousam (Outils du bureau), RSS Guard Lite et Chaski (Lecture), Keet (Messagerie), ClamUI avec installation automatique de ClamAV (Sécurité).
+
 ## v0.3.1 — 2026-12-21
 
 - **Composants réorganisés en plusieurs pages**, placées avant les langages : **Conteneurs Docker** (Docker CE, Portainer, Runtipi), **Conteneurs Podman** (Podman, Podman Desktop, Pods) et **Serveur web**.

@@ -1,6 +1,8 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.1**) : **41 pages**, **254 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.2**) : **41 pages**, **255 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+
+L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
 ## Légende
 
@@ -44,7 +46,7 @@ Documentation complète générée à partir du code source (version **0.3.1**) 
 | 25 | 80 | Jeux | `games` | 9 | `game-steam-rpm` |
 | 26 | 85 | Proton | `proton` | 2 | aucun |
 | 27 | 86 | Outils jeux vidéo | `gameextras` | 7 | `ge-mangohud`, `ge-gamemode` |
-| 28 | 88 | IA | `ai` | 5 | `ai-alpaca` |
+| 28 | 88 | IA | `ai` | 6 | `ai-alpaca` |
 | 29 | 90 | Développement | `coding` | 4 | `dev-vscodium` |
 | 30 | 92 | Virtualisation | `virtualization` | 5 | aucun |
 | 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect` |
@@ -4233,7 +4235,34 @@ Assistant IA local (modèles sur l'ordinateur), sans compte en ligne.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub ai.jan.Jan` (droits administrateur)
 
-#### 28.4. Ollama (`ai-ollama`)
+#### 28.4. Freebuff (`ai-freebuff`)
+
+icône système GNOME `applications-science-symbolic`
+
+Agent de codage IA gratuit dans le terminal (installation par npm) : lit le code, modifie les fichiers et exécute les commandes. Aussi disponible sur freebuff.com (bureau, navigateur et mobile).
+
+- **Format / type d'installation** : RPM (script d'installation)
+- **Sélection par défaut** : non (optionnel)
+- **Identifiant interne** : `ai-freebuff`
+- **Liens** : Site ou code source : <https://freebuff.com> ; Site ou code source : <https://github.com/CodebuffAI/freebuff> ; Site ou code source : <https://docs.freebuff.page/install>
+
+**Installation exécutée par le setup :**
+
+1. Script shell (droits administrateur)
+   - Paquets RPM (dnf) : `nodejs`, `npm`
+
+<details>
+<summary>Script complet</summary>
+
+```bash
+set -e
+dnf install -y nodejs npm
+npm install -g freebuff
+```
+
+</details>
+
+#### 28.5. Ollama (`ai-ollama`)
 
 icône système GNOME `applications-science-symbolic`
 
@@ -4258,7 +4287,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 </details>
 
-#### 28.5. Open WebUI (`ai-openwebui`)
+#### 28.6. Open WebUI (`ai-openwebui`)
 
 icône système GNOME `applications-science-symbolic`
 
