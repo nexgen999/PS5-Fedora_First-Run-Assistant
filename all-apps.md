@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.4**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.5**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 

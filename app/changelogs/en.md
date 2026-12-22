@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.5 — 2026-12-22
+
+- **Final verification page**: summary (installed applications, enabled systemd services, disk space), expandable "Installed" and "Not installed" lists (with each application's status), and a Docker + Podman check.
+- **Update and cleanup before reboot**: checkbox and "Run" button on the verification page. Runs `dnf upgrade --refresh`, `dnf autoremove`, `dnf clean packages`, `flatpak uninstall --unused` and `podman image prune` / `docker image prune` when present. The result is shown in the log; rebooting stays separate.
+- **Conflict detection before installation**: port already in use (3000, 8080, 9443…), existing Docker/Podman container, Docker and Podman both installed. A dialog asks for confirmation before continuing.
+- **Crash recovery**: each successful application is saved to the configuration right away, and remaining items are kept. On the next launch, a banner offers "Resume".
+- **Translations**: 30 new keys in the 38 languages (491 keys per file). Automatic translation, not reviewed.
+- **Documentation**: `all-apps.md` regenerated.
+
 ## v0.3.4 — 2026-12-22
 
 - **Open WebUI (Podman)** added to the AI page, next to the Docker version: installation from the PS5 Fedora guide (`podman pull ghcr.io/open-webui/open-webui:main`, `open-webui` container with `--network=host`, `open-webui` volume, `--restart always`, `podman-restart.service` enabled). Interface at `http://localhost:8080`.

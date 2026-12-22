@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.5 — 2026-12-22
+
+- **Page de vérification finale** : résumé (applications installées, services systemd activés, espace disque), listes dépliables « Installées » et « Non installées » (avec le statut de chaque application), et contrôle Docker + Podman ensemble.
+- **Mise à jour et nettoyage avant redémarrage** : case à cocher et bouton « Lancer » sur la page de vérification. Exécute `dnf upgrade --refresh`, `dnf autoremove`, `dnf clean packages`, `flatpak uninstall --unused` et `podman image prune` / `docker image prune` si présents. Le résultat s'affiche dans le journal ; le redémarrage reste séparé.
+- **Détection des conflits avant installation** : port déjà utilisé (3000, 8080, 9443…), conteneur Docker/Podman existant, Docker et Podman installés ensemble. Une fenêtre demande l'accord avant de continuer.
+- **Reprise après crash** : chaque application réussie est enregistrée tout de suite dans la configuration, et les éléments restants sont conservés. Au prochain lancement, un bandeau propose « Reprendre ».
+- **Traductions** : 30 nouvelles clés dans les 38 langues (491 clés par fichier). Traduction automatique, non relue.
+- **Documentation** : `all-apps.md` régénéré.
+
 ## v0.3.4 — 2026-12-22
 
 - **Open WebUI (Podman)** ajouté sur la page IA, à côté de la version Docker : installation du guide PS5 Fedora (`podman pull ghcr.io/open-webui/open-webui:main`, conteneur `open-webui` en `--network=host`, volume `open-webui`, `--restart always`, service `podman-restart.service` activé). Interface sur `http://localhost:8080`.

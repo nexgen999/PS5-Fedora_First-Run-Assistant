@@ -11,7 +11,7 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import catalog, i18n, paths, runner as runner_module, updater  # noqa: E402
+from . import catalog, cleanup, conflicts, i18n, paths, runner as runner_module, updater  # noqa: E402
 from .i18n import T  # noqa: E402
 from .pages import base as page_base  # noqa: E402
 from .pages import registry  # noqa: E402
@@ -76,6 +76,7 @@ class WizardWindow(Adw.ApplicationWindow):
         self.install_running = False
         self.install_done = False
         self.install_is_uninstall = False
+        self.install_track = True
         self.changelog_origin = ""
         self.runner: runner_module.Runner | None = None
         self.updating = False
@@ -121,6 +122,7 @@ class WizardWindow(Adw.ApplicationWindow):
         ids = [module.ID for module in self.pages]
         target = start_page if start_page in ids else (ids[0] if ids else "welcome")
         self.go_to(target, initial=True)
+        self._show_resume_banner()
 
         self.connect("close-request", self._on_close)
         if self.update_enabled:
@@ -135,6 +137,15 @@ class WizardWindow(Adw.ApplicationWindow):
             self.root.remove(child)
 
         self.root.append(self.header)
+
+        # Bandeau de reprise après une installation interrompue (crash, arrêt).
+        self.resume_banner = Adw.Banner(title="", button_label=T("resume.action"))
+        try:
+            self.resume_banner.set_revealed(False)
+        except AttributeError:
+            pass
+        self.resume_banner.connect("button-clicked", lambda *_: self._resume_pending())
+        self.root.append(self.resume_banner)
 
         # Bandeau discret pour la mise à jour automatique.
         self.banner_label = page_base.label("", "frun-step-label", xalign=0.5, wrap=True)
@@ -352,6 +363,10 @@ class WizardWindow(Adw.ApplicationWindow):
         items = module.collect(self) if hasattr(module, "collect") else []
         if items:
             after = self.next_page_id() or self.current_id
+            found = conflicts.detect(items)
+            if found:
+                self._confirm_conflicts(found, module.ID, items, after)
+                return
             self.start_install(module.ID, items, after)
             return
         nxt = self.next_page_id()
@@ -409,12 +424,91 @@ class WizardWindow(Adw.ApplicationWindow):
 
     # ------------------------------------------------------------------ installation
 
-    def start_install(self, origin_id: str, items: list[catalog.Item], after_page_id: str) -> None:
+    # ------------------------------------------------------------------ conflits
+
+    def _confirm_conflicts(self, found: list[conflicts.Conflict], origin_id: str, items, after_page_id: str) -> None:
+        """Affiche les conflits détectés et demande l'accord avant de continuer."""
+        lines: list[str] = []
+        for conflict in found:
+            if conflict.kind == "port":
+                lines.append(T("conflict.port", port=conflict.detail, title=conflict.data))
+            elif conflict.kind == "container":
+                lines.append(T("conflict.container", name=conflict.detail, title=conflict.data))
+            else:
+                lines.append(T("conflict.engines"))
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(T("conflict.title"))
+        dialog.set_body(T("conflict.body", count=len(found)) + "\n\n" + "\n".join(f"• {l}" for l in lines))
+        dialog.add_response("cancel", T("common.cancel"))
+        dialog.add_response("continue", T("conflict.continue"))
+        dialog.set_response_appearance("continue", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+
+        def on_response(_dialog, response: str) -> None:
+            if response == "continue":
+                self.start_install(origin_id, items, after_page_id)
+
+        dialog.connect("response", on_response)
+        dialog.present(self)
+
+    # ------------------------------------------------------------------ reprise
+
+    def _pending_ids(self) -> list[str]:
+        raw = self.config.get("pending")
+        if not isinstance(raw, list):
+            return []
+        return [str(x) for x in raw if str(x) in catalog.ITEMS]
+
+    def _show_resume_banner(self) -> None:
+        pending = self._pending_ids()
+        if not pending:
+            return
+        try:
+            self.resume_banner.set_title(T("resume.found", count=len(pending)))
+            self.resume_banner.set_revealed(True)
+        except AttributeError:
+            pass
+
+    def _resume_pending(self) -> None:
+        if self.install_running or self.updating:
+            return
+        pending = self._pending_ids()
+        if not pending:
+            try:
+                self.resume_banner.set_revealed(False)
+            except AttributeError:
+                pass
+            return
+        items = [catalog.ITEMS[item_id] for item_id in pending]
+        origin = self.current_id if self.current_id in [m.ID for m in self.pages] else "welcome"
+        after = self.next_page_id() or "verify"
+        self.start_install(origin, items, after)
+
+    def start_install(
+        self,
+        origin_id: str,
+        items: list[catalog.Item],
+        after_page_id: str,
+        *,
+        continue_on_error: bool = False,
+        track: bool = True,
+    ) -> None:
         self.install_origin = origin_id
         self.install_after = after_page_id
         self.install_is_uninstall = False
+        self.install_track = track
         self.install_running = True
         self.install_done = False
+
+        # Reprise après crash : les éléments du lot sont notés comme en attente.
+        if track:
+            self.config["pending"] = [item.id for item in items]
+            paths.save_config(self.config)
+        try:
+            self.resume_banner.set_revealed(False)
+        except AttributeError:
+            pass
 
         self.terminal.clear()
         self.terminal.set_status(T("install.running"))
@@ -438,8 +532,22 @@ class WizardWindow(Adw.ApplicationWindow):
                 self._install_progress, done, total_steps
             ),
             on_done=lambda result: GLib.idle_add(self._install_done, result),
+            on_item=lambda item_id, ok: GLib.idle_add(self._install_item_done, item_id, ok),
+            continue_on_error=continue_on_error,
         )
         self.runner.start(items)
+
+    def start_cleanup(self) -> None:
+        """Mise à jour du système et nettoyage, depuis la page de vérification."""
+        if self.install_running or self.updating:
+            return
+        self.start_install(
+            "verify",
+            [cleanup.cleanup_item()],
+            "verify",
+            continue_on_error=True,
+            track=False,
+        )
 
     def _install_log(self, text: str, kind: str) -> bool:
         self.terminal.log(text, kind)
@@ -454,26 +562,57 @@ class WizardWindow(Adw.ApplicationWindow):
         self.step_label.set_text(text)
         return False
 
+    def _install_item_done(self, item_id: str, ok: bool) -> bool:
+        """Enregistre immédiatement chaque élément réussi (reprise après crash)."""
+        if not self.install_track or self.install_is_uninstall:
+            return False
+        installed = [str(x) for x in (self.config.get("installed") or [])]
+        pending = [str(x) for x in (self.config.get("pending") or [])]
+        if ok:
+            if item_id not in installed:
+                installed.append(item_id)
+            if item_id in pending:
+                pending.remove(item_id)
+        self.config["installed"] = installed
+        self.config["pending"] = pending
+        paths.save_config(self.config)
+        return False
+
     def _install_done(self, result: runner_module.RunResult) -> bool:
         self.install_running = False
         self.install_done = True
         self.back_button.set_sensitive(True)
         self.next_button.set_sensitive(not self.updating)
 
-        installed = [str(x) for x in (self.config.get("installed") or [])]
-        for item_id in getattr(result, "succeeded", []):
-            if item_id not in installed:
-                installed.append(item_id)
-        self.config["installed"] = installed
-        paths.save_config(self.config)
+        if self.install_track and not self.install_is_uninstall:
+            installed = [str(x) for x in (self.config.get("installed") or [])]
+            for item_id in getattr(result, "succeeded", []):
+                if item_id not in installed:
+                    installed.append(item_id)
+            self.config["installed"] = installed
+            pending = [
+                str(x) for x in (self.config.get("pending") or []) if str(x) not in installed
+            ]
+            self.config["pending"] = pending
+            paths.save_config(self.config)
+            if pending:
+                self._show_resume_banner()
 
         if result.ok:
             self.terminal.set_progress(1.0)
-            self.terminal.set_status(T("install.completed"))
-            paths.append_log(T("install.completed"))
-            self.toast(T("install.completed_toast"))
+            if self.install_track:
+                self.terminal.set_status(T("install.completed"))
+                paths.append_log(T("install.completed"))
+                self.toast(T("install.completed_toast"))
+            else:
+                self.terminal.set_status(T("verify.cleanup_done"))
+                paths.append_log(T("verify.cleanup_done"))
+                self.toast(T("verify.cleanup_done"))
         else:
-            message = T("install.failed", count=len(result.failed))
+            if self.install_track:
+                message = T("install.failed", count=len(result.failed))
+            else:
+                message = T("verify.cleanup_failed")
             self.terminal.log(message, "err")
             self.terminal.set_status(message)
             paths.append_log(message)
@@ -605,6 +744,7 @@ class WizardWindow(Adw.ApplicationWindow):
         self.install_origin = module.ID if module is not None else "finish"
         self.install_after = ""
         self.install_is_uninstall = True
+        self.install_track = False
         self.install_running = True
         self.install_done = False
 

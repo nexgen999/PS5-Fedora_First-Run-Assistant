@@ -37,6 +37,7 @@ class Item:
     desc_key: str = ""
     badge_key: str = ""
     flathub: str = ""
+    ports: tuple[int, ...] = ()
 
     def display_title(self) -> str:
         return T(self.title_key) if self.title_key else self.title
@@ -75,6 +76,7 @@ def _item(
     desc_key: str = "",
     badge_key: str = "",
     flathub: str = "",
+    ports: tuple[int, ...] = (),
 ) -> Item:
     return Item(
         id=item_id,
@@ -85,6 +87,7 @@ def _item(
         desc_key=desc_key or f"item.{item_id}.desc",
         badge_key=badge_key,
         flathub=flathub,
+        ports=ports,
     )
 
 
@@ -1511,6 +1514,7 @@ _register(
         "Open WebUI (Podman)",
         "applications-science-symbolic",
         (Step(shell=OPENWEBUI_PODMAN_SCRIPT, root=True),),
+        ports=(8080,),
     )
 )
 

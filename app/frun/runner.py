@@ -14,6 +14,7 @@ from .catalog import Item, Step
 LogFn = Callable[[str, str], None]
 ProgressFn = Callable[[int, int], None]
 DoneFn = Callable[["RunResult"], None]
+ItemDoneFn = Callable[[str, bool], None]
 
 
 def elevation_prefix() -> list[str]:
@@ -94,10 +95,14 @@ class Runner:
         on_log: LogFn,
         on_progress: ProgressFn,
         on_done: DoneFn,
+        on_item: ItemDoneFn | None = None,
+        continue_on_error: bool = False,
     ) -> None:
         self.on_log = on_log
         self.on_progress = on_progress
         self.on_done = on_done
+        self.on_item = on_item
+        self.continue_on_error = continue_on_error
         self.cancelled = False
         self._thread: threading.Thread | None = None
 
@@ -135,7 +140,7 @@ class Runner:
                     item_ok = False
                     self.on_log(f"✗ échec (code {code})", "err")
                 self.on_progress(done, total)
-                if code != 0:
+                if code != 0 and not self.continue_on_error:
                     break
             if item_ok:
                 result.succeeded.append(item.id)
@@ -147,6 +152,10 @@ class Runner:
                     f"Échec pour : {title}",
                     "err",
                 )
+            # Prévenir tout de suite la fenêtre : un élément réussi est
+            # enregistré dans la configuration sans attendre la fin du lot.
+            if self.on_item is not None:
+                self.on_item(item.id, item_ok)
         if total == 0:
             self.on_progress(1, 1)
         self.on_done(result)
