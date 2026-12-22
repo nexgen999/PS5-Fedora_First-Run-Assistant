@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,11 @@ from . import net, paths, runner
 from .i18n import _L
 
 VERSION_URL = f"{paths.RAW_BASE}/app/version.txt"
+# API GitHub : contenu non mis en cache (raw.githubusercontent.com garde un cache
+# de 5 minutes), utile juste après une publication.
+VERSION_API_URL = (
+    f"https://api.github.com/repos/{paths.REPO_SLUG}/contents/app/version.txt"
+)
 LogFn = Callable[[str, str], None]
 
 
@@ -47,6 +53,24 @@ def _release_version(release: dict | None) -> str:
     return tag.lstrip("vV") if tag[:1] in ("v", "V") else ""
 
 
+def _branch_version() -> str:
+    """Version de la branche main : fichier brut et API GitHub (la plus récente)."""
+    candidates: list[str] = []
+    try:
+        candidates.append(net.fetch_text(VERSION_URL).strip())
+    except net.NetError:
+        pass
+    try:
+        data = net.fetch_json(VERSION_API_URL)
+        if isinstance(data, dict) and data.get("content"):
+            decoded = base64.b64decode(str(data["content"])).decode("utf-8", errors="replace")
+            candidates.append(decoded.strip())
+    except (net.NetError, ValueError):
+        pass
+    valid = [value for value in candidates if value]
+    return max(valid, key=parse_version) if valid else ""
+
+
 def check() -> AppUpdate:
     """Compare la version installée à la dernière version publiée."""
     release: dict | None = None
@@ -60,10 +84,7 @@ def check() -> AppUpdate:
     notes_url = str((release or {}).get("html_url") or "")
 
     # La branche main peut être en avance sur la dernière release.
-    try:
-        branch = net.fetch_text(VERSION_URL).strip()
-    except net.NetError:
-        branch = ""
+    branch = _branch_version()
     if parse_version(branch) > parse_version(version):
         version = branch
         notes_url = f"{paths.REPO_URL}/blob/{paths.BRANCH}/CHANGELOG.md"
