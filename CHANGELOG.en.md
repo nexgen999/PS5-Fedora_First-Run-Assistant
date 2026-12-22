@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.8 — 2026-12-22
+
+- **“Recommended” badges removed** for Signal, qBittorrent, LibreOffice, GIMP, VLC, OBS Studio and Alpaca (not requested).
+- **Multimedia codecs**: show “RPM Fusion required” again in addition to “Recommended” (an item can now have two badges).
+- **GNOME**: Wardrobe gets the “Recommended” badge without being preselected; GNOME Shell extensions stay preselected.
+- **Desktop tools**: Extension Manager, AppImage Pool, Web Apps and Ignition (new, `io.github.flattool.Ignition`) are recommended and preselected; Flatseal and Ashy Terminal stay recommended without being preselected.
+- **Following pages** (accessibility, devices and hardware, security and privacy, backup and sync, maintenance and updates): no recommendation and no preselection (Cryptomator and Pika Backup badges removed; printers, Pika Backup and dnf-automatic no longer preselected).
+- **Translations**: new `item.util-ignition.desc` key in the 38 languages (machine translation, not reviewed).
+- **Documentation**: `all-apps.md` regenerated.
+
 ## v0.3.7 — 2026-12-22
 
 - **Preselection and “Recommended” badges revised**:

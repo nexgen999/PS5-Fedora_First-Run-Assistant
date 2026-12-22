@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Kelola izin aplikasi Flatpak.",
   "item.util-extension-manager.desc": "Telusuri dan pasang ekstensi untuk GNOME.",
   "item.util-warehouse.desc": "Kelola aplikasi Flatpak, data dan pengaturannya.",
+  "item.util-ignition.desc": "Menambah, mengedit, dan menonaktifkan aplikasi yang diluncurkan saat sesi startup.",
   "item.util-gearlever.desc": "Integrasikan dan kelola aplikasi AppImage dengan mudah.",
   "item.util-missioncenter.desc": "Pantau penggunaan CPU, memori, disk, dan jaringan.",
   "links.group_ps5": "Repositori GitHub PS5 Fedora (nexgen999)",

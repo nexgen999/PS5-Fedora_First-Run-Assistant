@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak பயன்பாட்டு அனுமதிகளை நிர்வகிக்கவும்.",
   "item.util-extension-manager.desc": "GNOMEக்கான நீட்டிப்புகளை உலாவவும் நிறுவவும்.",
   "item.util-warehouse.desc": "Flatpak பயன்பாடுகள், அவற்றின் தரவு மற்றும் அமைப்புகளை நிர்வகிக்கவும்.",
+  "item.util-ignition.desc": "அமர்வு தொடக்கத்தில் தொடங்கப்பட்ட பயன்பாடுகளைச் சேர்க்கவும், திருத்தவும் மற்றும் முடக்கவும்.",
   "item.util-gearlever.desc": "AppImage பயன்பாடுகளை எளிதாக ஒருங்கிணைத்து நிர்வகிக்கவும்.",
   "item.util-missioncenter.desc": "CPU, நினைவகம், வட்டு மற்றும் நெட்வொர்க் பயன்பாடு ஆகியவற்றைக் கண்காணிக்கவும்.",
   "links.group_ps5": "GitHub களஞ்சியங்கள் PS5 Fedora (nexgen999)",

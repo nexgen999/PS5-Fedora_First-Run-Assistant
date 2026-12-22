@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak యాప్ అనుమతులను నిర్వహించండి.",
   "item.util-extension-manager.desc": "గ్నోమ్ కోసం పొడిగింపులను బ్రౌజ్ చేయండి మరియు ఇన్‌స్టాల్ చేయండి.",
   "item.util-warehouse.desc": "Flatpak యాప్‌లు, వాటి డేటా మరియు సెట్టింగ్‌లను నిర్వహించండి.",
+  "item.util-ignition.desc": "సెషన్ ప్రారంభంలో ప్రారంభించబడిన అప్లికేషన్‌లను జోడించండి, సవరించండి మరియు నిలిపివేయండి.",
   "item.util-gearlever.desc": "AppImage యాప్‌లను సులభంగా ఇంటిగ్రేట్ చేయండి మరియు నిర్వహించండి.",
   "item.util-missioncenter.desc": "CPU, మెమరీ, డిస్క్ మరియు నెట్‌వర్క్ వినియోగాన్ని పర్యవేక్షించండి.",
   "links.group_ps5": "GitHub రిపోజిటరీలు PS5 Fedora (nexgen999)",

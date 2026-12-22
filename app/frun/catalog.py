@@ -36,6 +36,7 @@ class Item:
     title_key: str = ""
     desc_key: str = ""
     badge_key: str = ""
+    extra_badge_key: str = ""
     flathub: str = ""
     ports: tuple[int, ...] = ()
 
@@ -75,6 +76,7 @@ def _item(
     title_key: str = "",
     desc_key: str = "",
     badge_key: str = "",
+    extra_badge_key: str = "",
     flathub: str = "",
     ports: tuple[int, ...] = (),
 ) -> Item:
@@ -86,6 +88,7 @@ def _item(
         title_key=title_key,
         desc_key=desc_key or f"item.{item_id}.desc",
         badge_key=badge_key,
+        extra_badge_key=extra_badge_key,
         flathub=flathub,
         ports=ports,
     )
@@ -539,7 +542,6 @@ _register(
         "office-libreoffice",
         "LibreOffice",
         "org.libreoffice.LibreOffice",
-        badge_key="badge.recommended",
     )
 )
 _register(
@@ -593,9 +595,7 @@ _register(
         badge_key="badge.recommended",
     )
 )
-_register(
-    _flatpak_item("media-vlc", "VLC", "org.videolan.VLC", badge_key="badge.recommended")
-)
+_register(_flatpak_item("media-vlc", "VLC", "org.videolan.VLC"))
 _register(
     _flatpak_item(
         "media-cine",
@@ -613,6 +613,7 @@ _register(
         (Step(shell=CODECS_SCRIPT, root=True),),
         title_key="item.media-codecs.title",
         badge_key="badge.recommended",
+        extra_badge_key="badge.needs_rpmfusion",
     )
 )
 
@@ -730,6 +731,7 @@ _register(
         "Extension Manager",
         "com.mattjakeman.ExtensionManager",
         desc_key="item.util-extension-manager.desc",
+        badge_key="badge.recommended",
     )
 )
 _register(
@@ -738,6 +740,14 @@ _register(
         "Warehouse",
         "io.github.flattool.Warehouse",
         desc_key="item.util-warehouse.desc",
+    )
+)
+_register(
+    _flatpak_item(
+        "util-ignition",
+        "Ignition",
+        "io.github.flattool.Ignition",
+        badge_key="badge.recommended",
     )
 )
 _register(
@@ -1313,7 +1323,7 @@ _register_flatpaks(
         ("mail-protonmail", "Proton Mail", "me.proton.Mail", ""),
         ("mail-protonbridge", "Proton Mail Bridge", "ch.protonmail.protonmail-bridge", ""),
         # Messagerie
-        ("msg-signal", "Signal", "org.signal.Signal", "badge.recommended"),
+        ("msg-signal", "Signal", "org.signal.Signal", ""),
         ("msg-telegram", "Telegram", "org.telegram.desktop", ""),
         ("msg-element", "Element", "im.riot.Riot", ""),
         ("msg-discord", "Discord", "com.discordapp.Discord", "badge.recommended"),
@@ -1343,7 +1353,7 @@ _register_flatpaks(
         ("net-sshpilot", "SSH Pilot", "io.github.mfat.sshpilot", ""),
         ("net-wireshark", "Wireshark", "org.wireshark.Wireshark", ""),
         # Téléchargements
-        ("dl-qbittorrent", "qBittorrent", "org.qbittorrent.qBittorrent", "badge.recommended"),
+        ("dl-qbittorrent", "qBittorrent", "org.qbittorrent.qBittorrent", ""),
         ("dl-transmission", "Transmission", "com.transmissionbt.Transmission", ""),
         ("dl-motrix", "Motrix", "net.agalwood.Motrix", ""),
         ("dl-fdm", "Free Download Manager", "org.freedownloadmanager.Manager", ""),
@@ -1363,7 +1373,7 @@ _register_flatpaks(
         ("fin-gnucash", "GnuCash", "org.gnucash.GnuCash", ""),
         ("fin-kmymoney", "KMyMoney", "org.kde.kmymoney", ""),
         # Images
-        ("img-gimp", "GIMP", "org.gimp.GIMP", "badge.recommended"),
+        ("img-gimp", "GIMP", "org.gimp.GIMP", ""),
         ("img-krita", "Krita", "org.kde.krita", ""),
         ("img-inkscape", "Inkscape", "org.inkscape.Inkscape", ""),
         ("img-darktable", "Darktable", "org.darktable.Darktable", ""),
@@ -1396,7 +1406,7 @@ _register_flatpaks(
         ("vid-kdenlive", "Kdenlive", "org.kde.kdenlive", ""),
         ("vid-shotcut", "Shotcut", "org.shotcut.Shotcut", ""),
         ("vid-losslesscut", "LosslessCut", "no.mifi.losslesscut", ""),
-        ("vid-obs", "OBS Studio", "com.obsproject.Studio", "badge.recommended"),
+        ("vid-obs", "OBS Studio", "com.obsproject.Studio", ""),
         ("vid-kooha", "Kooha", "io.github.seadve.Kooha", "badge.recommended"),
         # Streaming et lecture
         ("str-jellyfin", "Jellyfin Media Player", "com.github.iwalton3.jellyfin-media-player", ""),
@@ -1415,7 +1425,7 @@ _register_flatpaks(
         ("ge-antimicrox", "AntiMicroX", "io.github.antimicrox.antimicrox", ""),
         ("ge-adwsteam", "AdwSteamGtk", "io.github.Foldex.AdwSteamGtk", ""),
         # IA
-        ("ai-alpaca", "Alpaca", "com.jeffser.Alpaca", "badge.recommended"),
+        ("ai-alpaca", "Alpaca", "com.jeffser.Alpaca", ""),
         ("ai-opencode", "OpenCode", "ai.opencode.opencode", ""),
         ("ai-jan", "Jan", "ai.jan.Jan", ""),
         # Virtualisation
@@ -1423,24 +1433,24 @@ _register_flatpaks(
         # Mobile
         ("mob-localsend", "LocalSend", "org.localsend.localsend_app", "badge.recommended"),
         # Outils du bureau
-        ("util-appimagepool", "AppImage Pool", "io.github.prateekmedia.appimagepool", ""),
+        ("util-appimagepool", "AppImage Pool", "io.github.prateekmedia.appimagepool", "badge.recommended"),
         ("util-appeditor", "AppEditor", "com.github.donadigo.appeditor", ""),
-        ("util-ashyterm", "Ashy Terminal", "org.communitybig.ashyterm", ""),
-        ("util-webapps", "Web Apps", "net.codelogistics.webapps", ""),
+        ("util-ashyterm", "Ashy Terminal", "org.communitybig.ashyterm", "badge.recommended"),
+        ("util-webapps", "Web Apps", "net.codelogistics.webapps", "badge.recommended"),
         ("util-mousam", "Mousam", "io.github.amit9838.mousam", ""),
         # Personnalisation GNOME
         ("gn-dconf", "dconf Editor", "ca.desrt.dconf-editor", ""),
-        ("gn-wardrobe", "Wardrobe", "io.github.swordpuffin.wardrobe", ""),
+        ("gn-wardrobe", "Wardrobe", "io.github.swordpuffin.wardrobe", "badge.recommended"),
         # Périphériques
         ("hw-cheese", "Cheese (webcam)", "org.gnome.Cheese", ""),
         ("hw-openrgb", "OpenRGB", "org.openrgb.OpenRGB", ""),
         # Sécurité
-        ("sec-cryptomator", "Cryptomator", "org.cryptomator.Cryptomator", "badge.recommended"),
+        ("sec-cryptomator", "Cryptomator", "org.cryptomator.Cryptomator", ""),
         ("sec-kleopatra", "Kleopatra (GnuPG)", "org.kde.kleopatra", ""),
         ("sec-tor", "Tor Browser", "org.torproject.torbrowser-launcher", ""),
         ("sec-onionshare", "OnionShare", "org.onionshare.OnionShare", ""),
         # Sauvegarde
-        ("bak-pika", "Pika Backup", "org.gnome.World.PikaBackup", "badge.recommended"),
+        ("bak-pika", "Pika Backup", "org.gnome.World.PikaBackup", ""),
         ("bak-vorta", "Vorta", "com.borgbase.Vorta", ""),
         ("bak-syncthing", "Syncthing", "me.kozec.syncthingtk", ""),
         ("bak-nextcloud", "Nextcloud Desktop", "com.nextcloud.desktopclient.nextcloud", ""),

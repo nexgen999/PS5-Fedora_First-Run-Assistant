@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "የFlatpak መተግበሪያ ፈቃዶችን ያስተዳድሩ።",
   "item.util-extension-manager.desc": "ለ GNOME ቅጥያዎችን ያስሱ እና ይጫኑ።",
   "item.util-warehouse.desc": "Flatpak መተግበሪያዎችን፣ ውሂባቸውን እና ቅንብሮቻቸውን ያስተዳድሩ።",
+  "item.util-ignition.desc": "በክፍለ-ጊዜ ጅምር ላይ የተጀመሩ መተግበሪያዎችን ያክሉ፣ ያርትዑ እና ያሰናክሉ።",
   "item.util-gearlever.desc": "የAppImage መተግበሪያዎችን በቀላሉ ያዋህዱ እና ያስተዳድሩ።",
   "item.util-missioncenter.desc": "ሲፒዩ፣ ማህደረ ትውስታ፣ ዲስክ እና የአውታረ መረብ አጠቃቀምን ይቆጣጠሩ።",
   "links.group_ps5": "የ GitHub ማከማቻዎች PS5 Fedora (nexgen999)",

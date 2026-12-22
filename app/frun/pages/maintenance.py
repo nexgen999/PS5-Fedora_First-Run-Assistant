@@ -10,7 +10,7 @@ TITLE_KEY = "page.maintenance.title"
 HIDE_NAV = False
 
 ITEM_IDS = ["mnt-dnfauto", "mnt-flatpak", "mnt-bleachbit", "mnt-trim"]
-DEFAULTS = ["mnt-dnfauto"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

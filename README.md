@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.3.7-3C6EB4" alt="Version 0.3.7">
+  <img src="https://img.shields.io/badge/version-0.3.8-3C6EB4" alt="Version 0.3.8">
   <img src="https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white" alt="Fedora 45">
   <img src="https://img.shields.io/badge/GTK4-Libadwaita-4A86CF" alt="GTK4 et Libadwaita">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
@@ -138,7 +138,7 @@ Le lanceur `ps5-first-run` vérifie aussi la pile GTK4 / Libadwaita avant de dé
 | 92 | Virtualisation | GNOME Boxes, virt-manager, VirtualBox, Distrobox, Toolbox |
 | 95 | Mobile | KDE Connect, LocalSend, scrcpy, outils Android (adb/fastboot), Waydroid |
 | 99 | Personnalisation GNOME | GNOME Tweaks, dconf Editor, Onboard, adw-gtk3, Papirus, Bibata, polices, Wardrobe, 12 extensions GNOME Shell regroupées dans une section dédiée (actives par défaut : Dash to Dock, Just Perfection, Tiling Shell, Vitals, Clipboard Indicator, Bluetooth Battery Monitor) |
-| 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Gear Lever, AppImage Pool, Mission Center, Ashy Terminal, AppEditor, Web Apps |
+| 100 | Outils du bureau | Flatseal, Extension Manager, Warehouse, Ignition, Gear Lever, AppImage Pool, Mission Center, Ashy Terminal, AppEditor, Web Apps |
 | 102 | Accessibilité | Orca, KMagnifier, Mousetweaks, BRLTTY, eSpeak NG |
 | 104 | Périphériques et matériel | Pilotes imprimante/scanner, Blueman, Cheese, Solaar, Piper, keyd, OpenRGB |
 | 106 | Sécurité et confidentialité | Cryptomator, Kleopatra, Tor Browser, OnionShare, ClamTk |

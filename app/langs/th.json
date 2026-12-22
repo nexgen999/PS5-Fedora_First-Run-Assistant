@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "จัดการสิทธิ์ของแอป Flatpak",
   "item.util-extension-manager.desc": "เรียกดูและติดตั้งส่วนขยายสำหรับ GNOME",
   "item.util-warehouse.desc": "จัดการแอป Flatpak ข้อมูล และการตั้งค่า",
+  "item.util-ignition.desc": "เพิ่ม แก้ไข และปิดใช้งานแอปพลิเคชันที่เปิดเมื่อเริ่มต้นเซสชัน",
   "item.util-gearlever.desc": "ผสานรวมและจัดการแอป AppImage ได้อย่างง่ายดาย",
   "item.util-missioncenter.desc": "ตรวจสอบการใช้งาน CPU หน่วยความจำ ดิสก์ และเครือข่าย",
   "links.group_ps5": "ที่เก็บ GitHub PS5 Fedora (nexgen999)",

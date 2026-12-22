@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "फ़्लैटपैक ऐप अनुमतियाँ प्रबंधित करें।",
   "item.util-extension-manager.desc": "GNOME के ​​लिए एक्सटेंशन ब्राउज़ करें और इंस्टॉल करें।",
   "item.util-warehouse.desc": "फ़्लैटपैक ऐप्स, उनका डेटा और सेटिंग्स प्रबंधित करें।",
+  "item.util-ignition.desc": "सत्र स्टार्टअप पर लॉन्च किए गए एप्लिकेशन जोड़ें, संपादित करें और अक्षम करें।",
   "item.util-gearlever.desc": "AppImage ऐप्स को आसानी से एकीकृत और प्रबंधित करें।",
   "item.util-missioncenter.desc": "सीपीयू, मेमोरी, डिस्क और नेटवर्क उपयोग की निगरानी करें।",
   "links.group_ps5": "GitHub रिपॉजिटरी PS5 फेडोरा (nexgen999)",

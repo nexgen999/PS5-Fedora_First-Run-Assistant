@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Dhibiti ruhusa za programu ya Flatpak.",
   "item.util-extension-manager.desc": "Vinjari na usakinishe viendelezi vya GNOME.",
   "item.util-warehouse.desc": "Dhibiti programu za Flatpak, data na mipangilio yake.",
+  "item.util-ignition.desc": "Ongeza, hariri, na uzime programu zilizozinduliwa wakati wa kuanza kwa kipindi.",
   "item.util-gearlever.desc": "Unganisha na udhibiti programu za AppImage kwa urahisi.",
   "item.util-missioncenter.desc": "Fuatilia CPU, kumbukumbu, diski na matumizi ya mtandao.",
   "links.group_ps5": "hazina za GitHub PS5 Fedora (nexgen999)",

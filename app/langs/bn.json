@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak অ্যাপের অনুমতিগুলি পরিচালনা করুন।",
   "item.util-extension-manager.desc": "জিনোমের জন্য এক্সটেনশন ব্রাউজ এবং ইনস্টল করুন।",
   "item.util-warehouse.desc": "Flatpak অ্যাপ, তাদের ডেটা এবং সেটিংস পরিচালনা করুন।",
+  "item.util-ignition.desc": "সেশন স্টার্টআপে লঞ্চ করা অ্যাপ্লিকেশন যোগ করুন, সম্পাদনা করুন এবং নিষ্ক্রিয় করুন।",
   "item.util-gearlever.desc": "AppImage অ্যাপগুলিকে সহজেই সংহত ও পরিচালনা করুন।",
   "item.util-missioncenter.desc": "সিপিইউ, মেমরি, ডিস্ক এবং নেটওয়ার্ক ব্যবহার মনিটর করুন।",
   "links.group_ps5": "GitHub সংগ্রহস্থল PS5 ফেডোরা (nexgen999)",

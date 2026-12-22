@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "مجوزهای برنامه Flatpak را مدیریت کنید.",
   "item.util-extension-manager.desc": "برنامه های افزودنی گنوم را مرور و نصب کنید.",
   "item.util-warehouse.desc": "برنامه های Flatpak، داده ها و تنظیمات آنها را مدیریت کنید.",
+  "item.util-ignition.desc": "افزودن، ویرایش و غیرفعال کردن برنامه های کاربردی راه اندازی شده در هنگام راه اندازی جلسه.",
   "item.util-gearlever.desc": "برنامه های AppImage را به راحتی ادغام و مدیریت کنید.",
   "item.util-missioncenter.desc": "نظارت بر مصرف CPU، حافظه، دیسک و شبکه.",
   "links.group_ps5": "مخازن GitHub PS5 Fedora (nexgen999)",

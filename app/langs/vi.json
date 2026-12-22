@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Quản lý quyền ứng dụng Flatpak.",
   "item.util-extension-manager.desc": "Duyệt và cài đặt các tiện ích mở rộng cho Gnome.",
   "item.util-warehouse.desc": "Quản lý ứng dụng Flatpak, dữ liệu và cài đặt của chúng.",
+  "item.util-ignition.desc": "Thêm, chỉnh sửa và tắt các ứng dụng được khởi chạy khi khởi động phiên.",
   "item.util-gearlever.desc": "Dễ dàng tích hợp và quản lý ứng dụng AppImage.",
   "item.util-missioncenter.desc": "Giám sát việc sử dụng CPU, bộ nhớ, đĩa và mạng.",
   "links.group_ps5": "Kho GitHub PS5 Fedora (nexgen999)",

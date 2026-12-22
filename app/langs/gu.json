@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak એપ્લિકેશન પરવાનગીઓ મેનેજ કરો.",
   "item.util-extension-manager.desc": "જીનોમ માટે એક્સ્ટેંશન બ્રાઉઝ કરો અને ઇન્સ્ટોલ કરો.",
   "item.util-warehouse.desc": "Flatpak એપ્સ, તેમનો ડેટા અને સેટિંગ્સ મેનેજ કરો.",
+  "item.util-ignition.desc": "સત્ર સ્ટાર્ટઅપ પર લૉન્ચ કરેલી એપ્લિકેશનો ઉમેરો, સંપાદિત કરો અને અક્ષમ કરો.",
   "item.util-gearlever.desc": "AppImage એપ્લિકેશન્સને સરળતાથી એકીકૃત અને સંચાલિત કરો.",
   "item.util-missioncenter.desc": "CPU, મેમરી, ડિસ્ક અને નેટવર્ક વપરાશને મોનિટર કરો.",
   "links.group_ps5": "GitHub રિપોઝીટરીઝ PS5 Fedora (nexgen999)",

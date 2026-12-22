@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak ایپ کی اجازتوں کا نظم کریں۔",
   "item.util-extension-manager.desc": "GNOME کے لیے ایکسٹینشن براؤز اور انسٹال کریں۔",
   "item.util-warehouse.desc": "Flatpak ایپس، ان کے ڈیٹا اور سیٹنگز کا نظم کریں۔",
+  "item.util-ignition.desc": "سیشن کے آغاز پر شروع کردہ ایپلیکیشنز کو شامل کریں، ترمیم کریں اور غیر فعال کریں۔",
   "item.util-gearlever.desc": "AppImage ایپس کو آسانی سے ضم اور ان کا نظم کریں۔",
   "item.util-missioncenter.desc": "سی پی یو، میموری، ڈسک اور نیٹ ورک کے استعمال کی نگرانی کریں۔",
   "links.group_ps5": "GitHub ذخیرہ PS5 Fedora (nexgen999)",

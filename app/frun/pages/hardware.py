@@ -18,7 +18,7 @@ ITEM_IDS = [
     "hw-keyd",
     "hw-openrgb",
 ]
-DEFAULTS = ["hw-printers"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Urus kebenaran apl Flatpak.",
   "item.util-extension-manager.desc": "Semak imbas dan pasang sambungan untuk GNOME.",
   "item.util-warehouse.desc": "Urus apl Flatpak, data dan tetapannya.",
+  "item.util-ignition.desc": "Tambah, edit dan lumpuhkan aplikasi yang dilancarkan pada permulaan sesi.",
   "item.util-gearlever.desc": "Sepadukan dan urus apl AppImage dengan mudah.",
   "item.util-missioncenter.desc": "Pantau penggunaan CPU, memori, cakera dan rangkaian.",
   "links.group_ps5": "Repositori GitHub PS5 Fedora (nexgen999)",

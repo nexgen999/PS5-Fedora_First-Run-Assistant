@@ -293,15 +293,19 @@ def render_item(idx: str, it: catalog.Item, is_default: bool, page_id: str) -> s
     if desc:
         lines.append(desc)
         lines.append("")
-    badge = T(it.badge_key) if it.badge_key else ""
+    badges = [T(it.badge_key)] if it.badge_key else []
+    if it.extra_badge_key:
+        badges.append(T(it.extra_badge_key))
     fmt = classify(it)
     default_txt = "oui, coché par défaut" if is_default else "non (optionnel)"
     if page_id == "repos" and it.id == "repo-refresh":
         default_txt = "oui, activé par défaut"
     lines.append(f"- **Format / type d'installation** : {fmt}")
     lines.append(f"- **Sélection par défaut** : {default_txt}")
-    if badge:
-        lines.append(f"- **Étiquette affichée** : {badge}")
+    if len(badges) == 1:
+        lines.append(f"- **Étiquette affichée** : {badges[0]}")
+    elif badges:
+        lines.append(f"- **Étiquettes affichées** : {', '.join(badges)}")
     lines.append(f"- **Identifiant interne** : `{it.id}`")
     ext_uuid = ""
     for st in it.steps:

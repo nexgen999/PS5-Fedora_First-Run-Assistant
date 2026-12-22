@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak uygulama izinlerini yönetin.",
   "item.util-extension-manager.desc": "GNOME için uzantılara göz atın ve yükleyin.",
   "item.util-warehouse.desc": "Flatpak uygulamalarını, verilerini ve ayarlarını yönetin.",
+  "item.util-ignition.desc": "Oturum başlangıcında başlatılan uygulamaları ekleyin, düzenleyin ve devre dışı bırakın.",
   "item.util-gearlever.desc": "AppImage uygulamalarını kolayca entegre edin ve yönetin.",
   "item.util-missioncenter.desc": "CPU, bellek, disk ve ağ kullanımını izleyin.",
   "links.group_ps5": "GitHub depoları PS5 Fedora (nexgen999)",

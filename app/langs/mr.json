@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak ॲप परवानग्या व्यवस्थापित करा.",
   "item.util-extension-manager.desc": "GNOME साठी विस्तार ब्राउझ करा आणि स्थापित करा.",
   "item.util-warehouse.desc": "Flatpak ॲप्स, त्यांचा डेटा आणि सेटिंग्ज व्यवस्थापित करा.",
+  "item.util-ignition.desc": "सत्र स्टार्टअपवर लॉन्च केलेले अनुप्रयोग जोडा, संपादित करा आणि अक्षम करा.",
   "item.util-gearlever.desc": "AppImage ॲप्स सहजपणे समाकलित आणि व्यवस्थापित करा.",
   "item.util-missioncenter.desc": "CPU, मेमरी, डिस्क आणि नेटवर्क वापराचे निरीक्षण करा.",
   "links.group_ps5": "GitHub भांडार PS5 Fedora (nexgen999)",

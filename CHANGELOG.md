@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.8 — 2026-12-22
+
+- **Étiquettes « Recommandé » retirées** pour Signal, qBittorrent, LibreOffice, GIMP, VLC, OBS Studio et Alpaca (non demandées).
+- **Codecs multimédias** : affichent de nouveau « RPM Fusion requis » en plus de « Recommandé » (deux étiquettes possibles par élément).
+- **GNOME** : Wardrobe étiqueté « Recommandé » sans être présélectionné ; les extensions GNOME Shell restent présélectionnées.
+- **Outils du bureau** : Extension Manager, AppImage Pool, Web Apps et Ignition (nouveau, `io.github.flattool.Ignition`) sont recommandés et présélectionnés ; Flatseal et Ashy Terminal restent recommandés sans être présélectionnés.
+- **Pages suivantes** (accessibilité, périphériques et matériel, sécurité et confidentialité, sauvegarde et synchronisation, entretien et mises à jour) : aucune recommandation et aucune présélection (retrait de Cryptomator et Pika Backup, des présélections imprimantes, Pika Backup et dnf-automatic).
+- **Traductions** : nouvelle clé `item.util-ignition.desc` dans les 38 langues (traduction automatique, non relue).
+- **Documentation** : `all-apps.md` régénéré.
+
 ## v0.3.7 — 2026-12-22
 
 - **Présélection et étiquettes « Recommandé » revues** :

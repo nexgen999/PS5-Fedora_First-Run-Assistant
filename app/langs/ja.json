@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Flatpak アプリの権限を管理します。",
   "item.util-extension-manager.desc": "GNOME の拡張機能を参照してインストールします。",
   "item.util-warehouse.desc": "Flatpak アプリ、そのデータ、設定を管理します。",
+  "item.util-ignition.desc": "セッション開始時に起動されるアプリケーションを追加、編集、無効化します。",
   "item.util-gearlever.desc": "AppImage アプリを簡単に統合および管理します。",
   "item.util-missioncenter.desc": "CPU、メモリ、ディスク、ネットワークの使用状況を監視します。",
   "links.group_ps5": "GitHub リポジトリ PS5 Fedora (nexgen999)",

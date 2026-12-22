@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Beheer Flatpak-app-machtigingen.",
   "item.util-extension-manager.desc": "Blader en installeer extensies voor GNOME.",
   "item.util-warehouse.desc": "Beheer Flatpak-apps, hun gegevens en instellingen.",
+  "item.util-ignition.desc": "Toepassingen toevoegen, bewerken en uitschakelen die zijn gestart bij het opstarten van de sessie.",
   "item.util-gearlever.desc": "Integreer en beheer AppImage-apps eenvoudig.",
   "item.util-missioncenter.desc": "Monitor CPU-, geheugen-, schijf- en netwerkgebruik.",
   "links.group_ps5": "GitHub-opslagplaatsen PS5 Fedora (nexgen999)",

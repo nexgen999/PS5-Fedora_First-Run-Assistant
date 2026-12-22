@@ -13,6 +13,7 @@ ITEM_IDS = [
     "util-flatseal",
     "util-extension-manager",
     "util-warehouse",
+    "util-ignition",
     "util-gearlever",
     "util-appimagepool",
     "util-missioncenter",
@@ -21,7 +22,7 @@ ITEM_IDS = [
     "util-webapps",
     "util-mousam",
 ]
-DEFAULTS = ["util-flatseal"]
+DEFAULTS = ["util-extension-manager", "util-appimagepool", "util-webapps", "util-ignition"]
 
 
 def build(wizard):

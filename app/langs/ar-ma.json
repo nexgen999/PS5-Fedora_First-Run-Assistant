@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "إدارة أذونات تطبيق Flatpak.",
   "item.util-extension-manager.desc": "تصفح وتثبيت ملحقات جنوم.",
   "item.util-warehouse.desc": "إدارة تطبيقات Flatpak وبياناتها وإعداداتها.",
+  "item.util-ignition.desc": "إضافة وتحرير وتعطيل التطبيقات التي يتم إطلاقها عند بدء الجلسة.",
   "item.util-gearlever.desc": "يمكنك دمج تطبيقات AppImage وإدارتها بسهولة.",
   "item.util-missioncenter.desc": "مراقبة استخدام وحدة المعالجة المركزية والذاكرة والقرص والشبكة.",
   "links.group_ps5": "مستودعات GitHub PS5 Fedora (nexgen999)",

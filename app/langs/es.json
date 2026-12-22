@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "Administre los permisos de la aplicación Flatpak.",
   "item.util-extension-manager.desc": "Busque e instale extensiones para GNOME.",
   "item.util-warehouse.desc": "Administre aplicaciones Flatpak, sus datos y configuraciones.",
+  "item.util-ignition.desc": "Agregue, edite y deshabilite aplicaciones iniciadas al inicio de la sesión.",
   "item.util-gearlever.desc": "Integre y administre fácilmente aplicaciones AppImage.",
   "item.util-missioncenter.desc": "Supervise el uso de CPU, memoria, disco y red.",
   "links.group_ps5": "Repositorios de GitHub PS5 Fedora (nexgen999)",

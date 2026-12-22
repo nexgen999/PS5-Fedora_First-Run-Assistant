@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.7**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.8**) : **41 pages**, **265 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
@@ -52,12 +52,12 @@ L'interface est proposée en **38 langues** (français, anglais, allemand, espag
 | 30 | 92 | Virtualisation | `virtualization` | 5 | aucun |
 | 31 | 95 | Mobile | `mobile` | 5 | `mob-kdeconnect`, `mob-localsend` |
 | 32 | 99 | Personnalisation GNOME | `gnome` | 20 | `gx-dock`, `gx-perfection`, `gx-tiling`, `gx-vitals`, `gx-clipboard`, `gx-btmon` |
-| 33 | 100 | Outils du bureau | `utilities` | 10 | `util-flatseal` |
+| 33 | 100 | Outils du bureau | `utilities` | 11 | `util-extension-manager`, `util-appimagepool`, `util-webapps`, `util-ignition` |
 | 34 | 102 | Accessibilité | `accessibility` | 5 | aucun |
-| 35 | 104 | Périphériques et matériel | `hardware` | 7 | `hw-printers` |
+| 35 | 104 | Périphériques et matériel | `hardware` | 7 | aucun |
 | 36 | 106 | Sécurité et confidentialité | `security` | 6 | aucun |
-| 37 | 108 | Sauvegarde et synchronisation | `backup` | 7 | `bak-pika` |
-| 38 | 109 | Entretien et mises à jour | `maintenance` | 4 | `mnt-dnfauto` |
+| 37 | 108 | Sauvegarde et synchronisation | `backup` | 7 | aucun |
+| 38 | 109 | Entretien et mises à jour | `maintenance` | 4 | aucun |
 | 39 | 110 | Liens utiles | `links` | 0 | aucun |
 | 40 | 120 | Vérification finale | `verify` | 0 | aucun |
 | 41 | 130 | Setup terminé | `finish` | 0 | aucun |
@@ -1951,7 +1951,6 @@ Messagerie chiffrée de bout en bout, avec appels et groupes.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `msg-signal`
 - **Liens** : Flathub : <https://flathub.org/apps/org.signal.Signal>
 
@@ -2577,7 +2576,6 @@ Client BitTorrent libre, rapide et complet (recherche, RSS, filtres).
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `dl-qbittorrent`
 - **Liens** : Flathub : <https://flathub.org/apps/org.qbittorrent.qBittorrent>
 
@@ -2738,7 +2736,6 @@ Suite bureautique libre : Writer, Calc, Impress, Draw, Base et Math.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `office-libreoffice`
 - **Liens** : Flathub : <https://flathub.org/apps/org.libreoffice.LibreOffice>
 
@@ -3038,7 +3035,6 @@ Retouche photo et création graphique avancée.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `img-gimp`
 - **Liens** : Flathub : <https://flathub.org/apps/org.gimp.GIMP>
 
@@ -3515,7 +3511,6 @@ Lecteur multimédia VLC, lit presque tous les formats audio et vidéo.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `media-vlc`
 - **Liens** : Flathub : <https://flathub.org/apps/org.videolan.VLC>
 
@@ -3670,7 +3665,6 @@ Enregistrement et diffusion en direct (streaming).
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `vid-obs`
 - **Liens** : Flathub : <https://flathub.org/apps/com.obsproject.Studio>
 
@@ -3704,7 +3698,7 @@ Installe les codecs vidéo et audio (FFmpeg, GStreamer) depuis RPM Fusion. Activ
 
 - **Format / type d'installation** : RPM (script d'installation)
 - **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : Recommandé
+- **Étiquettes affichées** : Recommandé, RPM Fusion requis
 - **Identifiant interne** : `media-codecs`
 - **Liens** : Site ou code source : <https://rpmfusion.org/Howto/Multimedia>
 
@@ -4366,7 +4360,6 @@ Chat local avec des modèles d'IA (Ollama ou GGUF), sans compte en ligne.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `ai-alpaca`
 - **Liens** : Flathub : <https://flathub.org/apps/com.jeffser.Alpaca>
 
@@ -4940,6 +4933,7 @@ Télécharge et active thèmes GNOME Shell, GTK, icônes, curseurs et fonds d'é
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `gn-wardrobe`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.swordpuffin.wardrobe>
 
@@ -5174,7 +5168,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Gérez les permissions des applications Flatpak.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `util-flatseal`
 - **Liens** : Flathub : <https://flathub.org/apps/com.github.tchx84.Flatseal>
@@ -5192,7 +5186,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Parcourez et installez des extensions pour GNOME.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `util-extension-manager`
 - **Liens** : Flathub : <https://flathub.org/apps/com.mattjakeman.ExtensionManager>
 
@@ -5217,7 +5212,25 @@ Gérez les applications Flatpak, leurs données et leurs paramètres.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.flattool.Warehouse` (droits administrateur)
 
-#### 33.4. Gear Lever (`util-gearlever`)
+#### 33.4. Ignition (`util-ignition`)
+
+<img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.flattool.Ignition.png" width="32" height="32" alt="Icône Ignition"> icône Flathub (`flathub:io.github.flattool.Ignition`)
+
+Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.flattool.Ignition.png
+
+Ajoutez, modifiez et désactivez les applications lancées au démarrage de la session.
+
+- **Format / type d'installation** : Flatpak (Flathub)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
+- **Identifiant interne** : `util-ignition`
+- **Liens** : Flathub : <https://flathub.org/apps/io.github.flattool.Ignition>
+
+**Installation exécutée par le setup :**
+
+1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.flattool.Ignition` (droits administrateur)
+
+#### 33.5. Gear Lever (`util-gearlever`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/it.mijorus.gearlever.png" width="32" height="32" alt="Icône Gear Lever"> icône Flathub (`flathub:it.mijorus.gearlever`)
 
@@ -5234,7 +5247,7 @@ Intégrez et gérez facilement les applications AppImage.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub it.mijorus.gearlever` (droits administrateur)
 
-#### 33.5. AppImage Pool (`util-appimagepool`)
+#### 33.6. AppImage Pool (`util-appimagepool`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.prateekmedia.appimagepool.png" width="32" height="32" alt="Icône AppImage Pool"> icône Flathub (`flathub:io.github.prateekmedia.appimagepool`)
 
@@ -5243,7 +5256,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Parcourez et installez des applications AppImage depuis une interface simple.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `util-appimagepool`
 - **Liens** : Flathub : <https://flathub.org/apps/io.github.prateekmedia.appimagepool>
 
@@ -5251,7 +5265,7 @@ Parcourez et installez des applications AppImage depuis une interface simple.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.github.prateekmedia.appimagepool` (droits administrateur)
 
-#### 33.6. Mission Center (`util-missioncenter`)
+#### 33.7. Mission Center (`util-missioncenter`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.missioncenter.MissionCenter.png" width="32" height="32" alt="Icône Mission Center"> icône Flathub (`flathub:io.missioncenter.MissionCenter`)
 
@@ -5268,7 +5282,7 @@ Surveillez l'utilisation du processeur, de la mémoire, du disque et du réseau.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub io.missioncenter.MissionCenter` (droits administrateur)
 
-#### 33.7. Ashy Terminal (`util-ashyterm`)
+#### 33.8. Ashy Terminal (`util-ashyterm`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.communitybig.ashyterm.png" width="32" height="32" alt="Icône Ashy Terminal"> icône Flathub (`flathub:org.communitybig.ashyterm`)
 
@@ -5278,6 +5292,7 @@ Terminal graphique pour gérer vos terminaux, sessions SSH et fichiers.
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `util-ashyterm`
 - **Liens** : Flathub : <https://flathub.org/apps/org.communitybig.ashyterm>
 
@@ -5285,7 +5300,7 @@ Terminal graphique pour gérer vos terminaux, sessions SSH et fichiers.
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub org.communitybig.ashyterm` (droits administrateur)
 
-#### 33.8. AppEditor (`util-appeditor`)
+#### 33.9. AppEditor (`util-appeditor`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.github.donadigo.appeditor.png" width="32" height="32" alt="Icône AppEditor"> icône Flathub (`flathub:com.github.donadigo.appeditor`)
 
@@ -5302,7 +5317,7 @@ Modifie les entrées du menu des applications (.desktop) sans éditer le fichier
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub com.github.donadigo.appeditor` (droits administrateur)
 
-#### 33.9. Web Apps (`util-webapps`)
+#### 33.10. Web Apps (`util-webapps`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/net.codelogistics.webapps.png" width="32" height="32" alt="Icône Web Apps"> icône Flathub (`flathub:net.codelogistics.webapps`)
 
@@ -5311,7 +5326,8 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Installe des sites web comme des applications du bureau, avec leur propre fenêtre.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : non (optionnel)
+- **Sélection par défaut** : oui, coché par défaut
+- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `util-webapps`
 - **Liens** : Flathub : <https://flathub.org/apps/net.codelogistics.webapps>
 
@@ -5319,7 +5335,7 @@ Installe des sites web comme des applications du bureau, avec leur propre fenêt
 
 1. Commande : `flatpak install -y --system --noninteractive --or-update flathub net.codelogistics.webapps` (droits administrateur)
 
-#### 33.10. Mousam (`util-mousam`)
+#### 33.11. Mousam (`util-mousam`)
 
 <img src="https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.amit9838.mousam.png" width="32" height="32" alt="Icône Mousam"> icône Flathub (`flathub:io.github.amit9838.mousam`)
 
@@ -5427,7 +5443,7 @@ Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icon
 CUPS, HPLIP, SANE et Simple Scan pour imprimantes et scanners.
 
 - **Format / type d'installation** : RPM (script d'installation)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `hw-printers`
 
 **Installation exécutée par le setup :**
@@ -5560,7 +5576,6 @@ Chiffrement de fichiers dans le cloud (dossiers sécurisés).
 
 - **Format / type d'installation** : Flatpak (Flathub)
 - **Sélection par défaut** : non (optionnel)
-- **Étiquette affichée** : Recommandé
 - **Identifiant interne** : `sec-cryptomator`
 - **Liens** : Flathub : <https://flathub.org/apps/org.cryptomator.Cryptomator>
 
@@ -5701,8 +5716,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 Sauvegardes planifiées et chiffrées avec Borg.
 
 - **Format / type d'installation** : Flatpak (Flathub)
-- **Sélection par défaut** : oui, coché par défaut
-- **Étiquette affichée** : Recommandé
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `bak-pika`
 - **Liens** : Flathub : <https://flathub.org/apps/org.gnome.World.PikaBackup>
 
@@ -5808,7 +5822,7 @@ icône système GNOME `software-update-available-symbolic`
 Installe dnf-automatic et active le minuteur de mises à jour systèmes.
 
 - **Format / type d'installation** : RPM (script d'installation)
-- **Sélection par défaut** : oui, coché par défaut
+- **Sélection par défaut** : non (optionnel)
 - **Identifiant interne** : `mnt-dnfauto`
 - **Liens** : Site ou code source : <https://dnf.readthedocs.io/en/latest/automatic.html>
 

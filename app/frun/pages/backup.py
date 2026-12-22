@@ -18,7 +18,7 @@ ITEM_IDS = [
     "bak-rclone",
     "bak-dejadup",
 ]
-DEFAULTS = ["bak-pika"]
+DEFAULTS: list[str] = []
 
 
 def build(wizard):

@@ -103,6 +103,7 @@
   "item.util-flatseal.desc": "管理 Flatpak 應用程式權限。",
   "item.util-extension-manager.desc": "瀏覽並安裝 GNOME 擴充功能。",
   "item.util-warehouse.desc": "管理 Flatpak 應用程式、其數據和設定。",
+  "item.util-ignition.desc": "新增、編輯和停用會話啟動時啟動的應用程式。",
   "item.util-gearlever.desc": "輕鬆整合和管理 AppImage 應用程式。",
   "item.util-missioncenter.desc": "監控 CPU、記憶體、磁碟和網路使用情況。",
   "links.group_ps5": "GitHub 儲存庫 PS5 Fedora (nexgen999)",
