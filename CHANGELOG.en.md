@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.3 — 2026-12-22
+
+- **FlatPark repository** added to the Repositories page (checked by default): `flatpak remote-add --if-not-exists --system flatpark https://dl.flatpark.org/flatpark.flatpakrepo`.
+- **Claude Desktop** (Anthropic) on the AI page, installed from the FlatPark repository (`com.anthropic.ClaudeDesktop`), with the FlatPark icon.
+- **Proton and Deluge applications (Flathub)**: Deluge (Downloads), Proton Mail and Proton Mail Bridge (Email), Proton Meet (Messaging), Proton Authenticator (Passwords), Proton VPN as a Flatpak (Network and VPN). Proton Pass (`me.proton.Pass`) was already on the Passwords page.
+- **Welcome page**: the blue category list (chips) is removed.
+- **Translations**: 8 new keys in the 38 languages (460 keys per file, same keys everywhere). Automatic translations, not reviewed by native speakers.
+- **Documentation**: `all-apps.md` regenerated (41 pages, 263 items, Flatpak (FlatPark) type) and README updated.
+
 ## v0.3.2 — 2026-12-22
 
 - **Freebuff added to the AI page**: free AI coding agent in the terminal, installed with `npm install -g freebuff` (Node.js and npm installed if needed). Also available at freebuff.com (desktop, browser, mobile).
