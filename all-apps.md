@@ -1,6 +1,6 @@
 # Toutes les applications, composants et services du PS5 Fedora First Run Assistant
 
-Documentation complète générée à partir du code source (version **0.3.5**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
+Documentation complète générée à partir du code source (version **0.3.6**) : **41 pages**, **264 éléments sélectionnables** (dont `repo-refresh`, interrupteur de la page Dépôts). Chaque élément est présenté avec son icône, son format (RPM, Flatpak, AppImage, Docker, extension GNOME ou script), ses liens et exactement ce que le setup installe.
 
 L'interface est proposée en **38 langues** (français, anglais, allemand, espagnol, italien, portugais, russe, ukrainien, polonais, néerlandais, roumain, grec, turc, arabe, arabe marocain, hébreu, persan, ourdou, hindi, bengali, marathi, tamoul, télougou, gujarati, kannada, pendjabi, chinois simplifié, chinois traditionnel, japonais, coréen, vietnamien, thaï, indonésien, malais, filipino, swahili, haoussa, amharique) avec un repli automatique sur l'anglais : `app/langs/<code>.json` et `app/frun/i18n.py`.
 
@@ -376,7 +376,9 @@ dnf config-manager setopt fedora-cisco-openh264.enabled=1 || true; dnf makecache
 
 #### 5.4. Flatpak (`repo-flatpak`)
 
-icône système GNOME `system-software-install-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flatpak.png" width="32" height="32" alt="Icône Flatpak"> icône Dashboard Icons (`dash:flatpak`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flatpak.png — catalogue : https://dashboardicons.com
 
 Installe Flatpak, la technologie d'applications isolées.
 
@@ -392,7 +394,9 @@ Installe Flatpak, la technologie d'applications isolées.
 
 #### 5.5. Flathub (`repo-flathub`)
 
-icône système GNOME `folder-download-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flathub.png" width="32" height="32" alt="Icône Flathub"> icône Dashboard Icons (`dash:flathub`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flathub.png — catalogue : https://dashboardicons.com
 
 Ajoute le magasin Flathub, source de la plupart des applications.
 
@@ -408,7 +412,7 @@ Ajoute le magasin Flathub, source de la plupart des applications.
 
 #### 5.6. FlatPark (`repo-flatpark`)
 
-icône système GNOME `folder-download-symbolic`
+<img src="app/icons/flatpark.png" width="32" height="32" alt="Icône FlatPark"> icône locale `file:flatpark` ([app/icons/flatpark.png](app/icons/flatpark.png))
 
 Ajoute le dépôt Flatpak FlatPark : applications supplémentaires, dont Claude Desktop.
 
@@ -423,7 +427,7 @@ Ajoute le dépôt Flatpak FlatPark : applications supplémentaires, dont Claude 
 
 #### 5.7. Terra (`repo-terra`)
 
-icône système GNOME `network-server-symbolic`
+<img src="app/icons/terra.svg" width="32" height="32" alt="Icône Terra"> icône locale `file:terra` ([app/icons/terra.svg](app/icons/terra.svg))
 
 Dépôt tiers Terra : paquets récents et outils supplémentaires.
 
@@ -613,7 +617,9 @@ docker run -d --name portainer --restart=always -p 9443:9443 -p 8000:8000 \
 
 #### 6.3. Runtipi (`sys-runtipi`)
 
-icône système GNOME `network-server-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tipi.png" width="32" height="32" alt="Icône Runtipi"> icône Dashboard Icons (`dash:tipi`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tipi.png — catalogue : https://dashboardicons.com
 
 Serveur d'applications auto-hébergées en un clic (Docker requis).
 
@@ -1461,7 +1467,9 @@ GCC, G++, make, cmake et Git pour compiler des logiciels.
 
 #### 9.2. Python 3 et pip (`sys-python`)
 
-icône système GNOME `text-x-python-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/python.png" width="32" height="32" alt="Icône Python 3 et pip"> icône Dashboard Icons (`dash:python`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/python.png — catalogue : https://dashboardicons.com
 
 Python 3, pip et virtualenv pour les scripts et les applications Python.
 
@@ -1476,7 +1484,9 @@ Python 3, pip et virtualenv pour les scripts et les applications Python.
 
 #### 9.3. Node.js et npm (`sys-node`)
 
-icône système GNOME `text-x-script-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/nodejs.png" width="32" height="32" alt="Icône Node.js et npm"> icône Dashboard Icons (`dash:nodejs`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/nodejs.png — catalogue : https://dashboardicons.com
 
 Node.js et npm, nécessaires à de nombreux outils et applications web.
 
@@ -1491,7 +1501,7 @@ Node.js et npm, nécessaires à de nombreux outils et applications web.
 
 #### 9.4. pnpm (`sys-pnpm`)
 
-icône système GNOME `system-software-install-symbolic`
+<img src="app/icons/pnpm.svg" width="32" height="32" alt="Icône pnpm"> icône locale `file:pnpm` ([app/icons/pnpm.svg](app/icons/pnpm.svg))
 
 pnpm, gestionnaire de paquets rapide et économe en espace pour Node.js.
 
@@ -1518,7 +1528,7 @@ npm install -g pnpm
 
 #### 9.5. Bun (`sys-bun`)
 
-icône système GNOME `text-x-script-symbolic`
+<img src="app/icons/bun.png" width="32" height="32" alt="Icône Bun"> icône locale `file:bun` ([app/icons/bun.png](app/icons/bun.png))
 
 Bun, runtime JavaScript et gestionnaire de paquets rapide.
 
@@ -1545,7 +1555,9 @@ npm install -g bun
 
 #### 9.6. OpenJDK 21 (`sys-java`)
 
-icône système GNOME `applications-engineering-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/java.png" width="32" height="32" alt="Icône OpenJDK 21"> icône Dashboard Icons (`dash:java`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/java.png — catalogue : https://dashboardicons.com
 
 OpenJDK 21, environnement d'exécution et de développement Java.
 
@@ -1560,7 +1572,9 @@ OpenJDK 21, environnement d'exécution et de développement Java.
 
 #### 9.7. Go (`sys-go`)
 
-icône système GNOME `text-x-script-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/go.png" width="32" height="32" alt="Icône Go"> icône Dashboard Icons (`dash:go`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/go.png — catalogue : https://dashboardicons.com
 
 Langage Go et ses outils de compilation.
 
@@ -1575,7 +1589,9 @@ Langage Go et ses outils de compilation.
 
 #### 9.8. Rust et Cargo (`sys-rust`)
 
-icône système GNOME `text-x-script-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rust.png" width="32" height="32" alt="Icône Rust et Cargo"> icône Dashboard Icons (`dash:rust`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rust.png — catalogue : https://dashboardicons.com
 
 Compilateur Rust, Cargo et bibliothèque standard.
 
@@ -1590,7 +1606,9 @@ Compilateur Rust, Cargo et bibliothèque standard.
 
 #### 9.9. Ruby (`sys-ruby`)
 
-icône système GNOME `text-x-script-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ruby.png" width="32" height="32" alt="Icône Ruby"> icône Dashboard Icons (`dash:ruby`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ruby.png — catalogue : https://dashboardicons.com
 
 Ruby et ruby-devel pour les scripts et les gems.
 
@@ -2259,7 +2277,9 @@ VPN, accès distant, SSH, transfert de fichiers et outils réseau.
 
 #### 15.1. Proton VPN (`net-protonvpn`)
 
-icône système GNOME `network-vpn-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proton-vpn.png" width="32" height="32" alt="Icône Proton VPN"> icône Dashboard Icons (`dash:proton-vpn`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proton-vpn.png — catalogue : https://dashboardicons.com
 
 VPN Proton avec interface GNOME, installé depuis le dépôt officiel Proton.
 
@@ -2303,7 +2323,9 @@ Proton VPN en Flatpak depuis Flathub : alternative à la version RPM.
 
 #### 15.3. Mullvad VPN (`net-mullvad`)
 
-icône système GNOME `network-vpn-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mullvad-vpn.png" width="32" height="32" alt="Icône Mullvad VPN"> icône Dashboard Icons (`dash:mullvad-vpn`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mullvad-vpn.png — catalogue : https://dashboardicons.com
 
 VPN Mullvad, installé depuis le dépôt RPM officiel.
 
@@ -2330,7 +2352,9 @@ dnf install -y mullvad-vpn
 
 #### 15.4. WireGuard (`net-wireguard`)
 
-icône système GNOME `network-vpn-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wireguard.png" width="32" height="32" alt="Icône WireGuard"> icône Dashboard Icons (`dash:wireguard`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/wireguard.png — catalogue : https://dashboardicons.com
 
 Outils WireGuard (wg, wg-quick) pour configurer vos propres VPN.
 
@@ -2344,7 +2368,9 @@ Outils WireGuard (wg, wg-quick) pour configurer vos propres VPN.
 
 #### 15.5. Tailscale (`net-tailscale`)
 
-icône système GNOME `network-vpn-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png" width="32" height="32" alt="Icône Tailscale"> icône Dashboard Icons (`dash:tailscale`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png — catalogue : https://dashboardicons.com
 
 VPN maillé Tailscale pour accéder à vos appareils facilement.
 
@@ -2368,7 +2394,9 @@ curl -fsSL https://tailscale.com/install.sh | sh
 
 #### 15.6. ZeroTier (`net-zerotier`)
 
-icône système GNOME `network-vpn-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/zerotier.png" width="32" height="32" alt="Icône ZeroTier"> icône Dashboard Icons (`dash:zerotier`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/zerotier.png — catalogue : https://dashboardicons.com
 
 Réseau virtuel ZeroTier pour relier vos machines.
 
@@ -2511,7 +2539,7 @@ Analyseur de trafic réseau pour diagnostiquer les connexions.
 
 #### 15.14. Nmap (`net-nmap`)
 
-icône système GNOME `network-workgroup-symbolic`
+<img src="app/icons/nmap.png" width="32" height="32" alt="Icône Nmap"> icône locale `file:nmap` ([app/icons/nmap.png](app/icons/nmap.png))
 
 Scanner de ports et de réseau en ligne de commande.
 
@@ -2723,7 +2751,9 @@ Suite bureautique compatible avec les formats Microsoft Office.
 
 #### 17.3. Apache OpenOffice (`office-openoffice`)
 
-icône système GNOME `x-office-document-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/apache-openoffice.png" width="32" height="32" alt="Icône Apache OpenOffice"> icône Dashboard Icons (`dash:apache-openoffice`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/apache-openoffice.png — catalogue : https://dashboardicons.com
 
 Suite Apache OpenOffice 4 : traitement de texte, tableur et présentations.
 
@@ -3781,7 +3811,7 @@ Client YouTube hors ligne et respectueux de la vie privée.
 
 #### 23.7. Streamlink (`str-streamlink`)
 
-icône système GNOME `video-x-generic-symbolic`
+<img src="app/icons/streamlink.svg" width="32" height="32" alt="Icône Streamlink"> icône locale `file:streamlink` ([app/icons/streamlink.svg](app/icons/streamlink.svg))
 
 Extraction de flux vidéo pour les lecteurs (Twitch, YouTube…).
 
@@ -4372,7 +4402,7 @@ Assistant IA local (modèles sur l'ordinateur), sans compte en ligne.
 
 #### 28.5. Freebuff (`ai-freebuff`)
 
-icône système GNOME `applications-science-symbolic`
+<img src="app/icons/freebuff.png" width="32" height="32" alt="Icône Freebuff"> icône locale `file:freebuff` ([app/icons/freebuff.png](app/icons/freebuff.png))
 
 Agent de codage IA gratuit dans le terminal (installation par npm) : lit le code, modifie les fichiers et exécute les commandes. Aussi disponible sur freebuff.com (bureau, navigateur et mobile).
 
@@ -4399,7 +4429,9 @@ npm install -g freebuff
 
 #### 28.6. Ollama (`ai-ollama`)
 
-icône système GNOME `applications-science-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ollama.png" width="32" height="32" alt="Icône Ollama"> icône Dashboard Icons (`dash:ollama`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ollama.png — catalogue : https://dashboardicons.com
 
 Installe Ollama et le service de modèles locaux en ligne de commande.
 
@@ -4424,7 +4456,9 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 #### 28.7. Open WebUI (`ai-openwebui`)
 
-icône système GNOME `applications-science-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/open-webui.png" width="32" height="32" alt="Icône Open WebUI"> icône Dashboard Icons (`dash:open-webui`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/open-webui.png — catalogue : https://dashboardicons.com
 
 Interface web de chat pour Ollama et les API d'IA (Docker requis, port 3000).
 
@@ -4454,7 +4488,9 @@ docker run -d --name open-webui --restart=always -p 3000:8080 \
 
 #### 28.8. Open WebUI (Podman) (`ai-openwebui-podman`)
 
-icône système GNOME `applications-science-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/open-webui.png" width="32" height="32" alt="Icône Open WebUI (Podman)"> icône Dashboard Icons (`dash:open-webui`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/open-webui.png — catalogue : https://dashboardicons.com
 
 Interface web de chat pour Ollama et les API d'IA avec Podman : réseau hôte (port 8080), volume open-webui et redémarrage automatique.
 
@@ -4545,7 +4581,9 @@ Client graphique Git pour GitHub : commits, branches et pull requests.
 
 #### 29.4. Git (`dev-git`)
 
-icône système GNOME `applications-engineering-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/git.png" width="32" height="32" alt="Icône Git"> icône Dashboard Icons (`dash:git`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/git.png — catalogue : https://dashboardicons.com
 
 Système de contrôle de version Git en ligne de commande.
 
@@ -4583,7 +4621,7 @@ Machines virtuelles simples pour GNOME (QEMU/KVM).
 
 #### 30.2. virt-manager (`virt-virtmanager`)
 
-icône système GNOME `computer-symbolic`
+<img src="app/icons/virt-manager.png" width="32" height="32" alt="Icône virt-manager"> icône locale `file:virt-manager` ([app/icons/virt-manager.png](app/icons/virt-manager.png))
 
 Gestion avancée de machines virtuelles libvirt (KVM).
 
@@ -4598,7 +4636,9 @@ Gestion avancée de machines virtuelles libvirt (KVM).
 
 #### 30.3. VirtualBox (`virt-virtualbox`)
 
-icône système GNOME `computer-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/virtualbox.png" width="32" height="32" alt="Icône VirtualBox"> icône Dashboard Icons (`dash:virtualbox`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/virtualbox.png — catalogue : https://dashboardicons.com
 
 Machines virtuelles VirtualBox (nécessite RPM Fusion).
 
@@ -4613,7 +4653,7 @@ Machines virtuelles VirtualBox (nécessite RPM Fusion).
 
 #### 30.4. Distrobox (`virt-distrobox`)
 
-icône système GNOME `system-run-symbolic`
+<img src="app/icons/distrobox.svg" width="32" height="32" alt="Icône Distrobox"> icône locale `file:distrobox` ([app/icons/distrobox.svg](app/icons/distrobox.svg))
 
 Lance des distributions Linux dans des conteneurs, intégrées au bureau.
 
@@ -4649,7 +4689,7 @@ Lien entre le PC et le téléphone : notifications, fichiers et applications And
 
 #### 31.1. KDE Connect (`mob-kdeconnect`)
 
-icône système GNOME `phone-symbolic`
+<img src="app/icons/kdeconnect.svg" width="32" height="32" alt="Icône KDE Connect"> icône locale `file:kdeconnect` ([app/icons/kdeconnect.svg](app/icons/kdeconnect.svg))
 
 Notifications, fichiers, presse-papier et télécommande entre PC et téléphone.
 
@@ -4681,7 +4721,9 @@ Partage rapide de fichiers avec Android, iOS et ordinateurs sur le réseau local
 
 #### 31.3. scrcpy (`mob-scrcpy`)
 
-icône système GNOME `phone-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrcpy.png" width="32" height="32" alt="Icône scrcpy"> icône Dashboard Icons (`dash:scrcpy`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrcpy.png — catalogue : https://dashboardicons.com
 
 Affichage et contrôle du téléphone Android depuis le PC.
 
@@ -4696,7 +4738,9 @@ Affichage et contrôle du téléphone Android depuis le PC.
 
 #### 31.4. Outils Android (adb/fastboot) (`mob-androidtools`)
 
-icône système GNOME `phone-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/android.png" width="32" height="32" alt="Icône Outils Android (adb/fastboot)"> icône Dashboard Icons (`dash:android`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/android.png — catalogue : https://dashboardicons.com
 
 Outils Android : adb et fastboot pour le débogage et la réparation.
 
@@ -4711,7 +4755,7 @@ Outils Android : adb et fastboot pour le débogage et la réparation.
 
 #### 31.5. Waydroid (`mob-waydroid`)
 
-icône système GNOME `phone-symbolic`
+<img src="app/icons/waydroid.png" width="32" height="32" alt="Icône Waydroid"> icône locale `file:waydroid` ([app/icons/waydroid.png](app/icons/waydroid.png))
 
 Exécute des applications Android dans un conteneur (COPR).
 
@@ -4750,7 +4794,7 @@ La page est divisée en deux groupes : **Outils GNOME** (thèmes, curseurs, poli
 
 #### 32.1. GNOME Tweaks (`gn-tweaks`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/tweaks.svg" width="32" height="32" alt="Icône GNOME Tweaks"> icône locale `file:tweaks` ([app/icons/tweaks.svg](app/icons/tweaks.svg))
 
 Options avancées de GNOME : thèmes, boutons, barre supérieure et polices.
 
@@ -4782,7 +4826,7 @@ Lien direct de l'icône : https://dl.flathub.org/repo/appstream/x86_64/icons/128
 
 #### 32.3. Onboard (clavier virtuel) (`gn-onboard`)
 
-icône système GNOME `input-keyboard-symbolic`
+<img src="app/icons/onboard.svg" width="32" height="32" alt="Icône Onboard (clavier virtuel)"> icône locale `file:onboard` ([app/icons/onboard.svg](app/icons/onboard.svg))
 
 Clavier virtuel à l'écran pour la saisie tactile ou à la souris.
 
@@ -4874,7 +4918,7 @@ Télécharge et active thèmes GNOME Shell, GTK, icônes, curseurs et fonds d'é
 
 #### 32.9. Dash to Dock (`gx-dock`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-dock.png" width="32" height="32" alt="Icône Dash to Dock"> icône locale `file:gx-dock` ([app/icons/gx-dock.png](app/icons/gx-dock.png))
 
 Barre de lancement (dock) en bas de l'écran.
 
@@ -4892,7 +4936,7 @@ Barre de lancement (dock) en bas de l'écran.
 
 #### 32.10. Just Perfection (`gx-perfection`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-perfection.png" width="32" height="32" alt="Icône Just Perfection"> icône locale `file:gx-perfection` ([app/icons/gx-perfection.png](app/icons/gx-perfection.png))
 
 Personnalise la barre supérieure : masquer, redimensionner, déplacer.
 
@@ -4910,7 +4954,7 @@ Personnalise la barre supérieure : masquer, redimensionner, déplacer.
 
 #### 32.11. Tiling Shell (`gx-tiling`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-tiling.png" width="32" height="32" alt="Icône Tiling Shell"> icône locale `file:gx-tiling` ([app/icons/gx-tiling.png](app/icons/gx-tiling.png))
 
 Aide au rangement des fenêtres côte à côte.
 
@@ -4928,7 +4972,7 @@ Aide au rangement des fenêtres côte à côte.
 
 #### 32.12. Vitals (`gx-vitals`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-vitals.png" width="32" height="32" alt="Icône Vitals"> icône locale `file:gx-vitals` ([app/icons/gx-vitals.png](app/icons/gx-vitals.png))
 
 Températures, charge CPU, mémoire et réseau dans la barre supérieure.
 
@@ -4946,7 +4990,7 @@ Températures, charge CPU, mémoire et réseau dans la barre supérieure.
 
 #### 32.13. Clipboard Indicator (`gx-clipboard`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-clipboard.png" width="32" height="32" alt="Icône Clipboard Indicator"> icône locale `file:gx-clipboard` ([app/icons/gx-clipboard.png](app/icons/gx-clipboard.png))
 
 Historique du presse-papier dans la barre supérieure.
 
@@ -4982,7 +5026,7 @@ Affiche la batterie des appareils Bluetooth dans la barre supérieure.
 
 #### 32.15. Blur my Shell (`gx-blur`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-blur.png" width="32" height="32" alt="Icône Blur my Shell"> icône locale `file:gx-blur` ([app/icons/gx-blur.png](app/icons/gx-blur.png))
 
 Flou sur le tableau de bord, la barre supérieure et les menus.
 
@@ -4999,7 +5043,7 @@ Flou sur le tableau de bord, la barre supérieure et les menus.
 
 #### 32.16. ArcMenu (`gx-arcmenu`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-arcmenu.png" width="32" height="32" alt="Icône ArcMenu"> icône locale `file:gx-arcmenu` ([app/icons/gx-arcmenu.png](app/icons/gx-arcmenu.png))
 
 Menu d'applications à la Windows, avec recherche et raccourcis.
 
@@ -5016,7 +5060,7 @@ Menu d'applications à la Windows, avec recherche et raccourcis.
 
 #### 32.17. Dhruva (`gx-dhruva`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-dhruva.png" width="32" height="32" alt="Icône Dhruva"> icône locale `file:gx-dhruva` ([app/icons/gx-dhruva.png](app/icons/gx-dhruva.png))
 
 Extension pour widgets et fonctionnalités du bureau.
 
@@ -5033,7 +5077,7 @@ Extension pour widgets et fonctionnalités du bureau.
 
 #### 32.18. EasyEffects Preset Selector (`gx-eepreset`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-eepreset.png" width="32" height="32" alt="Icône EasyEffects Preset Selector"> icône locale `file:gx-eepreset` ([app/icons/gx-eepreset.png](app/icons/gx-eepreset.png))
 
 Sélecteur rapide de préréglages EasyEffects.
 
@@ -5068,7 +5112,7 @@ Icônes de la barre système pour les applications (fourni par RPM).
 
 #### 32.20. GSConnect (`gx-gsconnect`)
 
-icône système GNOME `preferences-system-symbolic`
+<img src="app/icons/gx-gsconnect.png" width="32" height="32" alt="Icône GSConnect"> icône locale `file:gx-gsconnect` ([app/icons/gx-gsconnect.png](app/icons/gx-gsconnect.png))
 
 Relie l'ordinateur au téléphone Android : notifications, fichiers, appels.
 
@@ -5269,7 +5313,7 @@ Lecteur d'écran, loupe, braille, synthèse vocale et options d'accessibilité.
 
 #### 34.1. Orca (lecteur d'écran) (`acc-orca`)
 
-icône système GNOME `preferences-desktop-accessibility-symbolic`
+<img src="app/icons/orca.png" width="32" height="32" alt="Icône Orca (lecteur d'écran)"> icône locale `file:orca` ([app/icons/orca.png](app/icons/orca.png))
 
 Lecteur d'écran qui décrit l'interface à voix haute.
 
@@ -5283,7 +5327,7 @@ Lecteur d'écran qui décrit l'interface à voix haute.
 
 #### 34.2. KMagnifier (loupe) (`acc-kmag`)
 
-icône système GNOME `zoom-in-symbolic`
+<img src="app/icons/kmag.svg" width="32" height="32" alt="Icône KMagnifier (loupe)"> icône locale `file:kmag` ([app/icons/kmag.svg](app/icons/kmag.svg))
 
 Loupe de l'écran pour agrandir une zone.
 
@@ -5345,7 +5389,9 @@ Imprimantes, scanners, Bluetooth, webcam, souris et claviers.
 
 #### 35.1. Pilotes d'imprimante et scanner (`hw-printers`)
 
-icône système GNOME `printer-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cups.png" width="32" height="32" alt="Icône Pilotes d'imprimante et scanner"> icône Dashboard Icons (`dash:cups`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cups.png — catalogue : https://dashboardicons.com
 
 CUPS, HPLIP, SANE et Simple Scan pour imprimantes et scanners.
 
@@ -5372,7 +5418,9 @@ systemctl enable --now cups
 
 #### 35.2. Blueman (`hw-blueman`)
 
-icône système GNOME `bluetooth-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bluetooth.png" width="32" height="32" alt="Icône Blueman"> icône Dashboard Icons (`dash:bluetooth`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bluetooth.png — catalogue : https://dashboardicons.com
 
 Gestion Bluetooth graphique, utile hors de GNOME.
 
@@ -5403,7 +5451,9 @@ Application webcam pour photo et vidéo.
 
 #### 35.4. Solaar (Logitech) (`hw-solaar`)
 
-icône système GNOME `input-mouse-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/solaar.png" width="32" height="32" alt="Icône Solaar (Logitech)"> icône Dashboard Icons (`dash:solaar`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/solaar.png — catalogue : https://dashboardicons.com
 
 Configuration des souris et claviers Logitech (batterie, boutons).
 
@@ -5418,7 +5468,7 @@ Configuration des souris et claviers Logitech (batterie, boutons).
 
 #### 35.5. Piper (souris) (`hw-piper`)
 
-icône système GNOME `input-mouse-symbolic`
+<img src="app/icons/piper.svg" width="32" height="32" alt="Icône Piper (souris)"> icône locale `file:piper` ([app/icons/piper.svg](app/icons/piper.svg))
 
 Configuration des souris gaming (DPI, boutons).
 
@@ -5540,7 +5590,7 @@ Partage de fichiers et hébergement de sites via Tor.
 
 #### 36.5. ClamTk (`sec-clamtk`)
 
-icône système GNOME `security-high-symbolic`
+<img src="app/icons/clamtk.png" width="32" height="32" alt="Icône ClamTk"> icône locale `file:clamtk` ([app/icons/clamtk.png](app/icons/clamtk.png))
 
 Interface graphique pour l'anti-virus ClamAV.
 
@@ -5597,7 +5647,7 @@ Points de restauration, sauvegardes et synchronisation de fichiers.
 
 #### 37.1. Timeshift (`bak-timeshift`)
 
-icône système GNOME `document-save-symbolic`
+<img src="app/icons/timeshift.png" width="32" height="32" alt="Icône Timeshift"> icône locale `file:timeshift` ([app/icons/timeshift.png](app/icons/timeshift.png))
 
 Points de restauration du système avant une mise à jour (activez le dépôt Terra à la page Dépôts).
 
@@ -5682,7 +5732,9 @@ Client Nextcloud pour synchroniser vos fichiers et calendriers.
 
 #### 37.6. rclone (`bak-rclone`)
 
-icône système GNOME `folder-remote-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rclone.png" width="32" height="32" alt="Icône rclone"> icône Dashboard Icons (`dash:rclone`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/rclone.png — catalogue : https://dashboardicons.com
 
 Synchronisation et sauvegarde vers de nombreux services cloud en ligne de commande.
 
@@ -5748,7 +5800,9 @@ systemctl enable --now dnf-automatic.timer
 
 #### 38.2. Mises à jour automatiques Flatpak (`mnt-flatpak`)
 
-icône système GNOME `software-update-available-symbolic`
+<img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flatpak.png" width="32" height="32" alt="Icône Mises à jour automatiques Flatpak"> icône Dashboard Icons (`dash:flatpak`)
+
+Lien direct de l'icône : https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flatpak.png — catalogue : https://dashboardicons.com
 
 Mise à jour quotidienne automatique des applications Flatpak (minuteur systemd).
 

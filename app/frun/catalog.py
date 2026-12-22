@@ -408,7 +408,7 @@ _register(
     _item(
         "repo-flatpak",
         "Flatpak",
-        "system-software-install-symbolic",
+        "dash:flatpak",
         (_dnf("flatpak"),),
         badge_key="badge.recommended",
     )
@@ -417,7 +417,7 @@ _register(
     _item(
         "repo-flathub",
         "Flathub",
-        "folder-download-symbolic",
+        "dash:flathub",
         (
             Step(
                 cmd=(
@@ -438,7 +438,7 @@ _register(
     _item(
         "repo-flatpark",
         "FlatPark",
-        "folder-download-symbolic",
+        "file:flatpark",
         (
             Step(
                 cmd=(
@@ -458,7 +458,7 @@ _register(
     _item(
         "repo-terra",
         "Terra",
-        "network-server-symbolic",
+        "file:terra",
         (
             Step(
                 shell=(
@@ -554,7 +554,7 @@ _register(
     _item(
         "office-openoffice",
         "Apache OpenOffice",
-        "x-office-document-symbolic",
+        "dash:apache-openoffice",
         (Step(shell=OPENOFFICE_SCRIPT, root=True),),
     )
 )
@@ -699,7 +699,7 @@ _register(
     _item(
         "dev-git",
         "Git",
-        "applications-engineering-symbolic",
+        "dash:git",
         (_dnf("git"),),
     )
 )
@@ -1182,7 +1182,7 @@ _register(
     _item(
         "sys-runtipi",
         "Runtipi",
-        "network-server-symbolic",
+        "dash:tipi",
         (Step(shell=RUNTIPI_SCRIPT, root=True),),
         badge_key="badge.needs_docker",
     )
@@ -1256,16 +1256,16 @@ _register(
     _item(
         "sys-python",
         "Python 3 et pip",
-        "text-x-python-symbolic",
+        "dash:python",
         (_dnf("python3", "python3-pip", "python3-virtualenv"),),
     )
 )
-_register(_item("sys-node", "Node.js et npm", "text-x-script-symbolic", (_dnf("nodejs", "npm"),)))
+_register(_item("sys-node", "Node.js et npm", "dash:nodejs", (_dnf("nodejs", "npm"),)))
 _register(
     _item(
         "sys-pnpm",
         "pnpm",
-        "system-software-install-symbolic",
+        "file:pnpm",
         (Step(shell="set -e\ndnf install -y nodejs npm\nnpm install -g pnpm", root=True),),
     )
 )
@@ -1273,14 +1273,14 @@ _register(
     _item(
         "sys-bun",
         "Bun",
-        "text-x-script-symbolic",
+        "file:bun",
         (Step(shell="set -e\ndnf install -y nodejs npm\nnpm install -g bun", root=True),),
     )
 )
-_register(_item("sys-java", "OpenJDK 21", "applications-engineering-symbolic", (_dnf("java-21-openjdk"),)))
-_register(_item("sys-go", "Go", "text-x-script-symbolic", (_dnf("golang"),)))
-_register(_item("sys-rust", "Rust et Cargo", "text-x-script-symbolic", (_dnf("rust", "cargo"),)))
-_register(_item("sys-ruby", "Ruby", "text-x-script-symbolic", (_dnf("ruby", "ruby-devel"),)))
+_register(_item("sys-java", "OpenJDK 21", "dash:java", (_dnf("java-21-openjdk"),)))
+_register(_item("sys-go", "Go", "dash:go", (_dnf("golang"),)))
+_register(_item("sys-rust", "Rust et Cargo", "dash:rust", (_dnf("rust", "cargo"),)))
+_register(_item("sys-ruby", "Ruby", "dash:ruby", (_dnf("ruby", "ruby-devel"),)))
 
 
 # ------------------------------------------------------------------ applications Flatpak
@@ -1455,12 +1455,12 @@ dnf install -y mullvad-vpn
 TAILSCALE_SCRIPT = "curl -fsSL https://tailscale.com/install.sh | sh"
 ZEROTIER_SCRIPT = "curl -fsSL https://install.zerotier.com | bash"
 
-_register(_item("net-protonvpn", "Proton VPN", "network-vpn-symbolic", (Step(shell=PROTONVPN_SCRIPT, root=True),)))
-_register(_item("net-mullvad", "Mullvad VPN", "network-vpn-symbolic", (Step(shell=MULLVAD_SCRIPT, root=True),)))
-_register(_item("net-wireguard", "WireGuard", "network-vpn-symbolic", (_dnf("wireguard-tools"),)))
-_register(_item("net-tailscale", "Tailscale", "network-vpn-symbolic", (Step(shell=TAILSCALE_SCRIPT, root=True),)))
-_register(_item("net-zerotier", "ZeroTier", "network-vpn-symbolic", (Step(shell=ZEROTIER_SCRIPT, root=True),)))
-_register(_item("net-nmap", "Nmap", "network-workgroup-symbolic", (_dnf("nmap"),)))
+_register(_item("net-protonvpn", "Proton VPN", "dash:proton-vpn", (Step(shell=PROTONVPN_SCRIPT, root=True),)))
+_register(_item("net-mullvad", "Mullvad VPN", "dash:mullvad-vpn", (Step(shell=MULLVAD_SCRIPT, root=True),)))
+_register(_item("net-wireguard", "WireGuard", "dash:wireguard", (_dnf("wireguard-tools"),)))
+_register(_item("net-tailscale", "Tailscale", "dash:tailscale", (Step(shell=TAILSCALE_SCRIPT, root=True),)))
+_register(_item("net-zerotier", "ZeroTier", "dash:zerotier", (Step(shell=ZEROTIER_SCRIPT, root=True),)))
+_register(_item("net-nmap", "Nmap", "file:nmap", (_dnf("nmap"),)))
 
 # Téléchargements
 _register(_item("dl-aria2", "aria2", "folder-download-symbolic", (_dnf("aria2"),)))
@@ -1485,13 +1485,13 @@ dnf install -y nodejs npm
 npm install -g freebuff
 """
 _register(_flatpark_item("ai-claude", "Claude Desktop", "com.anthropic.ClaudeDesktop"))
-_register(_item("ai-freebuff", "Freebuff", "applications-science-symbolic", (Step(shell=FREEBUFF_SCRIPT, root=True),)))
-_register(_item("ai-ollama", "Ollama", "applications-science-symbolic", (Step(shell=OLLAMA_SCRIPT, root=True),)))
+_register(_item("ai-freebuff", "Freebuff", "file:freebuff", (Step(shell=FREEBUFF_SCRIPT, root=True),)))
+_register(_item("ai-ollama", "Ollama", "dash:ollama", (Step(shell=OLLAMA_SCRIPT, root=True),)))
 _register(
     _item(
         "ai-openwebui",
         "Open WebUI",
-        "applications-science-symbolic",
+        "dash:open-webui",
         (Step(shell=OPENWEBUI_SCRIPT, root=True),),
         badge_key="badge.needs_docker",
     )
@@ -1512,19 +1512,19 @@ _register(
     _item(
         "ai-openwebui-podman",
         "Open WebUI (Podman)",
-        "applications-science-symbolic",
+        "dash:open-webui",
         (Step(shell=OPENWEBUI_PODMAN_SCRIPT, root=True),),
         ports=(8080,),
     )
 )
 
 # Streaming et lecture
-_register(_item("str-streamlink", "Streamlink", "video-x-generic-symbolic", (_dnf("streamlink"),)))
+_register(_item("str-streamlink", "Streamlink", "file:streamlink", (_dnf("streamlink"),)))
 
 # Virtualisation
-_register(_item("virt-virtmanager", "virt-manager", "computer-symbolic", (_dnf("virt-manager"),)))
-_register(_item("virt-virtualbox", "VirtualBox", "computer-symbolic", (_dnf("VirtualBox"),)))
-_register(_item("virt-distrobox", "Distrobox", "system-run-symbolic", (_dnf("distrobox"),)))
+_register(_item("virt-virtmanager", "virt-manager", "file:virt-manager", (_dnf("virt-manager"),)))
+_register(_item("virt-virtualbox", "VirtualBox", "dash:virtualbox", (_dnf("VirtualBox"),)))
+_register(_item("virt-distrobox", "Distrobox", "file:distrobox", (_dnf("distrobox"),)))
 _register(_item("virt-toolbox", "Toolbox", "system-run-symbolic", (_dnf("toolbox"),)))
 
 # Mobile
@@ -1534,15 +1534,15 @@ dnf copr enable -y aleasto/waydroid
 dnf install -y waydroid
 systemctl enable --now waydroid-container.service
 """
-_register(_item("mob-kdeconnect", "KDE Connect", "phone-symbolic", (_dnf("kde-connect"),)))
-_register(_item("mob-scrcpy", "scrcpy", "phone-symbolic", (_dnf("scrcpy"),)))
-_register(_item("mob-androidtools", "Outils Android (adb/fastboot)", "phone-symbolic", (_dnf("android-tools"),)))
-_register(_item("mob-waydroid", "Waydroid", "phone-symbolic", (Step(shell=WAYDROID_SCRIPT, root=True),), badge_key="badge.optional"))
+_register(_item("mob-kdeconnect", "KDE Connect", "file:kdeconnect", (_dnf("kde-connect"),)))
+_register(_item("mob-scrcpy", "scrcpy", "dash:scrcpy", (_dnf("scrcpy"),)))
+_register(_item("mob-androidtools", "Outils Android (adb/fastboot)", "dash:android", (_dnf("android-tools"),)))
+_register(_item("mob-waydroid", "Waydroid", "file:waydroid", (Step(shell=WAYDROID_SCRIPT, root=True),), badge_key="badge.optional"))
 
 # ------------------------------------------------------------------ personnalisation GNOME
 
-_register(_item("gn-tweaks", "GNOME Tweaks", "preferences-system-symbolic", (_dnf("gnome-tweaks"),)))
-_register(_item("gn-onboard", "Onboard (clavier virtuel)", "input-keyboard-symbolic", (_dnf("onboard"),)))
+_register(_item("gn-tweaks", "GNOME Tweaks", "file:tweaks", (_dnf("gnome-tweaks"),)))
+_register(_item("gn-onboard", "Onboard (clavier virtuel)", "file:onboard", (_dnf("onboard"),)))
 _register(
     _item(
         "gn-adwgtk3",
@@ -1655,14 +1655,30 @@ def _extension_item(
     if rpm:
         steps.append(_dnf(rpm))
     steps.append(Step(shell=GNOME_EXTENSION_SCRIPT.replace("__UUID__", uuid), root=True))
+    icon = f"file:{item_id}" if item_id in _EXTENSION_ICONS else "preferences-system-symbolic"
     return _item(
         item_id,
         title,
-        "preferences-system-symbolic",
+        icon,
         tuple(steps),
         badge_key="badge.active_default" if active_default else "",
     )
 
+
+# Extensions GNOME Shell avec icône locale dans app/icons (récupérée depuis
+# extensions.gnome.org) ; les autres gardent l'icône système.
+_EXTENSION_ICONS = {
+    "gx-arcmenu",
+    "gx-blur",
+    "gx-clipboard",
+    "gx-dock",
+    "gx-dhruva",
+    "gx-gsconnect",
+    "gx-eepreset",
+    "gx-perfection",
+    "gx-tiling",
+    "gx-vitals",
+}
 
 for _ext_id, _ext_title, _ext_uuid, _ext_active, _ext_rpm in (
     ("gx-arcmenu", "ArcMenu", "arcmenu@arcmenu.com", False, ""),
@@ -1694,8 +1710,8 @@ for _ext_id, _ext_title, _ext_uuid, _ext_active, _ext_rpm in (
 
 # ------------------------------------------------------------------ accessibilité
 
-_register(_item("acc-orca", "Orca (lecteur d'écran)", "preferences-desktop-accessibility-symbolic", (_dnf("orca"),)))
-_register(_item("acc-kmag", "KMagnifier (loupe)", "zoom-in-symbolic", (_dnf("kmag"),)))
+_register(_item("acc-orca", "Orca (lecteur d'écran)", "file:orca", (_dnf("orca"),)))
+_register(_item("acc-kmag", "KMagnifier (loupe)", "file:kmag", (_dnf("kmag"),)))
 _register(_item("acc-mousetweaks", "Mousetweaks", "input-mouse-symbolic", (_dnf("mousetweaks"),)))
 _register(_item("acc-brltty", "BRLTTY (plage braille)", "preferences-desktop-accessibility-symbolic", (_dnf("brltty"),)))
 _register(_item("acc-espeak", "eSpeak NG (synthèse vocale)", "audio-x-generic-symbolic", (_dnf("espeak-ng"),)))
@@ -1707,10 +1723,10 @@ set -e
 dnf install -y cups hplip sane-airscan simple-scan system-config-printer
 systemctl enable --now cups
 """
-_register(_item("hw-printers", "Pilotes d'imprimante et scanner", "printer-symbolic", (Step(shell=PRINTERS_SCRIPT, root=True),)))
-_register(_item("hw-blueman", "Blueman", "bluetooth-symbolic", (_dnf("blueman"),)))
-_register(_item("hw-solaar", "Solaar (Logitech)", "input-mouse-symbolic", (_dnf("solaar"),)))
-_register(_item("hw-piper", "Piper (souris)", "input-mouse-symbolic", (_dnf("piper"),)))
+_register(_item("hw-printers", "Pilotes d'imprimante et scanner", "dash:cups", (Step(shell=PRINTERS_SCRIPT, root=True),)))
+_register(_item("hw-blueman", "Blueman", "dash:bluetooth", (_dnf("blueman"),)))
+_register(_item("hw-solaar", "Solaar (Logitech)", "dash:solaar", (_dnf("solaar"),)))
+_register(_item("hw-piper", "Piper (souris)", "file:piper", (_dnf("piper"),)))
 _register(_item("hw-keyd", "keyd (clavier)", "input-keyboard-symbolic", (_dnf("keyd"),)))
 
 # ------------------------------------------------------------------ sécurité et confidentialité
@@ -1726,7 +1742,7 @@ if [ -f /etc/clamd.d/scan.conf ]; then
 fi
 systemctl enable --now clamd@scan 2>/dev/null || true
 """
-_register(_item("sec-clamtk", "ClamTk", "security-high-symbolic", (_dnf("clamtk"),)))
+_register(_item("sec-clamtk", "ClamTk", "file:clamtk", (_dnf("clamtk"),)))
 _register(
     _item(
         "sec-clamui",
@@ -1743,12 +1759,12 @@ _register(
     _item(
         "bak-timeshift",
         "Timeshift",
-        "document-save-symbolic",
+        "file:timeshift",
         (_dnf("timeshift"),),
         badge_key="badge.needs_terra",
     )
 )
-_register(_item("bak-rclone", "rclone", "folder-remote-symbolic", (_dnf("rclone"),)))
+_register(_item("bak-rclone", "rclone", "dash:rclone", (_dnf("rclone"),)))
 
 # ------------------------------------------------------------------ entretien et mises à jour
 
@@ -1783,7 +1799,7 @@ systemctl enable --now flatpak-update.timer
 """
 TRIM_SCRIPT = "systemctl enable --now fstrim.timer"
 _register(_item("mnt-dnfauto", "Mises à jour automatiques DNF", "software-update-available-symbolic", (Step(shell=DNF_AUTOMATIC_SCRIPT, root=True),)))
-_register(_item("mnt-flatpak", "Mises à jour automatiques Flatpak", "software-update-available-symbolic", (Step(shell=FLATPAK_AUTO_SCRIPT, root=True),)))
+_register(_item("mnt-flatpak", "Mises à jour automatiques Flatpak", "dash:flatpak", (Step(shell=FLATPAK_AUTO_SCRIPT, root=True),)))
 _register(_item("mnt-trim", "TRIM SSD", "drive-harddisk-symbolic", (Step(shell=TRIM_SCRIPT, root=True),)))
 
 

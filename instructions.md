@@ -34,7 +34,7 @@ puis suit l'installation dans un terminal intégré avec une barre de progressio
 | 18 | Logo officiel Fedora | Fait | `app/icons/fedora-logo.svg`, `ps5-first-run.svg` |
 | 19 | Pages modulaires, ordre et visibilité faciles à changer | Fait | `pages/registry.py`, constante `ORDER` |
 | 20 | Mise à jour automatique au lancement, installation seule, relance | Fait | `frun/updater.py`, `window.py` |
-| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.5` dans la barre de titre |
+| 21 | Numéro de version affiché dans un coin | Fait | pastille `v0.3.6` dans la barre de titre |
 | 22 | Démarrage automatique à l'ouverture de session | Fait | `install.sh` → `/etc/xdg/autostart` |
 | 23 | L'archive de release ne contient que l'application (pas la doc) | Fait | `.github/workflows/release.yml`, `tools/bootstrap.sh` |
 | 24 | Installation en une ligne sans cloner le dépôt | Fait | `tools/bootstrap.sh` |
@@ -74,7 +74,7 @@ app/
   ps5-first-run              lanceur bash (trouve Python + GTK4/Adw, puis python3 -m frun)
   ps5-first-run.desktop      entrée du menu
   install.sh                 installe / désinstalle, crée l'autostart
-  version.txt                version (0.3.5)
+  version.txt                version (0.3.6)
   changelogs/fr.md, en.md    changelog affiché dans l'application (copie de CHANGELOG*.md)
   icons/                     fedora-logo.svg (officiel), ps5-first-run.svg (icône), universe.svg (icône du dépôt Universe),
                              playstation5.png, ps5-hwcon.png (PS5 Essentiel), ps5-manager.png, gaming-center.png,
@@ -306,6 +306,7 @@ ajoutera les autres pages et leur ordre au fur et à mesure ») :
 - v0.3.3 : 41 pages, 263 éléments, dépôt FlatPark, Claude Desktop, Deluge, Proton Mail / Mail Bridge / Meet / Authenticator / VPN Flatpak, page d'accueil sans chips, all-apps.md régénéré
 - v0.3.4 : 41 pages, 264 éléments, Open WebUI (Podman) selon le guide PS5 Fedora, auto-update via l'API GitHub, all-apps.md régénéré
 - v0.3.5 : 41 pages, 264 éléments, page verify (résumé, installés / non installés, mise à jour + nettoyage), détection des conflits (ports, conteneurs, Docker+Podman), reprise après crash, 491 clés × 38 langues, all-apps.md régénéré
+- v0.3.6 : 41 pages, 264 éléments, icônes réelles pour 55 éléments (Dashboard Icons, icônes locales dans app/icons, 10 extensions GNOME), 25 icônes système restantes, 491 clés × 38 langues, all-apps.md régénéré
   (278 vérifications : ordre docker 32 / podman 33 / webserver 34 /
   syscomponents 35, page Podman avec Pods, Gradia/Pinta, FileZilla/Termius/
   SSH Studio/SSH Pilot, AppImage Pool/AppEditor/Ashy Terminal/Web Apps, absence

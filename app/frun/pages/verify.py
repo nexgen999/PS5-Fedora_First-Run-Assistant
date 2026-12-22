@@ -231,7 +231,7 @@ def _populate_expander(wizard, key: str, expander) -> None:
         line.set_margin_end(10)
         from .. import icons
 
-        large = item.icon.startswith(("flathub:", "dash:"))
+        large = item.icon.startswith(("flathub:", "dash:", "flatpark:", "file:"))
         icon = icons.item_image(item.icon, 30 if large else 24)
         icon.set_valign(Gtk.Align.CENTER)
         line.append(icon)

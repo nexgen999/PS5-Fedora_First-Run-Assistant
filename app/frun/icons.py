@@ -1,4 +1,4 @@
-"""Icônes : logo Fedora local et icônes Flathub téléchargées à la demande."""
+"""Icônes : icônes locales (app/icons), Flathub, FlatPark et Dashboard Icons à la demande."""
 
 from __future__ import annotations
 

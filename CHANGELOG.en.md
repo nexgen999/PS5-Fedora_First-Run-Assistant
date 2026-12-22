@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.6 — 2026-12-22
+
+- **Icons**: 55 items that used a plain white system icon now have a real icon:
+  - Dashboard Icons: Ollama, Open WebUI (Docker and Podman), Proton VPN, Mullvad VPN, WireGuard, Tailscale, ZeroTier, VirtualBox, scrcpy, Android tools, Git, Python, Node.js, OpenJDK, Go, Rust, Ruby, Solaar, printers (CUPS), Bluetooth, rclone, Flatpak, Flathub, Runtipi, Apache OpenOffice.
+  - Local icons added in `app/icons`: Freebuff, Nmap, ClamTk, Timeshift, Streamlink, virt-manager, Distrobox, KDE Connect, Waydroid, GNOME Tweaks, Onboard, Orca, KMagnifier, Piper, pnpm, Bun, Terra, FlatPark and 10 GNOME Shell extensions.
+- **Icon size**: local icons are shown large (46 px), like Flathub, FlatPark and Dashboard Icons.
+- 25 items keep a system icon (RPM Fusion, negativo17 and OpenH264 repos, codecs, build tools, MangoHud, GameMode, gamescope, vkBasalt, Toolbox, themes, fonts, Mousetweaks, BRLTTY, eSpeak NG, keyd, automatic DNF, SSD TRIM, etc.), because no suitable official icon was found.
+- **Documentation**: `all-apps.md` regenerated with the new icons.
+
 ## v0.3.5 — 2026-12-22
 
 - **Final verification page**: summary (installed applications, enabled systemd services, disk space), expandable "Installed" and "Not installed" lists (with each application's status), and a Docker + Podman check.
