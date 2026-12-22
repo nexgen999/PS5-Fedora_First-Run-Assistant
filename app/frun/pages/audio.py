@@ -23,6 +23,7 @@ ITEM_IDS = [
     "aud-rufin",
     "aud-shortwave",
     "aud-tuner",
+    "aud-podcasts",
 ]
 DEFAULTS = ["aud-amberol"]
 

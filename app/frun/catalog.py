@@ -1266,6 +1266,7 @@ _register_flatpaks(
         ("msg-fractal", "Fractal", "org.gnome.Fractal", ""),
         ("msg-dino", "Dino", "im.dino.Dino", ""),
         ("msg-halloy", "Halloy", "org.squidowl.halloy", ""),
+        ("msg-keet", "Keet", "io.keet.Keet", ""),
         ("msg-zoom", "Zoom", "us.zoom.Zoom", ""),
         ("msg-slack", "Slack", "com.slack.Slack", ""),
         # Mots de passe
@@ -1330,6 +1331,7 @@ _register_flatpaks(
         ("aud-rufin", "Rufin", "app.rufin.rufin", ""),
         ("aud-shortwave", "Shortwave", "de.haeckerfelix.Shortwave", ""),
         ("aud-tuner", "Tuner", "io.github.tuner_labs.tuner", ""),
+        ("aud-podcasts", "Podcasts", "org.gnome.Podcasts", ""),
         # Vidéo
         ("vid-celluloid", "Celluloid", "io.github.celluloid_player.Celluloid", ""),
         ("vid-handbrake", "HandBrake", "fr.handbrake.ghb", ""),
@@ -1345,6 +1347,8 @@ _register_flatpaks(
         ("str-freetube", "FreeTube", "io.freetubeapp.FreeTube", ""),
         ("str-moonfin", "Moonfin", "io.moonfin.moonfin", ""),
         ("str-jellyfinserver", "Jellyfin Server", "org.jellyfin.JellyfinServer", ""),
+        ("read-rssguardlite", "RSS Guard Lite", "io.github.martinrotter.rssguardlite", ""),
+        ("read-chaski", "Chaski", "com.a_chacon.chaski", ""),
         ("read-calibre", "Calibre", "com.calibre_ebook.calibre", ""),
         ("read-foliate", "Foliate", "com.github.johnfactotum.Foliate", ""),
         ("read-okular", "Okular", "org.kde.okular", ""),

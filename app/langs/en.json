@@ -445,5 +445,9 @@
   "item.str-moonfin.desc": "Media client for Jellyfin, Emby and Plex servers.",
   "item.str-jellyfinserver.desc": "Jellyfin media server: hosts and streams your movies, series and music.",
   "item.img-upscaler.desc": "AI image upscaling.",
-  "item.sec-clamui.desc": "Modern graphical interface for the ClamAV antivirus. ClamAV is installed automatically with the interface."
+  "item.sec-clamui.desc": "Modern graphical interface for the ClamAV antivirus. ClamAV is installed automatically with the interface.",
+  "item.read-rssguardlite.desc": "Lightweight RSS and Atom feed reader compatible with many sync services.",
+  "item.read-chaski.desc": "Modern private RSS and Atom feed reader: no ads, offline reading and full-text search.",
+  "item.aud-podcasts.desc": "Listen to and manage podcasts (subscriptions, downloads) for GNOME.",
+  "item.msg-keet.desc": "Encrypted peer-to-peer messaging: chat, calls and file sharing, without a central server."
 }

@@ -17,6 +17,7 @@ ITEM_IDS = [
     "msg-fractal",
     "msg-dino",
     "msg-halloy",
+    "msg-keet",
     "msg-zoom",
     "msg-slack",
 ]

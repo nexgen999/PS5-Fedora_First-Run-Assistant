@@ -9,7 +9,13 @@ ORDER = 76
 TITLE_KEY = "page.reading.title"
 HIDE_NAV = False
 
-ITEM_IDS = ["read-calibre", "read-foliate", "read-okular"]
+ITEM_IDS = [
+    "read-rssguardlite",
+    "read-chaski",
+    "read-calibre",
+    "read-foliate",
+    "read-okular",
+]
 DEFAULTS: list[str] = []
 
 
